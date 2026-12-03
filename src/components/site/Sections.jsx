@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import Split from './Split';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/services';
 import { CONTACT } from '../../data/contact';
 import { SERVICE_PAGES } from '../../data/servicePages';
 import { servicePath } from './ServicePage';
+import ServiceVisual from './ServiceVisual';
 import { scrollToId } from '../../world/useWorldScroll';
 import { worldState } from '../../world/store';
 import { LOW_POWER } from '../../world/quality';
@@ -59,11 +61,19 @@ export function Welcome({ onBook }) {
         </div>
       </div>
       <div className="w-full mx-auto max-w-[1600px] px-5 sm:px-8 pb-24 sm:pb-20 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
-        <h1 className="min-w-0 font-display font-medium text-white text-[clamp(3rem,6.9vw,8.4rem)] leading-[0.94] tracking-[-0.02em]">
-          <span className="sr-only">Websites, AI automation and growth for founders: </span>
-          <span className="line-mask"><span data-line>Your whole launch,</span></span>
-          <span className="line-mask"><span data-line>one team.</span></span>
-        </h1>
+        <div>
+          <div data-reveal className="mb-6 inline-flex items-center gap-2.5 rounded-full gflow-pill px-3.5 py-1.5 text-[12px] font-medium text-white/90">
+            <img src="/nebulyx-logo-transparent.png" alt="" className="w-4 h-4 object-contain" />
+            <span>Nebulyx Studio</span>
+            <span className="text-white/35">·</span>
+            <span className="text-[#989aff]">Design, AI & Growth</span>
+          </div>
+          <h1 className="min-w-0 font-display font-medium text-white text-[clamp(3rem,6.9vw,8.4rem)] leading-[0.94] tracking-[-0.03em]">
+            <span className="sr-only">Websites, AI automation and growth for founders: </span>
+            <span className="line-mask"><span data-line>Your whole launch,</span></span>
+            <span className="line-mask"><span data-line className="gflow-text-gradient">one team.</span></span>
+          </h1>
+        </div>
         <div data-reveal className="lg:max-w-sm shrink-0">
           <p className="text-[17px] leading-relaxed text-[#b6bccb]">
             Website, AI automations, social growth, AI search and your online store, designed and built by senior engineers in a fixed-length sprint. You own all of it.
@@ -132,57 +142,89 @@ export function Services({ onBookService }) {
         >
           {String(active + 1).padStart(2, '0')}
         </span>
-        <div className="w-full mx-auto max-w-[1600px] px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5">
-            <Split lines={['Five services.', 'One team.']} className="font-display font-medium text-white text-[clamp(2.2rem,4.4vw,4.4rem)] leading-[0.98] tracking-[-0.02em]" />
-            <ol className="mt-10 space-y-1 hidden lg:block" aria-label="Services">
-              {SERVICES_DATA.map((item, i) => (
-                <li key={item.id} className="stagger-item" style={{ '--i': i + 1 }}>
-                  <button
-                    type="button"
-                    onClick={() => jump(i)}
-                    aria-current={i === active ? 'true' : undefined}
-                    className={`focus-ring w-full text-left py-2 flex items-center gap-3 transition-colors ${i === active ? 'text-white' : 'text-[#8a91a3] hover:text-white'}`}
-                  >
-                    <span aria-hidden="true" className={`w-1.5 h-2.5 -skew-y-[30deg] shrink-0 transition-colors ${i === active ? 'bg-[#3a5bff]' : 'bg-white/15'}`} />
-                    <span className="text-[19px] tracking-[-0.01em]">{item.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <nav aria-label="Service pages" className="mt-10 hidden lg:flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-              <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#7f8799]">Service pages</span>
-              {SERVICES_DATA.map((item) => (
-                <a key={item.id} href={servicePath(SERVICE_PAGES[item.id].slug)} className="focus-ring text-[#b6bccb] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white transition-colors">
-                  {item.shortTitle}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          <div className="lg:col-span-4 lg:col-start-6 self-end lg:self-center" aria-live="polite">
-            <div key={s.id} className="service-swap">
-              <h3 className="font-display font-medium text-white text-[28px] leading-tight tracking-[-0.02em]">{s.tagline}</h3>
-              <p className="mt-4 text-[16px] leading-relaxed text-[#b6bccb]">{s.summary}</p>
-              <ul className="mt-6 space-y-2.5">
-                {s.highlights.slice(0, 4).map((h, hi) => (
-                  <li key={h} className={`service-line flex gap-3 text-[15px] text-[#d5d9e3] ${hi > 1 ? 'hidden sm:flex' : ''}`} style={{ animationDelay: `${(0.14 + hi * 0.07).toFixed(2)}s` }}>
-                    <span className="mt-1.5 w-1.5 h-2.5 -skew-y-[30deg] bg-[#3a5bff] shrink-0" aria-hidden="true" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <button type="button" onClick={() => onBookService(s.title)} className="btn-ghost h-11 px-4 text-sm">
-                  Book a call about {s.shortTitle.toLowerCase()} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <a href={servicePath(SERVICE_PAGES[s.id].slug)} className="focus-ring text-[14px] text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
-                  More about {s.shortTitle.toLowerCase()}
-                </a>
+          <div className="w-full mx-auto max-w-[1600px] px-5 sm:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5">
+              <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#989aff] mb-3">Studio Engines</p>
+              <Split lines={['Five disciplines.', 'One studio.']} className="font-display font-medium text-white text-[clamp(2.2rem,4.4vw,4.2rem)] leading-[0.98] tracking-[-0.03em]" />
+              <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Services">
+                {SERVICES_DATA.map((item, i) => {
+                  const isActive = i === active;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => jump(i)}
+                      className={`relative focus-ring rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                        isActive
+                          ? 'text-black'
+                          : 'bg-white/[0.06] text-white/75 border border-white/[0.12] hover:bg-white/[0.12] hover:text-white'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="gflow-active-tab"
+                          transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-white shadow-[0_4px_20px_rgba(255,255,255,0.22)]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.shortTitle}</span>
+                    </button>
+                  );
+                })}
               </div>
+              <nav aria-label="Service pages" className="mt-8 hidden lg:flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
+                <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-white/45">Deep dives</span>
+                {SERVICES_DATA.map((item) => (
+                  <a key={item.id} href={servicePath(SERVICE_PAGES[item.id].slug)} className="focus-ring text-white/70 underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white transition-colors">
+                    {item.shortTitle}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="lg:col-span-7" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={s.id}
+                  initial={{ opacity: 0, y: 14, scale: 0.99 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                  transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+                  className="rounded-[24px] border border-white/[0.14] bg-gradient-to-b from-[#1c1c1e]/85 to-[#121316]/95 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] grid md:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center"
+                >
+                  <div>
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[#4b88f0]/15 border border-[#4b88f0]/30 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#989aff]">
+                      <span>0{active + 1}</span>
+                      <span>·</span>
+                      <span>{s.shortTitle}</span>
+                    </div>
+                    <h3 className="mt-4 font-display font-medium text-white text-[24px] sm:text-[28px] leading-tight tracking-[-0.025em]">{s.tagline}</h3>
+                    <p className="mt-3 text-[15px] sm:text-[16px] leading-relaxed text-white/75">{s.summary}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {s.highlights.slice(0, 4).map((h) => (
+                        <li key={h} className="rounded-full bg-white/[0.06] border border-white/[0.1] px-3 py-1.5 text-[12px] text-white/85">
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
+                      <button type="button" onClick={() => onBookService(s.title)} className="btn-primary h-10 px-4 text-[13px]">
+                        Book a call <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                      <a href={servicePath(SERVICE_PAGES[s.id].slug)} className="focus-ring text-[13px] font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
+                        Explore {s.shortTitle.toLowerCase()} →
+                      </a>
+                    </div>
+                  </div>
+                  <div className="hidden sm:block rounded-[18px] overflow-hidden border border-white/[0.1] bg-[#101113]/90">
+                    <ServiceVisual id={s.id} />
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
-        </div>
       </div>
     </section>
   );
@@ -211,15 +253,15 @@ export function Process() {
           </p>
         </div>
         <div className="w-full mx-auto max-w-[1600px] px-5 sm:px-8">
-        <div aria-hidden="true" className="relative h-[2px] mb-8 bg-white/15 hidden lg:block lg:ml-28">
-          <span className="absolute inset-y-0 left-0 bg-[#3a5bff] shadow-[0_0_14px_#3a5bff]" style={{ width: `${Math.min(100, (p / 0.85) * 100).toFixed(2)}%` }} />
-          <span className="absolute top-1/2 w-2 h-3 -mt-1.5 -ml-1 -skew-y-[30deg] bg-white shadow-[0_0_16px_#8fa2ff]" style={{ left: `${Math.min(100, (p / 0.85) * 100).toFixed(2)}%` }} />
+        <div aria-hidden="true" className="relative h-[2px] mb-8 bg-white/15 hidden lg:block lg:ml-28 rounded-full">
+          <span className="absolute inset-y-0 left-0 rounded-full bg-[#4b88f0] shadow-[0_0_14px_#4b88f0]" style={{ width: `${Math.min(100, (p / 0.85) * 100).toFixed(2)}%` }} />
+          <span className="absolute top-1/2 w-2.5 h-2.5 -mt-1.5 -ml-1 rounded-full bg-white shadow-[0_0_16px_#989aff]" style={{ left: `${Math.min(100, (p / 0.85) * 100).toFixed(2)}%` }} />
         </div>
         <ol className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {STEPS.map((step, i) => (
             <li key={step.key} className={`stagger-item transition-colors duration-500 ${i === 0 ? 'lg:pl-28' : ''}`} style={{ '--i': i + 1 }}>
               <div className="flex items-center gap-3 font-mono text-[12px] tracking-[0.12em] uppercase">
-                <span className={`grid place-items-center w-7 h-7 transition-transform duration-500 ${i === active ? 'scale-125 shadow-[0_0_18px_#3a5bff]' : ''} ${i <= active ? 'bg-[#3a5bff] text-white' : 'border border-white/25 text-[#b6bccb]'}`}>
+                <span className={`grid place-items-center rounded-full w-7 h-7 transition-transform duration-500 ${i === active ? 'scale-110 shadow-[0_0_18px_#4b88f0]' : ''} ${i <= active ? 'bg-[#2b6ad2] text-white' : 'border border-white/25 text-white/60'}`}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className={i <= active ? 'text-white' : 'text-[#8a91a3]'}>{step.key}</span>
@@ -266,19 +308,19 @@ const FlowDiagram = React.memo(function FlowDiagram({ steps, branch }) {
         const x = 4 + i * (w + gap);
         return (
           <g key={label}>
-            <rect x={x} y="46" width={w} height="40" fill={i === steps.length - 1 ? '#3a5bff' : '#ffffff'} stroke="#3a5bff" strokeWidth="1.5" />
-            <text x={x + w / 2} y="71" textAnchor="middle" fontSize="13" fill={i === steps.length - 1 ? '#ffffff' : '#11131a'} fontFamily="General Sans, sans-serif">{label}</text>
+            <rect x={x} y="46" width={w} height="40" rx="10" fill={i === steps.length - 1 ? '#2b6ad2' : '#1c1e22'} stroke={i === steps.length - 1 ? '#4b88f0' : 'rgba(255,255,255,0.22)'} strokeWidth="1.25" />
+            <text x={x + w / 2} y="71" textAnchor="middle" fontSize="13" fill="#ffffff" fontFamily="Plus Jakarta Sans, General Sans, sans-serif">{label}</text>
             {i < steps.length - 1 && (
-              <path d={`M${x + w + 3} 66 h${gap - 8} m-5 -4 l5 4 l-5 4`} fill="none" stroke="#3a5bff" strokeWidth="1.5" />
+              <path d={`M${x + w + 3} 66 h${gap - 8} m-5 -4 l5 4 l-5 4`} fill="none" stroke="#4b88f0" strokeWidth="1.5" />
             )}
           </g>
         );
       })}
       {branch && (
         <g>
-          <path d="M184 86 v24 h80" fill="none" stroke="#3a5bff" strokeWidth="1.5" strokeDasharray="4 4" />
-          <rect x="236" y="104" width="120" height="34" fill="#ffffff" stroke="#11131a" strokeWidth="1.25" />
-          <text x="296" y="126" textAnchor="middle" fontSize="13" fill="#11131a" fontFamily="General Sans, sans-serif">{branch}</text>
+          <path d="M184 86 v24 h80" fill="none" stroke="#989aff" strokeWidth="1.5" strokeDasharray="4 4" />
+          <rect x="236" y="104" width="120" height="34" rx="10" fill="#1c1e22" stroke="rgba(255,255,255,0.24)" strokeWidth="1.25" />
+          <text x="296" y="126" textAnchor="middle" fontSize="13" fill="#ffffff" fontFamily="Plus Jakarta Sans, General Sans, sans-serif">{branch}</text>
         </g>
       )}
     </svg>
@@ -360,11 +402,11 @@ export function Work() {
             transformOrigin: '30% 50%',
           }}
         >
-          <Split lines={['What a sprint', 'looks like.']} className="font-display font-medium text-[#0b0d12] text-[clamp(2.6rem,7vw,7.4rem)] leading-[0.95] tracking-[-0.02em]" />
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-[#454b5a]">
+          <Split lines={['What a sprint', 'looks like.']} className="font-display font-medium text-white text-[clamp(2.6rem,7vw,7.4rem)] leading-[0.95] tracking-[-0.03em]" />
+          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-white/75">
             Illustrative examples of what one sprint can deliver. Every real project is scoped with the founder first.
           </p>
-          {!reduced && <p className="mt-10 font-mono text-[11px] tracking-[0.16em] uppercase text-[#7f8799]">Scroll to fly through three samples</p>}
+          {!reduced && <p className="mt-10 font-mono text-[11px] tracking-[0.16em] uppercase text-white/50">Scroll to fly through three samples</p>}
         </div>
 
         {reduced ? (
@@ -383,12 +425,12 @@ export function Work() {
               );
             })}
             <div
-              className="absolute left-1/2 -translate-x-1/2 w-[min(88vw,520px)] bottom-20 sm:bottom-8 flex items-center justify-center gap-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#454b5a]"
+              className="absolute left-1/2 -translate-x-1/2 w-[min(88vw,520px)] bottom-20 sm:bottom-8 flex items-center justify-center gap-4 font-mono text-[11px] tracking-[0.16em] uppercase text-white/60"
               style={{ opacity: clamp01((p - PANEL_START) * 12) * (1 - clamp01((p - 0.9) * 10)) }}
             >
               <span className="tabular-nums">{String(active + 1).padStart(2, '0')} / {String(SAMPLES.length).padStart(2, '0')}</span>
-              <span className="relative flex-1 max-w-[240px] h-px bg-[#0b0d12]/15">
-                <span className="absolute inset-y-0 left-0 bg-[#3a5bff]" style={{ width: `${(clamp01((p - PANEL_START) / (1 - PANEL_START - 0.06)) * 100).toFixed(1)}%` }} />
+              <span className="relative flex-1 max-w-[240px] h-px bg-white/20">
+                <span className="absolute inset-y-0 left-0 bg-[#4b88f0]" style={{ width: `${(clamp01((p - PANEL_START) / (1 - PANEL_START - 0.06)) * 100).toFixed(1)}%` }} />
               </span>
               <span className="hidden sm:inline">{SAMPLES[active].tags}</span>
             </div>
@@ -402,34 +444,34 @@ export function Work() {
 function SamplePanel({ sample, index, reveal, drift }) {
   const n = String(index + 1).padStart(2, '0');
   return (
-    <article className="sample-card relative overflow-hidden bg-white text-[#0b0d12] p-6 sm:p-10 grid md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-center">
+    <article className="sample-card relative overflow-hidden rounded-[24px] border border-white/[0.14] bg-gradient-to-b from-[#1c1c1e]/95 to-[#121316]/98 text-white p-6 sm:p-10 grid md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-center backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)]">
       <span
         aria-hidden="true"
-        className="absolute -right-4 -bottom-10 font-display font-medium leading-none tracking-[-0.06em] text-[clamp(8rem,22vw,20rem)] text-[#0b0d12]/[0.05] select-none"
+        className="absolute -right-4 -bottom-10 font-display font-medium leading-none tracking-[-0.06em] text-[clamp(8rem,22vw,20rem)] text-white/[0.04] select-none"
         style={{ transform: `translateX(${(drift * 220).toFixed(1)}px)` }}
       >
         {n}
       </span>
       <div className="relative">
-        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#7f8799]">
+        <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-white/50">
           <span>{n} / 03</span>
-          <span className="px-2 py-1 bg-[#0b0d12] text-white">Sample</span>
+          <span className="rounded-full px-2.5 py-0.5 bg-white/[0.08] border border-white/[0.12] text-white/90">Sample</span>
         </div>
         <h3
-          className="mt-5 font-display text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1] tracking-[-0.035em]"
+          className="mt-5 font-display text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1] tracking-[-0.03em]"
           style={{ clipPath: `inset(0 ${((1 - reveal) * 100).toFixed(1)}% 0 0)` }}
         >
           {sample.title}
         </h3>
-        <p className="mt-3 text-[13px] text-[#3a5bff]" style={{ opacity: reveal }}>{sample.tags}</p>
+        <p className="mt-3 text-[13px] font-medium text-[#989aff]" style={{ opacity: reveal }}>{sample.tags}</p>
         <p
-          className="mt-3 max-w-md text-[15px] sm:text-[16px] leading-relaxed text-[#454b5a]"
+          className="mt-3 max-w-md text-[15px] sm:text-[16px] leading-relaxed text-white/75"
           style={{ opacity: reveal, transform: `translateY(${((1 - reveal) * 16).toFixed(1)}px)` }}
         >
           {sample.text}
         </p>
       </div>
-      <div className="relative bg-[#f1f3f8] p-4 sm:p-6" style={{ transform: `translateX(${(drift * -70).toFixed(1)}px)` }}>
+      <div className="relative rounded-[18px] border border-white/[0.08] bg-[#101113]/90 p-4 sm:p-6" style={{ transform: `translateX(${(drift * -70).toFixed(1)}px)` }}>
         <FlowDiagram steps={sample.steps} branch={sample.branch} />
       </div>
     </article>

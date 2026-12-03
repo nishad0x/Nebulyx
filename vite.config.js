@@ -6,7 +6,8 @@ export default defineConfig({
   ssr: { noExternal: true },
   server: {
     port: 3000,
-    open: false
+    open: false,
+    allowedHosts: true,
   }
 });
 

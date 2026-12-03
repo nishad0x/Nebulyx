@@ -44,11 +44,11 @@ const FRAMES = {
     gx: 0, gy: -2, gz: -2, wave: 0.25, floor: 1, path: 1, panY: -0.08,
   }),
   work: frame({
-    tx: 0, ty: -0.4, tz: -3, azim: -16, elev: 24, dist: 14, light: 1, sky: -1.6, dust: 0,
+    tx: 0, ty: -0.4, tz: -3, azim: -16, elev: 24, dist: 14, light: 0, sky: -0.6, dust: 0.2,
     gx: 0, gy: -1.5, gz: -3, wave: 0.45, floor: 1,
   }),
   'work-fly': frame({
-    tx: 0, ty: 0, tz: -7, azim: 24, elev: 12, dist: 9, fov: 46, light: 1, sky: -1.6, dust: 0,
+    tx: 0, ty: 0, tz: -7, azim: 24, elev: 12, dist: 9, fov: 46, light: 0, sky: -0.6, dust: 0.2,
     gx: 0, gy: -1.5, gz: -3, gSpin: 18, wave: 0.6, flow: 1.4, floor: 1,
   }),
   studio: frame({

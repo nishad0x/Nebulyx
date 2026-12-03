@@ -28,8 +28,8 @@ function Websites() {
     <svg viewBox="0 0 400 400" className="sv-svg" aria-hidden="true">
       <defs>
         <linearGradient id="sv-web-hero" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#00C8FF" />
-          <stop offset="1" stopColor="#0077ff" />
+          <stop offset="0" stopColor="#4b88f0" />
+          <stop offset="1" stopColor="#2b6ad2" />
         </linearGradient>
         <linearGradient id="sv-web-thumb" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#1e2638" />
@@ -125,8 +125,8 @@ function Automation() {
     <svg viewBox="0 0 400 400" className="sv-svg" aria-hidden="true">
       <defs>
         <linearGradient id="sv-auto-hub" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#00C8FF" />
-          <stop offset="1" stopColor="#0077ff" />
+          <stop offset="0" stopColor="#4b88f0" />
+          <stop offset="1" stopColor="#989aff" />
         </linearGradient>
       </defs>
       {nodes.map((n, i) => (
@@ -162,9 +162,9 @@ function Social() {
     <svg viewBox="0 0 400 400" className="sv-svg" aria-hidden="true">
       <defs>
         <linearGradient id="sv-social-reel" x1="0" y1="0" x2="0.4" y2="1">
-          <stop offset="0" stopColor="#00C8FF" />
-          <stop offset="0.55" stopColor="#3a5bff" />
-          <stop offset="1" stopColor="#070a14" />
+          <stop offset="0" stopColor="#989aff" />
+          <stop offset="0.55" stopColor="#2b6ad2" />
+          <stop offset="1" stopColor="#161718" />
         </linearGradient>
         <linearGradient id="sv-social-post" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#1e2638" />
@@ -230,8 +230,8 @@ function AiSearch() {
     <svg viewBox="0 0 400 400" className="sv-svg" aria-hidden="true">
       <defs>
         <linearGradient id="sv-ai-spark" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#00C8FF" />
-          <stop offset="1" stopColor="#3a5bff" />
+          <stop offset="0" stopColor="#989aff" />
+          <stop offset="1" stopColor="#2b6ad2" />
         </linearGradient>
       </defs>
       <g className="sv-shadow">

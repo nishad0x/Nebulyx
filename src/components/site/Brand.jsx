@@ -7,7 +7,7 @@ export function NebulyxMark({ size = 28, title, className = '' }) {
       alt={title || "Nebulyx"}
       width={size}
       height={Math.round(size * (599 / 429))}
-      className={`nbx-mark inline-block object-contain shrink-0 transition-transform duration-300 ease-out hover:scale-105 ${className}`}
+      className={`nbx-mark inline-block object-contain shrink-0 transition-all duration-300 ease-out hover:scale-105 hover:drop-shadow-[0_0_12px_rgba(75,136,240,0.55)] ${className}`}
       style={{ width: size, height: 'auto', maxHeight: Math.round(size * 1.35) }}
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}

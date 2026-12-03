@@ -9,7 +9,7 @@ export default function ChapterTag({ chapter }) {
       className={`world-chrome fixed left-4 sm:left-8 bottom-4 sm:bottom-5 z-30 flex items-stretch world-ink transition-opacity duration-500 ${last ? 'opacity-0' : 'opacity-100'}`}
       aria-hidden="true"
     >
-      <span className="tag-cut grid place-items-center w-11 sm:w-12 bg-[#3a5bff] text-white font-mono text-[12px] overflow-hidden">
+      <span className="rounded-full grid place-items-center w-9 h-9 bg-[#2b6ad2] text-white font-mono text-[11px] overflow-hidden shadow-[0_0_16px_rgba(43,106,210,0.4)]">
         <span key={chapter} className="tag-roll">{String(chapter).padStart(2, '0')}</span>
       </span>
       <span className="hidden sm:block px-3 py-1.5 border border-current/20 font-mono uppercase leading-tight">

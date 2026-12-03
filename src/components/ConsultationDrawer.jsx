@@ -8,7 +8,7 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [ta
 const field = 'w-full px-3.5 py-3 bg-[#05060a] border border-white/[0.18] rounded-[2px] text-[16px] text-white placeholder:text-[#7f8799] focus:outline-none focus:border-[#8fa2ff]';
 const chip = (on) =>
   `focus-ring px-3 py-2.5 rounded-[2px] text-[14px] border text-center transition-colors cursor-pointer ${
-    on ? 'border-[#3a5bff] bg-[#3a5bff] text-white' : 'border-white/[0.18] text-[#b6bccb] hover:text-white hover:border-white/40'
+    on ? 'border-[#4b88f0] bg-[#2b6ad2] text-white' : 'border-white/[0.16] text-white/75 hover:text-white hover:border-white/35'
   }`;
 
 // App mounts this only while open, so state resets and preselectedService applies on each open.
@@ -104,7 +104,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
 
         {isSuccess ? (
           <div className="py-8" role="status">
-            <span className="grid place-items-center w-11 h-11 bg-[#3a5bff] text-white" aria-hidden="true">
+            <span className="grid place-items-center rounded-full w-11 h-11 bg-[#2b6ad2] text-white" aria-hidden="true">
               <Check className="w-5 h-5" />
             </span>
             <h2 id="consult-title" className="mt-6 font-display text-white text-[30px] leading-tight tracking-[-0.03em]">Request sent</h2>
