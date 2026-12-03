@@ -31,35 +31,39 @@ const fragment = /* glsl */ `
   uniform float uOpacity;
   uniform float uLight;
   uniform float uFlow;
+  uniform float uTime;
   varying vec2 vLocal;
   varying float vDepth;
 
-  float lines(vec2 g) {
-    vec2 w = fwidth(g) * 1.1;
+  float dotMatrix(vec2 g) {
+    vec2 f = fract(g) - 0.5;
+    float d = length(f);
+    return 1.0 - smoothstep(0.035, 0.085, d);
+  }
+
+  float softGrid(vec2 g) {
+    vec2 w = fwidth(g) * 1.2;
     vec2 d = abs(fract(g) - 0.5);
     vec2 aa = smoothstep(0.5 - w, 0.5 - w * 0.5, d);
     return max(aa.x, aa.y);
-  }
-
-  float plusMark(vec2 g) {
-    vec2 c = g - floor(g / 2.0 + 0.5) * 2.0;
-    vec2 a = abs(c);
-    float px = max(fwidth(g.x), 0.01) * 1.3;
-    float h = step(a.x, 0.2) * (1.0 - smoothstep(0.0, px, a.y - 0.02));
-    float v = step(a.y, 0.2) * (1.0 - smoothstep(0.0, px, a.x - 0.02));
-    return max(h, v);
   }
 
   void main() {
     vec2 g = vLocal / ${CELL.toFixed(1)};
     g.y += uFlow;
     float r = length(vLocal / ${(SHEET / 2).toFixed(1)});
-    float fade = 1.0 - smoothstep(0.35, 1.0, r);
+    float fade = 1.0 - smoothstep(0.32, 0.98, r);
     fade *= smoothstep(0.6, 3.0, vDepth);
-    float a = max(lines(g) * mix(0.32, 0.14, uLight), plusMark(g) * mix(0.9, 0.55, uLight));
-    a *= fade * uOpacity;
+    float dots = dotMatrix(g) * 0.42;
+    float grid = softGrid(g) * 0.07;
+    float a = max(dots, grid) * fade * uOpacity;
     if (a < 0.003) discard;
-    gl_FragColor = vec4(uLine, a);
+    float waveMix = 0.5 + 0.5 * sin(vLocal.x * 0.14 + vLocal.y * 0.11 + uTime * 0.35);
+    vec3 gBlue = vec3(0.26, 0.52, 0.96);
+    vec3 gViolet = vec3(0.61, 0.45, 0.80);
+    vec3 tint = mix(gBlue, gViolet, waveMix);
+    vec3 col = mix(uLine, tint, 0.45);
+    gl_FragColor = vec4(col, a);
   }
 `;
 

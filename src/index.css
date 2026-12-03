@@ -726,15 +726,14 @@ a.sp-card:hover { transform: translateY(-6px); }
 .line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .line-mask > span { display: block; }
 
-.split-word { display: inline-block; white-space: nowrap; perspective: 700px; }
+.split-word { display: inline-block; white-space: nowrap; }
 .split-char {
   --k: clamp(0, calc(var(--d, 0) * (1.5 + var(--i) * 0.075)), 1);
   display: inline-block;
   transform-origin: 50% 100%;
-  transform: translate3d(0, calc(var(--k) * 1.1em), 0) skewY(calc(var(--k) * -30deg)) scaleY(calc(1 - var(--k) * 0.5));
+  transform: translate3d(0, calc(var(--k) * 0.55em), 0);
   opacity: calc(1 - var(--k) * 1.15);
 }
-[data-arriving="true"] .split-char { filter: blur(calc(var(--k) * 10px)); }
 
 .grain {
   position: fixed; inset: -50%; z-index: 55; pointer-events: none; opacity: 0.07;

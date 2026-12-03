@@ -15,11 +15,11 @@ import { worldState } from './store';
 import { LOW_POWER } from './quality';
 import { LOGO_EDGE_POINTS, LOGO_SOLID_POINTS } from './logoPoints';
 
-const DARK = new Color('#05060a');
-const LIGHT_BG = new Color('#eceef3');
+const DARK = new Color('#000000');
+const LIGHT_BG = new Color('#121316');
 const LINE_DARK = new Color('#ffffff');
-const LINE_LIGHT = new Color('#11131a');
-const TILE_BLUE = new Color('#1f3dff');
+const LINE_LIGHT = new Color('#8ab4f8');
+const TILE_BLUE = new Color('#16181d');
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
 const N = TILE_COUNT;
@@ -128,8 +128,11 @@ const starLogoFragment = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     float a = (1.0 - smoothstep(0.12, 0.5, d)) * vTwinkle * uOpacity;
     if (a < 0.004) discard;
-    vec3 color = mix(vec3(1.0), vec3(0.62, 0.72, 1.0), smoothstep(0.0, 0.55, vMix));
-    color = mix(color, vec3(0.36, 0.48, 1.0), smoothstep(0.55, 1.0, vMix));
+    vec3 gWhite = vec3(1.0);
+    vec3 gBlue = vec3(0.32, 0.56, 0.98);
+    vec3 gViolet = vec3(0.65, 0.48, 0.88);
+    vec3 color = mix(gWhite, gBlue, smoothstep(0.0, 0.55, vMix));
+    color = mix(color, gViolet, smoothstep(0.55, 1.0, vMix));
     gl_FragColor = vec4(color * a * 1.25, a);
   }
 `;
@@ -171,11 +174,13 @@ export default class World {
 
     this.camera = new PerspectiveCamera(40, 1, 0.1, 220);
 
-    const key = new DirectionalLight('#ffffff', 1.1);
+    const key = new DirectionalLight('#ffffff', 1.25);
     key.position.set(-4, 6, 8);
-    const rim = new DirectionalLight('#5c78ff', 1.6);
-    rim.position.set(8, 2, -2);
-    this.scene.add(key, rim);
+    const rim = new DirectionalLight('#4285f4', 1.8);
+    rim.position.set(8, 3, -2);
+    const fill = new DirectionalLight('#9b72cb', 1.1);
+    fill.position.set(-7, -2, 4);
+    this.scene.add(key, rim, fill);
 
     this.buildSky();
     this.buildDust();
@@ -213,7 +218,7 @@ export default class World {
       blending: AdditiveBlending,
       transparent: true,
       uniforms: {
-        uColor: { value: new Color('#2a56ff') },
+        uColor: { value: new Color('#4285f4') },
         uSun: { value: new Vector3(0.75, 0.22, -0.62).normalize() },
         uStrength: { value: 0 },
       },
@@ -346,13 +351,13 @@ export default class World {
     const icons = [...SERVICE_ICONS, ...EXTRA_ICONS];
     const material = new MeshPhysicalMaterial({
       color: TILE_BLUE,
-      metalness: 0,
-      roughness: 0.42,
+      metalness: 0.15,
+      roughness: 0.18,
       clearcoat: LOW_POWER ? 0 : 1,
-      clearcoatRoughness: 0.06,
-      envMapIntensity: 0.32,
-      emissive: new Color('#0a21c8'),
-      emissiveIntensity: 0.38,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 0.9,
+      emissive: new Color('#1c2b4f'),
+      emissiveIntensity: 0.28,
     });
     this.tiles = [];
     this.group = new Group();
@@ -389,9 +394,10 @@ export default class World {
     canvas.height = 256;
     const ctx = canvas.getContext('2d');
     const glow = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    glow.addColorStop(0, 'rgba(90, 120, 255, 1)');
-    glow.addColorStop(0.4, 'rgba(58, 91, 255, 0.35)');
-    glow.addColorStop(1, 'rgba(58, 91, 255, 0)');
+    glow.addColorStop(0, 'rgba(66, 133, 244, 0.85)');
+    glow.addColorStop(0.38, 'rgba(155, 114, 203, 0.35)');
+    glow.addColorStop(0.7, 'rgba(217, 101, 112, 0.12)');
+    glow.addColorStop(1, 'rgba(66, 133, 244, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, 256, 256);
     this.logoGlow = new Sprite(new SpriteMaterial({
