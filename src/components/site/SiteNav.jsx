@@ -65,7 +65,7 @@ export default function SiteNav({ chapter, onBook }) {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Main" className="md:hidden px-5 pb-6 pt-2 bg-[#05060a]/95 backdrop-blur text-white">
+        <nav id="mobile-menu" aria-label="Main" className="md:hidden px-5 pb-6 pt-2 bg-[#1E1F20]/95 backdrop-blur text-[#E3E3E3]">
           {LINKS.map((l) => (
             <a
               key={l.id}

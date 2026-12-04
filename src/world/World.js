@@ -15,11 +15,11 @@ import { worldState } from './store';
 import { LOW_POWER } from './quality';
 import { LOGO_EDGE_POINTS, LOGO_SOLID_POINTS } from './logoPoints';
 
-const DARK = new Color('#000000');
-const LIGHT_BG = new Color('#121316');
-const LINE_DARK = new Color('#ffffff');
-const LINE_LIGHT = new Color('#8ab4f8');
-const TILE_BLUE = new Color('#16181d');
+const DARK = new Color('#131314');
+const LIGHT_BG = new Color('#1E1F20');
+const LINE_DARK = new Color('#A8C7FA');
+const LINE_LIGHT = new Color('#A8C7FA');
+const TILE_BLUE = new Color('#1E1F20');
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
 const N = TILE_COUNT;
@@ -356,8 +356,8 @@ export default class World {
       clearcoat: LOW_POWER ? 0 : 1,
       clearcoatRoughness: 0.08,
       envMapIntensity: 0.9,
-      emissive: new Color('#1c2b4f'),
-      emissiveIntensity: 0.28,
+      emissive: new Color('#1A3A6E'),
+      emissiveIntensity: 0.22,
     });
     this.tiles = [];
     this.group = new Group();

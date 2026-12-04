@@ -5,7 +5,7 @@ import { SERVICES_DATA } from '../data/services';
 import { CONTACT } from '../data/contact';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
-const field = 'w-full px-3.5 py-3 bg-[#05060a] border border-white/[0.18] rounded-[2px] text-[16px] text-white placeholder:text-[#7f8799] focus:outline-none focus:border-[#8fa2ff]';
+const field = 'w-full px-3.5 py-3 bg-[#131314] border border-[#444746] rounded-[12px] text-[16px] text-[#E3E3E3] placeholder:text-[#8E918F] focus:outline-none focus:border-[#A8C7FA]';
 const chip = (on) =>
   `focus-ring px-3 py-2.5 rounded-[2px] text-[14px] border text-center transition-colors cursor-pointer ${
     on ? 'border-[#4b88f0] bg-[#2b6ad2] text-white' : 'border-white/[0.16] text-white/75 hover:text-white hover:border-white/35'
@@ -83,7 +83,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#05060a]/85"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#131314]/85"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div

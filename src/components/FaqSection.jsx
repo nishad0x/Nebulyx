@@ -28,7 +28,7 @@ export default function FaqSection() {
             const panelId = `faq-panel-${i}`;
             const buttonId = `faq-button-${i}`;
             return (
-              <div key={item.q} className="stagger-item border-b border-white/[0.14] bg-[#05060a]/70 backdrop-blur-[2px]" style={{ '--i': i + 2 }}>
+              <div key={item.q} className="stagger-item border-b border-[#444746]/60 bg-[#131314]/80 backdrop-blur-[2px]" style={{ '--i': i + 2 }}>
                 <h3>
                   <button
                     id={buttonId}

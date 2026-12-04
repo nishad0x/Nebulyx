@@ -49,33 +49,27 @@ export function Welcome({ onBook }) {
           alt=""
           className="h-full w-full object-cover object-right [mask-image:radial-gradient(ellipse_at_85%_50%,black_35%,transparent_75%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#05060a] via-[#05060a]/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#05060a] via-transparent to-[#05060a]/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#131314] via-[#131314]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#131314] via-transparent to-[#131314]/70" />
       </div>
 
       <div data-depth className="relative min-h-[100svh] flex items-end">
-      <div aria-hidden="true" className="absolute left-1/2 bottom-5 -translate-x-1/2">
-        <div data-reveal className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#8a91a3]">
-          <span>Scroll</span>
-          <span className="scroll-cue" />
-        </div>
-      </div>
       <div className="w-full mx-auto max-w-[1600px] px-5 sm:px-8 pb-24 sm:pb-20 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
         <div>
-          <div data-reveal className="mb-6 inline-flex items-center gap-2.5 rounded-full gflow-pill px-3.5 py-1.5 text-[12px] font-medium text-white/90">
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[#1E1F20]/90 border border-[#444746] px-3.5 py-1.5 text-[12px] font-medium text-[#E3E3E3]">
             <img src="/nebulyx-logo-transparent.png" alt="" className="w-4 h-4 object-contain" />
             <span>Nebulyx Studio</span>
-            <span className="text-white/35">·</span>
-            <span className="text-[#989aff]">Design, AI & Growth</span>
+            <span className="text-[#8E918F]">·</span>
+            <span className="text-[#A8C7FA]">Design, AI & Growth</span>
           </div>
-          <h1 className="min-w-0 font-display font-medium text-white text-[clamp(3rem,6.9vw,8.4rem)] leading-[0.94] tracking-[-0.03em]">
+          <h1 className="min-w-0 font-display font-medium text-[#FFFFFF] text-[clamp(3rem,6.9vw,8.4rem)] leading-[0.94] tracking-[-0.03em]">
             <span className="sr-only">Websites, AI automation and growth for founders: </span>
-            <span className="line-mask"><span data-line>Your whole launch,</span></span>
-            <span className="line-mask"><span data-line className="gflow-text-gradient">one team.</span></span>
+            <span className="block">Your whole launch,</span>
+            <span className="block text-[#A8C7FA]">one team.</span>
           </h1>
         </div>
-        <div data-reveal className="lg:max-w-sm shrink-0">
-          <p className="text-[17px] leading-relaxed text-[#b6bccb]">
+        <div className="lg:max-w-sm shrink-0">
+          <p className="text-[17px] leading-relaxed text-[#C4C7C5]">
             Website, AI automations, social growth, AI search and your online store, designed and built by senior engineers in a fixed-length sprint. You own all of it.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
@@ -158,15 +152,15 @@ export function Services({ onBookService }) {
                       onClick={() => jump(i)}
                       className={`relative focus-ring rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
                         isActive
-                          ? 'text-black'
-                          : 'bg-white/[0.06] text-white/75 border border-white/[0.12] hover:bg-white/[0.12] hover:text-white'
+                          ? 'text-[#062E6F]'
+                          : 'bg-[#1E1F20] text-[#C4C7C5] border border-[#444746] hover:bg-[#282A2C] hover:text-[#E3E3E3]'
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="gflow-active-tab"
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-white shadow-[0_4px_20px_rgba(255,255,255,0.22)]"
+                          className="absolute inset-0 rounded-full bg-[#A8C7FA] shadow-[0_2px_12px_rgba(168,199,250,0.25)]"
                         />
                       )}
                       <span className="relative z-10">{item.shortTitle}</span>
@@ -192,10 +186,10 @@ export function Services({ onBookService }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.99 }}
                   transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
-                  className="rounded-[24px] border border-white/[0.14] bg-gradient-to-b from-[#1c1c1e]/85 to-[#121316]/95 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.12)] grid md:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center"
+                  className="rounded-[24px] border border-[#444746]/70 bg-[#1E1F20]/90 p-6 sm:p-8 backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.55)] grid md:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-8 items-center"
                 >
                   <div>
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[#4b88f0]/15 border border-[#4b88f0]/30 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#989aff]">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[#A8C7FA]/15 border border-[#A8C7FA]/30 px-3 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#A8C7FA]">
                       <span>0{active + 1}</span>
                       <span>·</span>
                       <span>{s.shortTitle}</span>
@@ -444,7 +438,7 @@ export function Work() {
 function SamplePanel({ sample, index, reveal, drift }) {
   const n = String(index + 1).padStart(2, '0');
   return (
-    <article className="sample-card relative overflow-hidden rounded-[24px] border border-white/[0.14] bg-gradient-to-b from-[#1c1c1e]/95 to-[#121316]/98 text-white p-6 sm:p-10 grid md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-center backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.12)]">
+    <article className="sample-card relative overflow-hidden rounded-[24px] border border-[#444746]/70 bg-[#1E1F20]/95 text-[#E3E3E3] p-6 sm:p-10 grid md:grid-cols-[1.05fr_1fr] gap-6 md:gap-10 items-center backdrop-blur-2xl shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
       <span
         aria-hidden="true"
         className="absolute -right-4 -bottom-10 font-display font-medium leading-none tracking-[-0.06em] text-[clamp(8rem,22vw,20rem)] text-white/[0.04] select-none"
