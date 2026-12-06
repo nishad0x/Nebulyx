@@ -5,10 +5,10 @@ import { SERVICES_DATA } from '../data/services';
 import { CONTACT } from '../data/contact';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
-const field = 'w-full px-3.5 py-3 bg-[#131314] border border-[#444746] rounded-[12px] text-[16px] text-[#E3E3E3] placeholder:text-[#8E918F] focus:outline-none focus:border-[#A8C7FA]';
+const field = 'w-full px-4 py-3 bg-black/60 border border-white/[0.14] rounded-2xl text-[15px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#989aff] transition-colors';
 const chip = (on) =>
-  `focus-ring px-3 py-2.5 rounded-[2px] text-[14px] border text-center transition-colors cursor-pointer ${
-    on ? 'border-[#4b88f0] bg-[#2b6ad2] text-white' : 'border-white/[0.16] text-white/75 hover:text-white hover:border-white/35'
+  `focus-ring px-3.5 py-2.5 rounded-full text-[13px] font-medium border text-center transition-colors cursor-pointer ${
+    on ? 'border-white bg-white text-black' : 'border-white/[0.14] bg-white/[0.04] text-white/75 hover:text-white hover:border-white/30'
   }`;
 
 // App mounts this only while open, so state resets and preselectedService applies on each open.
@@ -83,7 +83,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#131314]/85"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
       onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
@@ -91,43 +91,43 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
         role="dialog"
         aria-modal="true"
         aria-labelledby="consult-title"
-        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto bg-[#0b0d14] border border-white/[0.16] p-6 sm:p-8"
+        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-[28px] bg-[#161718]/95 border border-white/[0.14] p-6 sm:p-8 shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="focus-ring absolute top-4 right-4 w-11 h-11 grid place-items-center text-[#b6bccb] hover:text-white"
+          className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-white/[0.06] border border-white/[0.1] grid place-items-center text-white/70 hover:text-white hover:border-white/25 transition-colors"
         >
-          <X className="w-5 h-5" aria-hidden="true" />
+          <X className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {isSuccess ? (
           <div className="py-8" role="status">
-            <span className="grid place-items-center rounded-full w-11 h-11 bg-[#2b6ad2] text-white" aria-hidden="true">
+            <span className="grid place-items-center rounded-full w-11 h-11 bg-white text-black" aria-hidden="true">
               <Check className="w-5 h-5" />
             </span>
-            <h2 id="consult-title" className="mt-6 font-display text-white text-[30px] leading-tight tracking-[-0.03em]">Request sent</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-[#b6bccb]">
+            <h2 id="consult-title" className="mt-6 font-display font-medium text-white text-[30px] leading-tight tracking-[-0.03em]">Request sent</h2>
+            <p className="mt-3 text-[16px] leading-relaxed text-white/70">
               Thanks, {formData.name}. We'll email you at <span className="text-white">{formData.email}</span> to set up a time for your call.
             </p>
-            <button type="button" onClick={onClose} className="btn-primary h-12 px-5 text-sm mt-8">
+            <button type="button" onClick={onClose} className="btn-primary h-11 px-6 text-[14px] mt-8">
               Done
             </button>
           </div>
         ) : (
           <>
-            <h2 id="consult-title" className="pr-10 font-display text-white text-[30px] leading-tight tracking-[-0.03em]">
+            <h2 id="consult-title" className="pr-10 font-display font-medium text-white text-[28px] sm:text-[30px] leading-tight tracking-[-0.03em]">
               Book a scoping call
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#b6bccb]">
+            <p className="mt-2.5 text-[15px] leading-relaxed text-white/65">
               A short call to understand what you want to build. Tell us a little about your project and we'll email you to set up a time.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="consult-name" className="block text-[13px] text-[#d5d9e3] mb-1.5">Your name</label>
+                  <label htmlFor="consult-name" className="block text-[13px] font-medium text-white/80 mb-1.5">Your name</label>
                   <input
                     id="consult-name"
                     type="text"
@@ -140,7 +140,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
                   />
                 </div>
                 <div>
-                  <label htmlFor="consult-email" className="block text-[13px] text-[#d5d9e3] mb-1.5">Email</label>
+                  <label htmlFor="consult-email" className="block text-[13px] font-medium text-white/80 mb-1.5">Email</label>
                   <input
                     id="consult-email"
                     type="email"
@@ -155,17 +155,17 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <label htmlFor="consult-service" className="block text-[13px] text-[#d5d9e3] mb-1.5">What do you need help with?</label>
+                <label htmlFor="consult-service" className="block text-[13px] font-medium text-white/80 mb-1.5">What do you need help with?</label>
                 <select id="consult-service" value={service} onChange={(e) => setService(e.target.value)} className={field}>
                   {SERVICES_DATA.map((s) => (
-                    <option key={s.id} value={s.title}>{s.shortTitle}</option>
+                    <option key={s.id} value={s.title} className="bg-[#161718]">{s.shortTitle}</option>
                   ))}
-                  <option value="Several services">Several of these</option>
+                  <option value="Several services" className="bg-[#161718]">Several of these</option>
                 </select>
               </div>
 
               <div>
-                <div id="consult-stage-label" className="block text-[13px] text-[#d5d9e3] mb-1.5">Where is your business now?</div>
+                <div id="consult-stage-label" className="block text-[13px] font-medium text-white/80 mb-1.5">Where is your business now?</div>
                 <div role="group" aria-labelledby="consult-stage-label" className="grid grid-cols-3 gap-2">
                   {['Just starting', 'Growing', 'Established'].map((s) => (
                     <button key={s} type="button" aria-pressed={stage === s} onClick={() => setStage(s)} className={chip(stage === s)}>
@@ -176,7 +176,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <div id="consult-time-label" className="block text-[13px] text-[#d5d9e3] mb-1.5">Best time for a call</div>
+                <div id="consult-time-label" className="block text-[13px] font-medium text-white/80 mb-1.5">Best time for a call</div>
                 <div role="group" aria-labelledby="consult-time-label" className="grid grid-cols-2 gap-2">
                   {dates.map((d) => (
                     <button key={d} type="button" aria-pressed={selectedDate === d} onClick={() => setSelectedDate(d)} className={chip(selectedDate === d)}>
@@ -187,7 +187,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <label htmlFor="consult-message" className="block text-[13px] text-[#d5d9e3] mb-1.5">What do you want to build? (optional)</label>
+                <label htmlFor="consult-message" className="block text-[13px] font-medium text-white/80 mb-1.5">What do you want to build? (optional)</label>
                 <textarea
                   id="consult-message"
                   rows="3"
@@ -218,7 +218,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
                 {isSubmitting ? 'Sending…' : 'Send request'}
               </button>
 
-              <p className="text-[13px] text-[#9aa1b2]">
+              <p className="text-[13px] text-white/55">
                 No commitment. You'll get a written scope and price before anything starts. Prefer email? Write to{' '}
                 <a href={`mailto:${CONTACT.email}`} className="focus-ring text-white underline decoration-white/30 underline-offset-4">{CONTACT.email}</a>.
               </p>

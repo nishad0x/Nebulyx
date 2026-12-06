@@ -1,0 +1,2550 @@
+{
+ "url": "index.html",
+ "at": "2026-12-06T02:10:42.228Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.13,
+    0.7,
+    0.66,
+    0.57,
+    0.43,
+    0.56,
+    0.42,
+    0.36,
+    0.33
+   ],
+   "motion": {
+    "elements": 87,
+    "css": 65,
+    "transitions": 6,
+    "scripted": 16,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7391,
+     "screens": 8.2,
+     "words": 757,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Nebulyx",
+     "words": 1,
+     "chars": 7,
+     "lines": 1,
+     "size": 96,
+     "vw": 6.7,
+     "font": "Plus Jakarta Sans",
+     "weight": 500,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.38,
+     "top": 247,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Nebulyx",
+     "words": 1,
+     "lines": 1,
+     "size": 96,
+     "font": "Plus Jakarta Sans"
+    },
+    "headings": [
+     {
+      "text": "Nebulyx",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 96,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.38,
+      "top": 247,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Unlock your best launch work",
+      "words": 5,
+      "chars": 28,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 906,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Five launch disciplines",
+      "words": 3,
+      "chars": 23,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 1952,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How a launch ships",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 3497,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Workflows tailored to your stack",
+      "words": 5,
+      "chars": 32,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 4436,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Sample Sprints",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 5424,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Questions?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 6127,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us what you want to build",
+      "words": 7,
+      "chars": 30,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 6968,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 6,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Google Sans Text",
+       "share": 0.9,
+       "mono": false
+      },
+      {
+       "family": "Plus Jakarta Sans",
+       "share": 0.1,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      16,
+      18,
+      24,
+      52,
+      96
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Google Sans Text",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18.3
+     },
+     "measureChars": 40,
+     "max": {
+      "size": 96,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "text": "Nebulyx"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.21,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#000000",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#4285f4",
+       "top": -95,
+       "hsl": {
+        "h": 217,
+        "s": 0.89,
+        "l": 0.61
+       }
+      },
+      {
+       "color": "#141517",
+       "top": 1085,
+       "hsl": {
+        "h": 220,
+        "s": 0.07,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.96
+      },
+      {
+       "color": "#000000",
+       "share": 0.04
+      },
+      {
+       "color": "#989aff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 23,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book a call",
+      "Book a scoping call",
+      "Explore disciplines"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 43,
+     "boxRadius": 22,
+     "squareMedia": 0,
+     "roundedMedia": 9,
+     "mediaRadius": 22,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 2660
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 10,
+     "fixed": true,
+     "height": 68,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "google sans text",
+     "plus jakarta sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 7391,
+    "margins": {
+     "left": 120,
+     "right": 120
+    },
+    "sections": [
+     {
+      "sel": "section#overview.relative.min-h-[90vh]",
+      "tag": "section",
+      "top": 0,
+      "height": 810,
+      "words": 28,
+      "media": 8,
+      "middle": 600,
+      "heading": {
+       "text": "Nebulyx",
+       "size": 96,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 450,
+      "textRight": 450,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#showcase.relative.py-16",
+      "tag": "section",
+      "top": 810,
+      "height": 1046,
+      "words": 29,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Unlock your best launch work",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 120,
+      "textLeft": 184,
+      "textRight": 381,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.pointer-events-none.absolute",
+      "tag": "div",
+      "top": 1896,
+      "height": 460,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.relative.z-10",
+      "tag": "div",
+      "top": 1952,
+      "height": 1354,
+      "words": 252,
+      "media": 5,
+      "middle": 0,
+      "heading": {
+       "text": "Website Building",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 152,
+      "right": 170,
+      "textLeft": 152,
+      "textRight": 170,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#process.relative.py-16",
+      "tag": "section",
+      "top": 3401,
+      "height": 939,
+      "words": 127,
+      "media": 0,
+      "middle": 6,
+      "heading": {
+       "text": "How a launch ships",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 156,
+      "textLeft": 144,
+      "textRight": 156,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.relative.py-16",
+      "tag": "section",
+      "top": 4340,
+      "height": 931,
+      "words": 127,
+      "media": 1,
+      "middle": 32,
+      "heading": {
+       "text": "Workflows tailored to your stack",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 172,
+      "textLeft": 152,
+      "textRight": 172,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#work.relative.py-16",
+      "tag": "section",
+      "top": 5271,
+      "height": 760,
+      "words": 89,
+      "media": 0,
+      "middle": 84,
+      "heading": {
+       "text": "Sample Sprints",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 120,
+      "textLeft": 120,
+      "textRight": 120,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq.relative.py-16",
+      "tag": "section",
+      "top": 6031,
+      "height": 857,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Questions?",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 120,
+      "textLeft": 120,
+      "textRight": 763,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.relative.py-16",
+      "tag": "footer",
+      "top": 6888,
+      "height": 504,
+      "words": 49,
+      "media": 0,
+      "middle": 20,
+      "heading": {
+       "text": "Tell us what you want to build",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 120,
+      "textLeft": 120,
+      "textRight": 120,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Nebulyx",
+      "size": 96,
+      "top": 247,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 144,
+      "n": 8
+     },
+     {
+      "x": 120,
+      "n": 2
+     },
+     {
+      "x": 559,
+      "n": 2
+     },
+     {
+      "x": 694,
+      "n": 2
+     },
+     {
+      "x": 762,
+      "n": 2
+     },
+     {
+      "x": 965,
+      "n": 2
+     },
+     {
+      "x": 872,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.26,
+    "voidBox": {
+     "x": 0,
+     "y": 660,
+     "w": 1380,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.18,
+    0.6,
+    0.86,
+    0.71,
+    0.43,
+    0.68,
+    0.8,
+    0.4,
+    0.55,
+    0.31
+   ],
+   "motion": {
+    "elements": 81,
+    "css": 65,
+    "transitions": 0,
+    "scripted": 16,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 9768,
+     "screens": 9.5,
+     "words": 749,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Nebulyx",
+     "words": 1,
+     "chars": 7,
+     "lines": 1,
+     "size": 61.4,
+     "vw": 8,
+     "font": "Plus Jakarta Sans",
+     "weight": 500,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.7,
+     "top": 319,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Nebulyx",
+     "words": 1,
+     "lines": 1,
+     "size": 61.4,
+     "font": "Plus Jakarta Sans"
+    },
+    "headings": [
+     {
+      "text": "Nebulyx",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 61.4,
+      "vw": 8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.7,
+      "top": 319,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Unlock your best launch work",
+      "words": 5,
+      "chars": 28,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1018,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Five launch disciplines",
+      "words": 3,
+      "chars": 23,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1787,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How a launch ships",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4613,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Workflows tailored to your stack",
+      "words": 5,
+      "chars": 32,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 5868,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Sample Sprints",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 7288,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Questions?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 8517,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us what you want to build",
+      "words": 7,
+      "chars": 30,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 9337,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 8,
+     "maxLines": 1,
+     "over2Lines": 0,
+     "statements": 0,
+     "centered": 6,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Google Sans Text",
+       "share": 0.89,
+       "mono": false
+      },
+      {
+       "family": "Plus Jakarta Sans",
+       "share": 0.11,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      16,
+      18,
+      24,
+      32,
+      61
+     ],
+     "sizeCount": 6,
+     "notLoaded": [],
+     "body": {
+      "font": "Google Sans Text",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18.3
+     },
+     "measureChars": 35,
+     "max": {
+      "size": 61.4,
+      "vw": 8,
+      "font": "Plus Jakarta Sans",
+      "text": "Nebulyx"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.21,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#000000",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#141517",
+       "top": 1175,
+       "hsl": {
+        "h": 220,
+        "s": 0.07,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.96
+      },
+      {
+       "color": "#000000",
+       "share": 0.04
+      },
+      {
+       "color": "#989aff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 23,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book a call",
+      "Book a scoping call",
+      "Explore disciplines"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 43,
+     "boxRadius": 22,
+     "squareMedia": 0,
+     "roundedMedia": 9,
+     "mediaRadius": 22,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 2980
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.1
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 68,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "google sans text",
+     "plus jakarta sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 9768,
+    "margins": {
+     "left": 32,
+     "right": 32
+    },
+    "sections": [
+     {
+      "sel": "section#overview.relative.min-h-[90vh]",
+      "tag": "section",
+      "top": 0,
+      "height": 922,
+      "words": 28,
+      "media": 8,
+      "middle": 1246,
+      "heading": {
+       "text": "Nebulyx",
+       "size": 61,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 114,
+      "textRight": 114,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#showcase.relative.py-16",
+      "tag": "section",
+      "top": 922,
+      "height": 769,
+      "words": 29,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Unlock your best launch work",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 96,
+      "right": 121,
+      "textLeft": 96,
+      "textRight": 121,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.pointer-events-none.absolute",
+      "tag": "div",
+      "top": 1731,
+      "height": 460,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.relative.z-10",
+      "tag": "div",
+      "top": 1787,
+      "height": 2635,
+      "words": 252,
+      "media": 5,
+      "middle": 0,
+      "heading": {
+       "text": "Website Building",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 64,
+      "right": 72,
+      "textLeft": 64,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#process.relative.py-16",
+      "tag": "section",
+      "top": 4517,
+      "height": 1255,
+      "words": 127,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "How a launch ships",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 56,
+      "textRight": 56,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.relative.py-16",
+      "tag": "section",
+      "top": 5772,
+      "height": 1419,
+      "words": 127,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Workflows tailored to your stack",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 64,
+      "right": 72,
+      "textLeft": 64,
+      "textRight": 72,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#work.relative.py-16",
+      "tag": "section",
+      "top": 7192,
+      "height": 1230,
+      "words": 89,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Sample Sprints",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 68,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq.relative.py-16",
+      "tag": "section",
+      "top": 8421,
+      "height": 836,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Questions?",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 179,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.relative.py-16",
+      "tag": "footer",
+      "top": 9257,
+      "height": 511,
+      "words": 49,
+      "media": 0,
+      "middle": 20,
+      "heading": {
+       "text": "Tell us what you want to build",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 38,
+      "textLeft": 32,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Nebulyx",
+      "size": 61,
+      "top": 319,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 56,
+      "n": 12
+     },
+     {
+      "x": 32,
+      "n": 3
+     },
+     {
+      "x": 68,
+      "n": 2
+     },
+     {
+      "x": 426,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.31,
+    0.7,
+    0.86,
+    0.91,
+    0.92,
+    0.72,
+    0.51,
+    0.65,
+    0.86,
+    0.54,
+    0.67,
+    0.62
+   ],
+   "motion": {
+    "elements": 81,
+    "css": 65,
+    "transitions": 0,
+    "scripted": 16,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 10636,
+     "screens": 12.6,
+     "words": 749,
+     "img": 10,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 9,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg",
+      "nebulyx-glass-effect.jpg"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Nebulyx",
+     "words": 1,
+     "chars": 7,
+     "lines": 1,
+     "size": 52,
+     "vw": 13.3,
+     "font": "Plus Jakarta Sans",
+     "weight": 500,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 199,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Nebulyx",
+     "words": 1,
+     "lines": 1,
+     "size": 52,
+     "font": "Plus Jakarta Sans"
+    },
+    "headings": [
+     {
+      "text": "Nebulyx",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 199,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Unlock your best launch work",
+      "words": 5,
+      "chars": 28,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 824,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Five launch disciplines",
+      "words": 3,
+      "chars": 23,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1404,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Website Building",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 1849,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "AI Automations",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 2470,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Social Media Growth",
+      "words": 3,
+      "chars": 19,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 3065,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "AI Search Visibility (AEO & GEO)",
+      "words": 6,
+      "chars": 32,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 3660,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Online Stores & Dropshipping",
+      "words": 4,
+      "chars": 28,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 4335,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "How a launch ships",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4779,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Scope",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.19,
+      "top": 4985,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Build",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 5155,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Test",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.12,
+      "top": 5325,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Handover",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.28,
+      "top": 5495,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Workflows tailored to your stack",
+      "words": 5,
+      "chars": 32,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6205,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Website Building",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 7154,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "AI Automations",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 7267,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Social Media Growth",
+      "words": 3,
+      "chars": 19,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 7379,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "AI Search Visibility (AEO & GEO)",
+      "words": 6,
+      "chars": 32,
+      "lines": 3,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 7522,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Online Stores & Dropshipping",
+      "words": 4,
+      "chars": 28,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 7694,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Sample Sprints",
+      "words": 2,
+      "chars": 14,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7953,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Kestrel Notes",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 8221,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Saffron & Salt",
+      "words": 3,
+      "chars": 14,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 8316,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Bramble",
+      "words": 1,
+      "chars": 7,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 8411,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Harbour Legal",
+      "words": 2,
+      "chars": 13,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 8506,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Searchable meeting notes",
+      "words": 3,
+      "chars": 24,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 8633,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Questions?",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 9184,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us what you want to build",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10051,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 27,
+     "maxLines": 3,
+     "over2Lines": 0,
+     "statements": 5,
+     "centered": 6,
+     "medianWords": 3,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Google Sans Text",
+       "share": 0.89,
+       "mono": false
+      },
+      {
+       "family": "Plus Jakarta Sans",
+       "share": 0.11,
+       "mono": false
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      14,
+      15,
+      16,
+      18,
+      24,
+      32,
+      52
+     ],
+     "sizeCount": 7,
+     "notLoaded": [],
+     "body": {
+      "font": "Google Sans Text",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18.3
+     },
+     "measureChars": 38,
+     "max": {
+      "size": 52,
+      "vw": 13.3,
+      "font": "Plus Jakarta Sans",
+      "text": "Nebulyx"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0,
+     "centerShare": 0.21,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#000000",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#141517",
+       "top": 1036,
+       "hsl": {
+        "h": 220,
+        "s": 0.07,
+        "l": 0.08
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.96
+      },
+      {
+       "color": "#000000",
+       "share": 0.04
+      },
+      {
+       "color": "#989aff",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 23,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book a call",
+      "Book a scoping call",
+      "Explore disciplines"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 0,
+     "hairlineSamples": [],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 49,
+     "boxRadius": 22,
+     "squareMedia": 0,
+     "roundedMedia": 9,
+     "mediaRadius": 22,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 2777
+      },
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 9250
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 1,
+     "fixed": true,
+     "height": 68,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "google sans text",
+     "plus jakarta sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 10636,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section#overview.relative.min-h-[90vh]",
+      "tag": "section",
+      "top": 0,
+      "height": 760,
+      "words": 28,
+      "media": 8,
+      "middle": 1256,
+      "heading": {
+       "text": "Nebulyx",
+       "size": 52,
+       "tag": "h1"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": 27,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#showcase.relative.py-16",
+      "tag": "section",
+      "top": 760,
+      "height": 581,
+      "words": 29,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Unlock your best launch work",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": true,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.pointer-events-none.absolute",
+      "tag": "div",
+      "top": 1380,
+      "height": 460,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.relative.z-10",
+      "tag": "div",
+      "top": 1404,
+      "height": 3247,
+      "words": 252,
+      "media": 5,
+      "middle": 0,
+      "heading": {
+       "text": "Website Building",
+       "size": 24,
+       "tag": "h3"
+      },
+      "left": 23,
+      "right": 23,
+      "textLeft": 23,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#process.relative.py-16",
+      "tag": "section",
+      "top": 4715,
+      "height": 1426,
+      "words": 127,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "How a launch ships",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#tools.relative.py-16",
+      "tag": "section",
+      "top": 6141,
+      "height": 1748,
+      "words": 127,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Workflows tailored to your stack",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#work.relative.py-16",
+      "tag": "section",
+      "top": 7889,
+      "height": 1231,
+      "words": 89,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Sample Sprints",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 56,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#faq.relative.py-16",
+      "tag": "section",
+      "top": 9120,
+      "height": 868,
+      "words": 52,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Questions?",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.relative.py-16",
+      "tag": "footer",
+      "top": 9987,
+      "height": 649,
+      "words": 49,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell us what you want to build",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 23,
+      "textLeft": 20,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [
+     {
+      "top": 556,
+      "height": 264
+     }
+    ],
+    "h1s": [
+     {
+      "text": "Nebulyx",
+      "size": 52,
+      "top": 199,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 44,
+      "n": 16
+     },
+     {
+      "x": 20,
+      "n": 3
+     }
+    ],
+    "leftBlocks": 19,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "font-not-dealt",
+   "width": 1440,
+   "message": "The sheet dealt General Sans and General Sans, but the page renders Google Sans Text, Plus Jakarta Sans.",
+   "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 390,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "d:\\Nebulyx\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "d:\\Nebulyx\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect\\desktop-page-02.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "d:\\Nebulyx\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "d:\\Nebulyx\\.taste-skill\\inspect\\tablet-page-01.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect\\tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "d:\\Nebulyx\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "d:\\Nebulyx\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

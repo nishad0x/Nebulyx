@@ -1,62 +1,108 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import WorldCanvas from './world/WorldCanvas';
-import { useWorldScroll } from './world/useWorldScroll';
-import { useDepthFlight } from './world/useDepthFlight';
-import { worldState } from './world/store';
-import './world/quality';
 import SiteNav from './components/site/SiteNav';
-import ChapterTag from './components/site/ChapterTag';
-import ScrollRail from './components/site/ScrollRail';
 import { Welcome, About, Services, Process, Work, Studio, Contact } from './components/site/Sections';
 import FaqSection from './components/FaqSection';
 import ConsultationDrawer from './components/ConsultationDrawer';
 
+const SECTION_IDS = ['overview', 'showcase', 'services', 'process', 'tools', 'work', 'faq'];
+
 export default function App() {
-  const chapter = useWorldScroll();
+  const [activeId, setActiveId] = useState('overview');
   const [consult, setConsult] = useState(null);
-  useDepthFlight();
-
-  useEffect(() => {
-    worldState.intro = 1;
-  }, []);
-
-  useEffect(() => {
-    if (consult === null) worldState.lenis?.start();
-    else worldState.lenis?.stop();
-  }, [consult]);
-
-  const book = (service = '') => setConsult(service);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (!params.has('book')) return;
     setConsult(params.get('book') || '');
-    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    params.delete('book');
+    const qs = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (qs ? `?${qs}` : '') + window.location.hash);
   }, []);
+
+  useEffect(() => {
+    const els = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!els.length || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-30% 0px -45% 0px', threshold: [0.1, 0.35, 0.65] }
+    );
+
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const book = (service = '') => setConsult(service);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div data-entered="true" className="relative text-[#E3E3E3] antialiased">
-        <WorldCanvas />
-        <div aria-hidden="true" className="vignette" />
-        <SiteNav chapter={chapter} onBook={() => book()} />
-        <ChapterTag chapter={chapter} />
-        <ScrollRail chapter={chapter} />
+      <div className="relative min-h-screen bg-black text-white font-sans antialiased overflow-x-clip">
+        {/* Google Flow Ambient Optical Circles (Flat Fills + Gaussian Blur, Zero Gradients) */}
+        <div aria-hidden="true" className="flow-aura-layer">
+          <div
+            className="flow-aura-blob"
+            style={{
+              width: '48vw',
+              height: '48vw',
+              maxWidth: 680,
+              maxHeight: 680,
+              top: '-10%',
+              left: '8%',
+              backgroundColor: '#4285f4',
+            }}
+          />
+          <div
+            className="flow-aura-blob"
+            style={{
+              width: '44vw',
+              height: '44vw',
+              maxWidth: 620,
+              maxHeight: 620,
+              top: '32%',
+              right: '-6%',
+              animationDelay: '-6s',
+              backgroundColor: '#989aff',
+            }}
+          />
+          <div
+            className="flow-aura-blob"
+            style={{
+              width: '42vw',
+              height: '42vw',
+              maxWidth: 600,
+              maxHeight: 600,
+              bottom: '6%',
+              left: '22%',
+              animationDelay: '-11s',
+              backgroundColor: '#ba8bfc',
+            }}
+          />
+        </div>
 
-        <main>
+        <SiteNav activeId={activeId} onBook={() => book()} />
+
+        <main className="relative z-10 overflow-x-clip">
           <Welcome onBook={() => book()} />
           <About />
           <Services onBookService={book} />
           <Process />
           <Work />
-          <Studio />
+          <Studio onBookService={book} />
           <FaqSection />
           <Contact onBook={() => book()} />
         </main>
 
-        {consult !== null && <ConsultationDrawer onClose={() => setConsult(null)} preselectedService={consult} />}
-        <div aria-hidden="true" className="grain" />
+        {consult !== null && (
+          <ConsultationDrawer onClose={() => setConsult(null)} preselectedService={consult} />
+        )}
       </div>
     </MotionConfig>
   );

@@ -43,12 +43,12 @@ export default function ServicePage({ id, tone = 'dark' }) {
           <a href="/" aria-label="Nebulyx home" className="focus-ring">
             <NebulyxLogo />
           </a>
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8 text-[14px]">
-            <a href="/#services" className={navLink}>Services</a>
-            <a href="/#process" className={navLink}>How it works</a>
-            <a href="/#faq" className={navLink}>FAQ</a>
-            <a href="/journal/" className={navLink}>Journal</a>
-            <a href="/about/" className={navLink}>About</a>
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-2 py-1 text-[13px]">
+            <a href="/#services" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>Disciplines</a>
+            <a href="/#process" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>Capabilities</a>
+            <a href="/#faq" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>FAQ</a>
+            <a href="/journal/" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>Journal</a>
+            <a href="/about/" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>About</a>
           </nav>
           <a href={bookHref(service)} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
         </div>
@@ -56,8 +56,8 @@ export default function ServicePage({ id, tone = 'dark' }) {
 
       <div className="sp-hero-band">
         <div data-hero className="sp-hero-sentinel" aria-hidden="true" />
-        <BgShape color="rgba(0,200,255,0.12)" style={{ '--s': '450px', left: '10%', top: '60px' }} d="0.2s" />
-        <BgShape color="rgba(58,91,255,0.10)" style={{ '--s': '420px', right: '-40px', top: '40px' }} d="0.35s" />
+        <BgShape color="rgba(66,133,244,0.18)" style={{ '--s': '450px', left: '10%', top: '60px' }} d="0.2s" />
+        <BgShape color="rgba(186,139,252,0.14)" style={{ '--s': '420px', right: '-40px', top: '40px' }} d="0.35s" />
         <section className="relative mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 sm:pt-24 text-center">
           <nav aria-label="Breadcrumb" className="relative text-[13px] text-white/50">
             <ol className="flex flex-wrap justify-center gap-2">
@@ -73,11 +73,11 @@ export default function ServicePage({ id, tone = 'dark' }) {
             <a href={`mailto:${CONTACT.email}`} className="focus-ring text-[15px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">{CONTACT.email}</a>
           </div>
 
-          {/* Clean Apple-style Deliverable Specs Pill Bar */}
+          {/* Clean Google Flow Deliverable Specs Pill Bar */}
           <div className="relative mt-12 flex flex-wrap justify-center items-center gap-2.5 max-w-2xl mx-auto" data-io>
             {service.deliverables.slice(0, 4).map((d) => (
-              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md text-[13px] text-white/85 font-medium transition-colors hover:border-white/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00C8FF]" />
+              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-md text-[13px] text-white/85 font-medium transition-colors hover:border-white/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#989aff]" />
                 {d}
               </span>
             ))}
@@ -96,8 +96,8 @@ export default function ServicePage({ id, tone = 'dark' }) {
         </section>
 
         <section className="relative py-16 sm:py-24 px-5 sm:px-8">
-          <BgShape color="rgba(0, 200, 255, 0.08)" style={{ '--s': '560px', left: '-120px', top: '-40px' }} />
-          <BgShape color="rgba(58, 91, 255, 0.08)" style={{ '--s': '480px', right: '-80px', bottom: '-40px' }} d="0.2s" />
+          <BgShape color="rgba(66, 133, 244, 0.14)" style={{ '--s': '560px', left: '-120px', top: '-40px' }} />
+          <BgShape color="rgba(186, 139, 252, 0.12)" style={{ '--s': '480px', right: '-80px', bottom: '-40px' }} d="0.2s" />
           <div className="relative mx-auto max-w-[1200px] grid lg:grid-cols-2 gap-5">
             <div className="sp-card p-7 sm:p-10" data-io style={delay(0)}>
               <h2 className={h2}>What you get</h2>
@@ -230,8 +230,8 @@ export default function ServicePage({ id, tone = 'dark' }) {
         </section>
 
         <section className="relative py-24 sm:py-32 px-5 sm:px-8">
-          <BgShape color="rgba(0, 200, 255, 0.08)" style={{ '--s': '520px', right: '-100px', top: '-20px' }} />
-          <BgShape color="rgba(58, 91, 255, 0.08)" style={{ '--s': '440px', left: '-60px', bottom: '0' }} d="0.2s" />
+          <BgShape color="rgba(66, 133, 244, 0.14)" style={{ '--s': '520px', right: '-100px', top: '-20px' }} />
+          <BgShape color="rgba(152, 154, 255, 0.12)" style={{ '--s': '440px', left: '-60px', bottom: '0' }} d="0.2s" />
           <div className="relative mx-auto max-w-3xl text-center" data-io>
             <h2 className={h2}>Tell us what you want to build</h2>
             <p className="mt-5 mx-auto max-w-xl text-[17px] leading-relaxed">You get a written scope, timeline and price after a short call. No commitment until you approve them.</p>

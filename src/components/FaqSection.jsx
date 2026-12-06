@@ -1,58 +1,90 @@
 import React, { useState } from 'react';
-import Split from './site/Split';
-import { ChevronDown, Plus, Minus } from 'lucide-react';
-import { sound } from '../utils/audio';
+import { motion } from 'motion/react';
 import { FAQS } from '../data/faqs';
+import { CONTACT } from '../data/contact';
+
+const FLOW_EASE = [0.22, 1, 0.36, 1];
 
 export default function FaqSection() {
-  const [openIdx, setOpenIdx] = useState(0);
-
-
-  const toggle = (i) => {
-    sound.playClick();
-    setOpenIdx(openIdx === i ? -1 : i);
-  };
+  const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section id="faq" data-kf="faq" className="relative">
-      <div data-depth className="min-h-[100svh] flex items-center py-28 sm:py-32 px-5 sm:px-8">
-      <div className="w-full mx-auto max-w-3xl">
-        <Split lines={['Questions founders ask us.']} className="font-display font-medium text-white text-[clamp(2.2rem,4.2vw,4rem)] leading-[1] tracking-[-0.02em] text-balance" />
-        <p data-reveal className="mt-5 text-[17px] leading-relaxed text-[#b6bccb]">
-          Cost, process and ownership, answered plainly.
-        </p>
+    <section id="faq" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
+      <div className="max-w-[1200px] mx-auto">
+        <motion.div
+          initial={{ y: 12 }}
+          whileInView={{ y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5, ease: FLOW_EASE }}
+        >
+          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+            Questions?
+          </h2>
+        </motion.div>
 
-        <div className="mt-14 border-t border-white/[0.14]">
-          {FAQS.map((item, i) => {
-            const isOpen = openIdx === i;
-            const panelId = `faq-panel-${i}`;
-            const buttonId = `faq-button-${i}`;
+        <div className="mt-8 sm:mt-10 space-y-3">
+          {FAQS.map((item, idx) => {
+            const isOpen = openIndex === idx;
+            const panelId = `faq-panel-${idx}`;
             return (
-              <div key={item.q} className="stagger-item border-b border-[#444746]/60 bg-[#131314]/80 backdrop-blur-[2px]" style={{ '--i': i + 2 }}>
-                <h3>
-                  <button
-                    id={buttonId}
-                    type="button"
-                    onClick={() => toggle(i)}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    className="focus-ring w-full py-6 text-left flex items-center justify-between gap-6 cursor-pointer"
+              <div
+                key={item.q}
+                className={`transition-colors duration-300 ${
+                  isOpen
+                    ? 'rounded-[24px] bg-[#1c1d20]'
+                    : 'rounded-[32px] bg-[#141517] hover:bg-[#191b1e]'
+                }`}
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => setOpenIndex(isOpen ? null : idx)}
+                  className="focus-ring w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-6 text-left rounded-[inherit]"
+                >
+                  <span className="font-sans text-[18px] font-medium text-white">
+                    {item.q}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`shrink-0 w-7 h-7 grid place-items-center text-[18px] font-normal leading-none transition-transform duration-300 ${
+                      isOpen ? 'rotate-45 text-white' : 'text-white/70'
+                    }`}
                   >
-                    <span className="text-[17px] sm:text-[19px] text-white tracking-[-0.01em]">{item.q}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#8fa2ff]' : 'text-[#9aa1b2]'}`}
-                    />
-                  </button>
-                </h3>
-                <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="pb-7 pr-10 text-[16px] leading-relaxed text-[#b6bccb]">
-                  {item.a}
-                </div>
+                    +
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    className="px-6 sm:px-8 pb-6 pt-1 text-[16px] leading-[1.65] text-white/75 max-w-3xl"
+                  >
+                    {item.a}
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
-      </div>
+
+        <p className="mt-8 text-[14px] text-white/60">
+          Still deciding? Request a{' '}
+          <a
+            href="/ai-visibility-check/"
+            className="focus-ring text-white underline underline-offset-4"
+          >
+            free AI visibility check
+          </a>{' '}
+          or email{' '}
+          <a
+            href={`mailto:${CONTACT.email}`}
+            className="focus-ring text-white underline underline-offset-4"
+          >
+            {CONTACT.email}
+          </a>
+          .
+        </p>
       </div>
     </section>
   );

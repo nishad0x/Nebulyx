@@ -29,10 +29,10 @@ export function Shell({ current, crumbs, title, lead, children }) {
       <header data-header data-surface="dark" className="sp-header">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a href="/" aria-label="Nebulyx home" className="focus-ring"><NebulyxLogo /></a>
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8 text-[14px]">
-            <a href="/#services" className={navLink}>Services</a>
-            <a href={JOURNAL_PATH} aria-current={current === 'journal' ? 'page' : undefined} className={navLink}>Journal</a>
-            <a href="/about/" className={navLink}>About</a>
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-2 py-1 text-[13px]">
+            <a href="/#services" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>Disciplines</a>
+            <a href={JOURNAL_PATH} aria-current={current === 'journal' ? 'page' : undefined} className={`${navLink} px-3 py-1 rounded-full ${current === 'journal' ? 'bg-white/[0.12] text-white' : 'hover:bg-white/[0.06]'}`}>Journal</a>
+            <a href="/about/" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>About</a>
           </nav>
           <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
         </div>
@@ -40,8 +40,8 @@ export function Shell({ current, crumbs, title, lead, children }) {
 
       <div className="sp-hero-band sp-hero-band--full">
         <div data-hero className="sp-hero-sentinel" aria-hidden="true" />
-        <BgShape color="rgba(0,200,255,0.08)" style={{ '--s': '360px', left: '6%', top: '60px' }} d="0.2s" />
-        <BgShape color="rgba(58,91,255,0.06)" style={{ '--s': '360px', right: '-40px', top: '40px' }} d="0.35s" />
+        <BgShape color="rgba(66,133,244,0.14)" style={{ '--s': '360px', left: '6%', top: '60px' }} d="0.2s" />
+        <BgShape color="rgba(186,139,252,0.12)" style={{ '--s': '360px', right: '-40px', top: '40px' }} d="0.35s" />
         <section className="relative mx-auto max-w-[900px] px-5 sm:px-8 pt-14 sm:pt-20 pb-20 sm:pb-24 text-center">
           <nav aria-label="Breadcrumb" className="text-[13px] text-white/50">
             <ol className="flex flex-wrap justify-center gap-2">
