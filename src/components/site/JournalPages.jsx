@@ -2,7 +2,8 @@ import React from 'react';
 import { NebulyxLogo } from './Brand';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES } from '../../data/servicePages';
-import { CONTACT } from '../../data/contact';
+import { CONTACT, SOCIAL_LINKS } from '../../data/contact';
+import { SocialIconRow } from './SocialLinks';
 import { ARTICLES, AUTHOR, JOURNAL_PATH, articlePath, minutesFor } from '../../data/journal';
 import ServiceVisual from './ServiceVisual';
 import { servicePath } from './ServicePage';
@@ -29,12 +30,17 @@ export function Shell({ current, crumbs, title, lead, children }) {
       <header data-header data-surface="dark" className="sp-header">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a href="/" aria-label="Nebulyx home" className="focus-ring"><NebulyxLogo /></a>
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-2 py-1 text-[13px]">
-            <a href="/#services" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>Disciplines</a>
-            <a href={JOURNAL_PATH} aria-current={current === 'journal' ? 'page' : undefined} className={`${navLink} px-3 py-1 rounded-full ${current === 'journal' ? 'bg-white/[0.12] text-white' : 'hover:bg-white/[0.06]'}`}>Journal</a>
-            <a href="/about/" className={`${navLink} px-3 py-1 rounded-full hover:bg-white/[0.06]`}>About</a>
+          <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-1.5 py-1 text-[14px]">
+            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Services</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Process</a>
+            <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>About</a>
+            <a href={JOURNAL_PATH} aria-current={current === 'journal' ? 'page' : undefined} className={`${navLink} px-3.5 py-1.5 rounded-full ${current === 'journal' ? 'bg-white/[0.12] text-white' : 'hover:bg-white/[0.06]'}`}>Journal</a>
           </nav>
-          <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
+          <div className="flex items-center gap-2.5">
+            <SocialIconRow className="hidden lg:flex" />
+            <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
+          </div>
         </div>
       </header>
 
@@ -59,9 +65,11 @@ export function Shell({ current, crumbs, title, lead, children }) {
 
       <main className="relative">{children}</main>
 
-      <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 border-t ${line} flex flex-wrap gap-x-8 gap-y-2 text-[13px] ${muted}`}>
+      <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 border-t ${line} flex flex-wrap gap-x-6 gap-y-2 text-[14px] ${muted}`}>
         <span>© 2026 Nebulyx · {CONTACT.location}</span>
-        <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className={footLink}>Instagram</a>
+        {SOCIAL_LINKS.map((s) => (
+          <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={footLink}>{s.label}</a>
+        ))}
         <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
         <a href={JOURNAL_PATH} className={footLink}>Journal</a>
         <a href="/about/" className={footLink}>About</a>

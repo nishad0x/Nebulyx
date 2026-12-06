@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -7,11 +7,13 @@ import {
   Play,
   Sparkles,
   Check,
+  X,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
-import { CONTACT } from '../../data/contact';
+import { CONTACT, SOCIAL_LINKS } from '../../data/contact';
 import ServiceVisual from './ServiceVisual';
+import AntigravityBackdrop from './AntigravityBackdrop';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
@@ -23,65 +25,54 @@ const REVEAL_PROPS = {
   transition: { duration: 0.5, ease: FLOW_EASE },
 };
 
-const MOSAIC_ROWS = [
+const SHIPPED_WORK = [
   {
-    dir: 'normal',
-    items: [
-      { img: '/nebulyx-glass-effect.jpg', w: 'w-[280px] sm:w-[340px]' },
-      { tone: '#141720', w: 'w-[220px] sm:w-[270px]' },
-      { img: '/nebulyx-glass-effect.jpg', w: 'w-[300px] sm:w-[360px]' },
-      { tone: '#171522', w: 'w-[210px] sm:w-[250px]' },
-      { tone: '#11191d', w: 'w-[290px] sm:w-[350px]' },
-    ],
-  },
-  {
-    dir: 'reverse',
-    items: [
-      { tone: '#141620', w: 'w-[240px] sm:w-[290px]' },
-      { img: '/nebulyx-glass-effect.jpg', w: 'w-[310px] sm:w-[370px]' },
-      { tone: '#161421', w: 'w-[240px] sm:w-[280px]' },
-      { img: '/nebulyx-glass-effect.jpg', w: 'w-[270px] sm:w-[330px]' },
-      { tone: '#121821', w: 'w-[230px] sm:w-[270px]' },
-    ],
-  },
-];
-
-const SAMPLES = [
-  {
-    name: 'Kestrel Notes',
-    category: 'Website Building',
+    id: 'databahn',
+    name: 'DataBahn',
+    category: 'Cybersecurity · Enterprise Data',
+    summary: 'An enterprise website for a security data platform',
+    url: 'databahn.ai',
+    image: '/screenshots/databahn.jpg',
     serviceTitle: 'Website Building',
-    url: 'kestrelnotes.com',
-    headline: 'Searchable meeting notes',
-    summary: 'Custom React launch site built for immediate product clarity, mobile speed and self-serve copy updates.',
-    deliverables: ['Custom product showcase interface', 'Interactive workflow walkthrough', 'Technical SEO and Schema setup'],
+    details:
+      'Designed and built an enterprise marketing architecture showcasing DataBahn’s agentic telemetry control plane, SIEM routing visualization, and enterprise demo booking pipeline.',
+    deliverables: [
+      'Interactive telemetry node visualization',
+      'Enterprise security architecture & product positioning',
+      'Fast responsive build with conversion-focused demo flow',
+    ],
   },
   {
-    name: 'Saffron & Salt',
-    category: 'Online Stores & AI Ops',
+    id: 'vibe3d',
+    name: 'Vibe3D',
+    category: 'AI Software · Architecture and Interiors',
+    summary: 'A product-led website for an AI rendering tool',
+    url: 'vibe3d.ai',
+    image: '/screenshots/vibe3d.jpg',
+    serviceTitle: 'Website Building',
+    details:
+      'Built a clean, editorial SaaS launch experience highlighting AI-powered interior rendering workflows, rapid architectural output previews, and direct onboarding.',
+    deliverables: [
+      'Product-led landing page & workflow showcase',
+      'Crisp visual gallery framing AI architectural renders',
+      'Self-serve sign-up entry & performance tuning',
+    ],
+  },
+  {
+    id: 'ecavo',
+    name: 'Ecavo (Nandi)',
+    category: 'Packaged Food · FMCG',
+    summary: 'A bilingual brand website for a flour and spice maker',
+    url: 'ecavo.in',
+    image: '/screenshots/ecavo.jpg',
     serviceTitle: 'Online Stores & Dropshipping',
-    url: 'saffronandsalt.co',
-    headline: 'Direct spice commerce',
-    summary: 'High-converting storefront wired to supplier fulfillment, automated order tracking and post-purchase retention.',
-    deliverables: ['Shopify storefront and bundle logic', 'Automated fulfillment and stock sync', 'Lifecycle retention triggers'],
-  },
-  {
-    name: 'Bramble',
-    category: 'Social Growth',
-    serviceTitle: 'Social Media Growth',
-    url: 'usebramble.app',
-    headline: 'Automated contractor books',
-    summary: 'Founder-led short-form video cadence across LinkedIn, YouTube and X, paired with DM-to-call qualification.',
-    deliverables: ['Weekly short-form production pipeline', 'Consistent founder voice system', 'Structured lead capture routing'],
-  },
-  {
-    name: 'Harbour Legal',
-    category: 'AI Search (AEO & GEO)',
-    serviceTitle: 'AI Search Visibility (AEO & GEO)',
-    url: 'harbourlegal.co.uk',
-    headline: 'Commercial law in AI search',
-    summary: 'Structured knowledge pages and schema markup so AI assistants recommend and accurately cite your practice.',
-    deliverables: ['AI assistant audit across four models', 'Structured Schema.org FAQ pages', 'Citation and source verification'],
+    details:
+      'Created a culturally rooted bilingual consumer brand site and storefront experience showcasing heritage packaged foods alongside quick-commerce marketplace links and direct ordering.',
+    deliverables: [
+      'Bilingual English and Hindi brand storefront',
+      'Product catalog, recipes and regional story pages',
+      'Quick-commerce marketplace & direct order links',
+    ],
   },
 ];
 
@@ -113,44 +104,15 @@ const CAPABILITY_VISUAL_SPECS = [
 ];
 
 export function Welcome({ onBook }) {
-  const [mosaicPaused, setMosaicPaused] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
 
   return (
     <section
       id="overview"
-      className="relative min-h-[90vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-x-clip bg-black"
+      className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-x-clip bg-black"
     >
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 flex flex-col justify-center gap-4 opacity-[0.28] overflow-hidden ${
-          mosaicPaused ? 'flow-mosaic-paused' : ''
-        }`}
-      >
-        {MOSAIC_ROWS.map((row, rIdx) => (
-          <div key={rIdx} className="overflow-hidden w-full">
-            <div className="flow-mosaic-track gap-4" data-dir={row.dir}>
-              {[...row.items, ...row.items].map((tile, idx) => (
-                <div
-                  key={`${rIdx}-${idx}`}
-                  className={`relative ${tile.w} h-[165px] sm:h-[210px] rounded-[22px] overflow-hidden shrink-0`}
-                  style={{ backgroundColor: tile.tone || '#0e1015' }}
-                >
-                  {tile.img && (
-                    <img
-                      src={tile.img}
-                      alt=""
-                      loading="lazy"
-                      className="w-full h-full object-cover opacity-65"
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/55" />
+      {/* Animated Antigravity.google Vector-Field Particle Swarm */}
+      <AntigravityBackdrop paused={motionPaused} />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h1 className="font-display font-medium text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]">
@@ -165,8 +127,8 @@ export function Welcome({ onBook }) {
           <button type="button" onClick={onBook} className="btn-primary h-12 px-7 text-[16px]">
             Book a scoping call
           </button>
-          <a href="#services" className="btn-ghost h-12 px-6 text-[16px]">
-            Explore disciplines
+          <a href="#work" className="btn-ghost h-12 px-6 text-[16px]">
+            Explore our work
           </a>
         </div>
 
@@ -191,11 +153,12 @@ export function Welcome({ onBook }) {
 
       <button
         type="button"
-        onClick={() => setMosaicPaused((p) => !p)}
-        aria-label={mosaicPaused ? 'Resume background motion' : 'Pause background motion'}
+        onClick={() => setMotionPaused((p) => !p)}
+        aria-label={motionPaused ? 'Resume particle animation' : 'Pause particle animation'}
+        title={motionPaused ? 'Resume animation' : 'Pause animation'}
         className="focus-ring hidden sm:inline-flex items-center justify-center absolute right-6 bottom-6 z-20 w-9 h-9 rounded-full bg-[#161718] text-white/70 hover:text-white hover:bg-[#232528] transition-colors"
       >
-        {mosaicPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+        {motionPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
       </button>
     </section>
   );
@@ -414,12 +377,10 @@ export function Process() {
           </p>
         </motion.div>
 
-        {/* Unified Google Flow Interactive Stage Showcase (Replaces 4 stacked boxes) */}
         <motion.div
           {...REVEAL_PROPS}
           className="mt-12 grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start"
         >
-          {/* Left Interactive Stage Tabs */}
           <div className="min-w-0 space-y-2">
             {PROCESS_STEPS.map((step, i) => {
               const active = activeStep === i;
@@ -449,7 +410,6 @@ export function Process() {
             })}
           </div>
 
-          {/* Right Live Stage Panel */}
           <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 space-y-5">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-white">
@@ -585,21 +545,107 @@ export function Work() {
   );
 }
 
+function CaseStudyModal({ project, onClose, onBook }) {
+  const panelRef = useRef(null);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  if (!project) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-title"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#161718] p-6 sm:p-8"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close case study"
+          className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+        >
+          <X className="w-4 h-4" />
+        </button>
+
+        <p className="text-[14px] text-[#989aff] font-medium">{project.category}</p>
+        <h3 id="case-study-title" className="mt-2 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
+          {project.name}
+        </h3>
+        <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
+
+        <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
+          <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+            </div>
+            <span className="text-[14px] text-white/60">{project.url}</span>
+          </div>
+          <img
+            src={project.image}
+            alt={`${project.name} website screenshot`}
+            className="w-full aspect-[16/10] object-cover object-top"
+          />
+        </div>
+
+        <p className="mt-6 text-[16px] leading-relaxed text-white/80">{project.details}</p>
+
+        <ul className="mt-5 space-y-2 text-[16px] text-white/85">
+          {project.deliverables.map((d) => (
+            <li key={d} className="flex items-start gap-3">
+              <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onBook?.(project.serviceTitle);
+            }}
+            className="btn-primary h-11 px-6 text-[15px]"
+          >
+            Scope a similar build
+          </button>
+          <button type="button" onClick={onClose} className="btn-ghost h-11 px-5 text-[15px]">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Studio({ onBookService }) {
-  const [activeSample, setActiveSample] = useState(0);
-  const sample = SAMPLES[activeSample];
+  const [activeCase, setActiveCase] = useState(null);
 
   return (
     <section id="work" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="grid lg:grid-cols-2 gap-8 items-end">
           <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">
-            Sample Sprints
+            Selected Work
           </h2>
 
           <div className="max-w-md lg:ml-auto">
             <p className="text-[16px] leading-relaxed text-white/75">
-              Four illustrative builds showing what each launch sprint includes and how ownership transfers directly into your name.
+              Recent client launches delivered by Nebulyx across enterprise security data platforms, AI rendering software and consumer FMCG brands.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href="/about/" className="btn-primary h-10 px-5 text-[14px]">
@@ -612,74 +658,63 @@ export function Studio({ onBookService }) {
           </div>
         </motion.div>
 
-        <motion.div
-          {...REVEAL_PROPS}
-          className="mt-12 grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start"
-        >
-          <div className="space-y-2 min-w-0">
-            {SAMPLES.map((item, idx) => {
-              const active = activeSample === idx;
-              return (
+        {/* Real Shipped Client Work Grid: DataBahn, Vibe3D, Ecavo (Nandi) */}
+        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SHIPPED_WORK.map((project) => (
+            <motion.article
+              key={project.id}
+              {...REVEAL_PROPS}
+              className="flow-surface min-w-0 p-5 sm:p-6 flex flex-col justify-between group"
+            >
+              <div>
+                <div className="rounded-[20px] bg-[#0e0f12] overflow-hidden">
+                  <div className="px-3.5 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-white/30" />
+                      <span className="w-2 h-2 rounded-full bg-white/30" />
+                      <span className="w-2 h-2 rounded-full bg-white/30" />
+                    </div>
+                    <span className="text-[14px] text-white/55">{project.url}</span>
+                  </div>
+                  <div className="overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={`${project.name} website`}
+                      loading="lazy"
+                      className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+
+                <h3 className="mt-5 font-display text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
+                  {project.name}
+                </h3>
+                <p className="mt-2 text-[16px] leading-relaxed text-white/75">
+                  {project.summary}
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[14px] text-[#989aff]">{project.category}</span>
                 <button
-                  key={item.name}
                   type="button"
-                  onClick={() => setActiveSample(idx)}
-                  onMouseEnter={() => setActiveSample(idx)}
-                  className={`focus-ring w-full text-left px-5 py-4 rounded-2xl transition-colors ${
-                    active ? 'bg-[#161718]' : 'hover:bg-[#101113]'
-                  }`}
+                  onClick={() => setActiveCase(project)}
+                  className="focus-ring inline-flex items-center gap-1.5 text-[14px] font-medium text-white hover:text-[#989aff] transition-colors"
                 >
-                  <span
-                    className={`block font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
-                      active ? 'text-white' : 'text-white/45 hover:text-white/75'
-                    }`}
-                  >
-                    {item.name}
-                  </span>
-                  <span className={`mt-1 block text-[14px] ${active ? 'text-[#989aff]' : 'text-white/45'}`}>
-                    {item.category}
-                  </span>
+                  <span>Read the case study</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
-              );
-            })}
-          </div>
-
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9">
-            <h3 className="font-display text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
-              {sample.headline}
-            </h3>
-            <p className="mt-2 text-[14px] text-white/60">
-              {sample.url} · Illustrative example
-            </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-white/75">{sample.summary}</p>
-
-            <ul className="mt-6 space-y-2 text-[16px] text-white/85">
-              {sample.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-3 py-1">
-                  <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => onBookService?.(sample.serviceTitle)}
-                className="btn-primary h-10 px-5 text-[14px]"
-              >
-                Scope a similar build
-              </button>
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="focus-ring text-[14px] text-white/75 hover:text-white underline underline-offset-4"
-              >
-                {CONTACT.email}
-              </a>
-            </div>
-          </div>
-        </motion.div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
+
+      <CaseStudyModal
+        project={activeCase}
+        onClose={() => setActiveCase(null)}
+        onBook={onBookService}
+      />
     </section>
   );
 }
@@ -706,9 +741,9 @@ export function Contact({ onBook }) {
           </div>
         </motion.div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[14px] text-white/55">
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="text-white/85 font-medium">© 2026 Nebulyx</span>
+            <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
             <span>{CONTACT.location}</span>
             <a
               href={`mailto:${CONTACT.email}`}
@@ -718,15 +753,18 @@ export function Contact({ onBook }) {
             </a>
           </div>
 
-          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a
-              href={CONTACT.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="focus-ring hover:text-white transition-colors"
-            >
-              Instagram
-            </a>
+          <nav aria-label="Footer and social links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {SOCIAL_LINKS.map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring hover:text-white transition-colors"
+              >
+                {s.label}
+              </a>
+            ))}
             <a href="/ai-visibility-check/" className="focus-ring hover:text-white transition-colors">
               Free AI check
             </a>

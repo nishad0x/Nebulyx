@@ -109,7 +109,7 @@ const PERSON = {
   jobTitle: 'Founder',
   worksFor: { '@type': 'Organization', name: 'Nebulyx', url: `${SITE}/` },
   url: `${SITE}/about/`,
-  sameAs: [CONTACT.instagram],
+  sameAs: [CONTACT.instagram, CONTACT.threads, CONTACT.x, CONTACT.linkedin],
 };
 
 const journalCrumbs = (extra) => ({
@@ -241,7 +241,7 @@ export const EXTRA_ROUTES = [
             { '@type': 'Person', name: CONTACT.founder, alternateName: CONTACT.founderAlias, jobTitle: 'Founder', knowsAbout: ['Brand and website design', 'Web engineering', 'AI automation', 'AI search optimization'] },
             { '@type': 'Person', name: CONTACT.coFounder, jobTitle: 'Co-founder', knowsAbout: ['Growth marketing', 'Social media', 'Client success', 'Project delivery'] },
           ],
-          sameAs: [CONTACT.instagram],
+          sameAs: [CONTACT.instagram, CONTACT.threads, CONTACT.x, CONTACT.linkedin],
         },
       },
       {
