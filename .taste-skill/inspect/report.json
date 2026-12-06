@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-06T10:11:05.585Z",
+ "at": "2026-12-06T11:35:42.905Z",
  "allow": [],
  "viewports": [
   {
@@ -11,19 +11,19 @@
    "filled": [
     0.13,
     0.76,
-    0.59,
-    0.56,
-    0.39,
-    0.59,
-    0.51,
+    0.64,
+    0.62,
     0.46,
-    0.33
+    0.66,
+    0.51,
+    0.56,
+    0.22
    ],
    "motion": {
-    "elements": 84,
-    "css": 63,
-    "transitions": 3,
-    "scripted": 18,
+    "elements": 152,
+    "css": 97,
+    "transitions": 16,
+    "scripted": 39,
     "videos": 0,
     "playingVideos": 0
    },
@@ -33,13 +33,13 @@
      "h": 900
     },
     "page": {
-     "height": 7515,
-     "screens": 8.4,
-     "words": 754,
+     "height": 7825,
+     "screens": 8.7,
+     "words": 822,
      "img": 5,
      "video": 0,
-     "canvas": 1,
-     "svg": 27,
+     "canvas": 2,
+     "svg": 31,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -169,7 +169,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.53,
-      "top": 3515,
+      "top": 3613,
       "tag": "h2",
       "kind": "heading"
      },
@@ -190,7 +190,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.53,
-      "top": 4454,
+      "top": 4552,
       "tag": "h2",
       "kind": "heading"
      },
@@ -211,7 +211,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.41,
-      "top": 5468,
+      "top": 5607,
       "tag": "h2",
       "kind": "heading"
      },
@@ -232,7 +232,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.83,
-      "top": 6250,
+      "top": 6389,
       "tag": "h2",
       "kind": "heading"
      },
@@ -253,30 +253,51 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.53,
-      "top": 7091,
+      "top": 7230,
       "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "N e b u l y x",
+      "words": 7,
+      "chars": 13,
+      "lines": 1,
+      "size": 96,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 7630,
+      "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 8,
+     "count": 9,
      "maxLines": 1,
      "over2Lines": 0,
      "statements": 0,
      "centered": 6,
-     "medianWords": 4,
+     "medianWords": 5,
      "mixedFontHeadings": 0
     },
     "type": {
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.9,
+       "share": 0.91,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.1,
+       "share": 0.09,
        "mono": false
       }
      ],
@@ -314,7 +335,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.22,
+     "centerShare": 0.21,
      "smallText": 0
     },
     "eyebrows": [],
@@ -339,31 +360,22 @@
       },
       {
        "color": "#4285f4",
-       "top": -94,
+       "top": -89,
        "hsl": {
         "h": 217,
         "s": 0.89,
         "l": 0.61
-       }
-      },
-      {
-       "color": "#141517",
-       "top": 1103,
-       "hsl": {
-        "h": 220,
-        "s": 0.07,
-        "l": 0.08
        }
       }
      ],
      "textColors": [
       {
        "color": "#ffffff",
-       "share": 0.95
+       "share": 0.94
       },
       {
        "color": "#000000",
-       "share": 0.03
+       "share": 0.04
       },
       {
        "color": "#989aff",
@@ -382,7 +394,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 22,
+     "count": 23,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -409,10 +421,10 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 27,
+     "roundedBoxes": 28,
      "boxRadius": 28,
      "squareMedia": 1,
-     "roundedMedia": 4,
+     "roundedMedia": 5,
      "mediaRadius": 20,
      "textShadow": 0,
      "cardRows": [
@@ -420,13 +432,13 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 2678
+       "top": 2727
       },
       {
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 5571
+       "top": 5710
       }
      ]
     },
@@ -453,7 +465,7 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 7515,
+    "pageH": 7825,
     "margins": {
      "left": 120,
      "right": 120
@@ -487,8 +499,8 @@
       "tag": "section",
       "top": 828,
       "height": 1046,
-      "words": 29,
-      "media": 1,
+      "words": 34,
+      "media": 2,
       "middle": 0,
       "heading": {
        "text": "Unlock your best launch work",
@@ -497,8 +509,8 @@
       },
       "left": 120,
       "right": 120,
-      "textLeft": 184,
-      "textRight": 381,
+      "textLeft": 200,
+      "textRight": 168,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -528,8 +540,8 @@
       "sel": "div.relative.z-10",
       "tag": "div",
       "top": 1970,
-      "height": 1354,
-      "words": 252,
+      "height": 1452,
+      "words": 280,
       "media": 5,
       "middle": 0,
       "heading": {
@@ -538,9 +550,9 @@
        "tag": "h3"
       },
       "left": 152,
-      "right": 170,
+      "right": 152,
       "textLeft": 152,
-      "textRight": 170,
+      "textRight": 152,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -550,11 +562,11 @@
      {
       "sel": "section#process.relative.py-16",
       "tag": "section",
-      "top": 3419,
+      "top": 3517,
       "height": 939,
-      "words": 127,
+      "words": 143,
       "media": 0,
-      "middle": 6,
+      "middle": 8,
       "heading": {
        "text": "How a launch ships",
        "size": 52,
@@ -563,7 +575,7 @@
       "left": 120,
       "right": 156,
       "textLeft": 144,
-      "textRight": 156,
+      "textRight": 196,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -573,20 +585,20 @@
      {
       "sel": "section#tools.relative.py-16",
       "tag": "section",
-      "top": 4358,
-      "height": 931,
-      "words": 127,
+      "top": 4456,
+      "height": 972,
+      "words": 138,
       "media": 1,
-      "middle": 32,
+      "middle": 28,
       "heading": {
        "text": "Workflows tailored to your stack",
        "size": 52,
        "tag": "h2"
       },
-      "left": 152,
-      "right": 172,
-      "textLeft": 152,
-      "textRight": 172,
+      "left": 166,
+      "right": 168,
+      "textLeft": 166,
+      "textRight": 168,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -596,7 +608,7 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 5289,
+      "top": 5428,
       "height": 865,
       "words": 88,
       "media": 3,
@@ -619,7 +631,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 6154,
+      "top": 6293,
       "height": 857,
       "words": 52,
       "media": 0,
@@ -642,8 +654,8 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 7011,
-      "height": 504,
+      "top": 7150,
+      "height": 675,
       "words": 51,
       "media": 0,
       "middle": 20,
@@ -695,11 +707,15 @@
       "n": 2
      },
      {
+      "x": 734,
+      "n": 1
+     },
+     {
       "x": 872,
       "n": 1
      }
     ],
-    "leftBlocks": 20,
+    "leftBlocks": 21,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -719,24 +735,25 @@
    "width": 768,
    "height": 1024,
    "load": "load",
-   "screens": 10,
+   "screens": 11,
    "filled": [
     0.15,
-    0.75,
+    0.66,
     0.92,
-    0.76,
-    0.33,
-    0.51,
-    0.86,
-    0.57,
+    0.83,
+    0.38,
+    0.58,
+    0.77,
+    0.58,
     0.48,
-    0.32
+    0.46,
+    0.28
    ],
    "motion": {
-    "elements": 81,
-    "css": 63,
-    "transitions": 0,
-    "scripted": 18,
+    "elements": 148,
+    "css": 97,
+    "transitions": 12,
+    "scripted": 39,
     "videos": 0,
     "playingVideos": 0
    },
@@ -746,13 +763,13 @@
      "h": 1024
     },
     "page": {
-     "height": 9942,
-     "screens": 9.7,
-     "words": 749,
+     "height": 10358,
+     "screens": 10.1,
+     "words": 792,
      "img": 5,
      "video": 0,
-     "canvas": 1,
-     "svg": 27,
+     "canvas": 2,
+     "svg": 31,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -861,7 +878,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 1807,
+      "top": 1827,
       "tag": "h2",
       "kind": "heading"
      },
@@ -882,7 +899,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 4634,
+      "top": 4850,
       "tag": "h2",
       "kind": "heading"
      },
@@ -903,7 +920,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 5889,
+      "top": 6168,
       "tag": "h2",
       "kind": "heading"
      },
@@ -924,7 +941,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 7308,
+      "top": 7586,
       "tag": "h2",
       "kind": "heading"
      },
@@ -945,7 +962,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 8691,
+      "top": 8969,
       "tag": "h2",
       "kind": "heading"
      },
@@ -966,30 +983,51 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 9511,
+      "top": 9789,
       "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "N e b u l y x",
+      "words": 7,
+      "chars": 13,
+      "lines": 1,
+      "size": 61.4,
+      "vw": 8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 10196,
+      "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 8,
+     "count": 9,
      "maxLines": 1,
      "over2Lines": 0,
      "statements": 0,
      "centered": 6,
-     "medianWords": 4,
+     "medianWords": 5,
      "mixedFontHeadings": 0
     },
     "type": {
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.9,
+       "share": 0.91,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.1,
+       "share": 0.09,
        "mono": false
       }
      ],
@@ -1027,7 +1065,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.22,
+     "centerShare": 0.21,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1052,7 +1090,7 @@
       },
       {
        "color": "#141517",
-       "top": 1195,
+       "top": 1955,
        "hsl": {
         "h": 220,
         "s": 0.07,
@@ -1067,7 +1105,7 @@
       },
       {
        "color": "#000000",
-       "share": 0.03
+       "share": 0.04
       },
       {
        "color": "#989aff",
@@ -1086,7 +1124,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 22,
+     "count": 23,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -1113,10 +1151,10 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 27,
+     "roundedBoxes": 28,
      "boxRadius": 28,
      "squareMedia": 1,
-     "roundedMedia": 4,
+     "roundedMedia": 5,
      "mediaRadius": 20,
      "textShadow": 0,
      "cardRows": [
@@ -1124,13 +1162,13 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 3001
+       "top": 3119
       },
       {
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 7560
+       "top": 7838
       }
      ]
     },
@@ -1157,7 +1195,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 9942,
+    "pageH": 10358,
     "margins": {
      "left": 32,
      "right": 32
@@ -1190,18 +1228,18 @@
       "sel": "section#showcase.relative.py-16",
       "tag": "section",
       "top": 942,
-      "height": 769,
-      "words": 29,
-      "media": 1,
+      "height": 789,
+      "words": 27,
+      "media": 2,
       "middle": 0,
       "heading": {
        "text": "Unlock your best launch work",
        "size": 32,
        "tag": "h2"
       },
-      "left": 96,
+      "left": 64,
       "right": 121,
-      "textLeft": 96,
+      "textLeft": 112,
       "textRight": 121,
       "fullBleed": true,
       "footer": false,
@@ -1212,7 +1250,7 @@
      {
       "sel": "div.pointer-events-none.absolute",
       "tag": "div",
-      "top": 1751,
+      "top": 1771,
       "height": 460,
       "words": 0,
       "media": 0,
@@ -1231,9 +1269,9 @@
      {
       "sel": "div.relative.z-10",
       "tag": "div",
-      "top": 1807,
-      "height": 2635,
-      "words": 252,
+      "top": 1827,
+      "height": 2831,
+      "words": 270,
       "media": 5,
       "middle": 0,
       "heading": {
@@ -1254,9 +1292,9 @@
      {
       "sel": "section#process.relative.py-16",
       "tag": "section",
-      "top": 4538,
-      "height": 1255,
-      "words": 127,
+      "top": 4754,
+      "height": 1318,
+      "words": 135,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1265,9 +1303,9 @@
        "tag": "h2"
       },
       "left": 32,
-      "right": 32,
+      "right": 28,
       "textLeft": 56,
-      "textRight": 56,
+      "textRight": 52,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -1277,9 +1315,9 @@
      {
       "sel": "section#tools.relative.py-16",
       "tag": "section",
-      "top": 5793,
-      "height": 1419,
-      "words": 127,
+      "top": 6072,
+      "height": 1418,
+      "words": 138,
       "media": 1,
       "middle": 0,
       "heading": {
@@ -1287,9 +1325,9 @@
        "size": 32,
        "tag": "h2"
       },
-      "left": 64,
+      "left": 68,
       "right": 72,
-      "textLeft": 64,
+      "textLeft": 68,
       "textRight": 72,
       "fullBleed": false,
       "footer": false,
@@ -1300,7 +1338,7 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 7212,
+      "top": 7490,
       "height": 1383,
       "words": 88,
       "media": 3,
@@ -1323,7 +1361,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 8595,
+      "top": 8873,
       "height": 836,
       "words": 52,
       "media": 0,
@@ -1346,8 +1384,8 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 9431,
-      "height": 511,
+      "top": 9709,
+      "height": 649,
       "words": 51,
       "media": 0,
       "middle": 20,
@@ -1389,9 +1427,13 @@
      {
       "x": 418,
       "n": 3
+     },
+     {
+      "x": 88,
+      "n": 1
      }
     ],
-    "leftBlocks": 20,
+    "leftBlocks": 21,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -1409,23 +1451,23 @@
    "screens": 12,
    "filled": [
     0.31,
-    0.67,
+    0.69,
     0.92,
     0.86,
     0.92,
-    0.74,
+    0.79,
     0.51,
-    0.68,
-    0.92,
-    0.59,
+    0.76,
+    0.81,
     0.86,
-    0.76
+    0.71,
+    0.92
    ],
    "motion": {
-    "elements": 80,
-    "css": 63,
-    "transitions": 0,
-    "scripted": 17,
+    "elements": 152,
+    "css": 102,
+    "transitions": 13,
+    "scripted": 37,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1435,13 +1477,13 @@
      "h": 844
     },
     "page": {
-     "height": 11253,
-     "screens": 13.3,
-     "words": 749,
+     "height": 11982,
+     "screens": 14.2,
+     "words": 792,
      "img": 5,
      "video": 0,
-     "canvas": 1,
-     "svg": 27,
+     "canvas": 2,
+     "svg": 31,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -1550,7 +1592,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 1421,
+      "top": 1441,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1571,7 +1613,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.77,
-      "top": 1866,
+      "top": 1935,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1592,7 +1634,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.77,
-      "top": 2487,
+      "top": 2605,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1613,7 +1655,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.77,
-      "top": 3082,
+      "top": 3249,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1634,7 +1676,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.77,
-      "top": 3677,
+      "top": 3893,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1655,7 +1697,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.77,
-      "top": 4352,
+      "top": 4617,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1676,7 +1718,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 4796,
+      "top": 5061,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1697,7 +1739,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.19,
-      "top": 5002,
+      "top": 5267,
       "tag": "span",
       "kind": "heading"
      },
@@ -1718,7 +1760,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.14,
-      "top": 5172,
+      "top": 5437,
       "tag": "span",
       "kind": "heading"
      },
@@ -1739,7 +1781,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.12,
-      "top": 5342,
+      "top": 5607,
       "tag": "span",
       "kind": "heading"
      },
@@ -1760,7 +1802,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.28,
-      "top": 5512,
+      "top": 5777,
       "tag": "span",
       "kind": "heading"
      },
@@ -1781,7 +1823,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 6222,
+      "top": 6688,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1802,7 +1844,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7171,
+      "top": 7771,
       "tag": "p",
       "kind": "statement"
      },
@@ -1823,7 +1865,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7284,
+      "top": 7884,
       "tag": "p",
       "kind": "statement"
      },
@@ -1844,7 +1886,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7396,
+      "top": 7996,
       "tag": "p",
       "kind": "statement"
      },
@@ -1865,7 +1907,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7539,
+      "top": 8139,
       "tag": "p",
       "kind": "statement"
      },
@@ -1886,7 +1928,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7711,
+      "top": 8311,
       "tag": "p",
       "kind": "statement"
      },
@@ -1907,7 +1949,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 7970,
+      "top": 8570,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1928,7 +1970,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 8522,
+      "top": 9122,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1949,7 +1991,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9004,
+      "top": 9604,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1970,7 +2012,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9486,
+      "top": 10086,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1991,7 +2033,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 9800,
+      "top": 10412,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2012,13 +2054,34 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 10680,
+      "top": 11280,
       "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "N e b u l y x",
+      "words": 7,
+      "chars": 13,
+      "lines": 1,
+      "size": 52,
+      "vw": 13.3,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.04,
+      "leading": 0.95,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 11845,
+      "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 25,
+     "count": 26,
      "maxLines": 3,
      "over2Lines": 0,
      "statements": 5,
@@ -2030,12 +2093,12 @@
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.9,
+       "share": 0.91,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.1,
+       "share": 0.09,
        "mono": false
       }
      ],
@@ -2074,7 +2137,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.22,
+     "centerShare": 0.21,
      "smallText": 0
     },
     "eyebrows": [],
@@ -2099,7 +2162,7 @@
       },
       {
        "color": "#141517",
-       "top": 1053,
+       "top": 1598,
        "hsl": {
         "h": 220,
         "s": 0.07,
@@ -2114,7 +2177,7 @@
       },
       {
        "color": "#000000",
-       "share": 0.03
+       "share": 0.04
       },
       {
        "color": "#989aff",
@@ -2133,7 +2196,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 22,
+     "count": 23,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -2160,10 +2223,10 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 33,
+     "roundedBoxes": 35,
      "boxRadius": 28,
      "squareMedia": 1,
-     "roundedMedia": 4,
+     "roundedMedia": 5,
      "mediaRadius": 20,
      "textShadow": 0,
      "cardRows": [
@@ -2171,19 +2234,19 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 2794
+       "top": 2912
       },
       {
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 8248
+       "top": 8848
       },
       {
        "count": 4,
        "iconTopped": false,
        "rounded": true,
-       "top": 9867
+       "top": 10467
       }
      ]
     },
@@ -2210,7 +2273,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 11253,
+    "pageH": 11982,
     "margins": {
      "left": 20,
      "right": 20
@@ -2243,9 +2306,9 @@
       "sel": "section#showcase.relative.py-16",
       "tag": "section",
       "top": 776,
-      "height": 581,
-      "words": 29,
-      "media": 1,
+      "height": 601,
+      "words": 27,
+      "media": 2,
       "middle": 0,
       "heading": {
        "text": "Unlock your best launch work",
@@ -2265,7 +2328,7 @@
      {
       "sel": "div.pointer-events-none.absolute",
       "tag": "div",
-      "top": 1397,
+      "top": 1417,
       "height": 460,
       "words": 0,
       "media": 0,
@@ -2284,9 +2347,9 @@
      {
       "sel": "div.relative.z-10",
       "tag": "div",
-      "top": 1421,
-      "height": 3247,
-      "words": 252,
+      "top": 1441,
+      "height": 3492,
+      "words": 270,
       "media": 5,
       "middle": 0,
       "heading": {
@@ -2307,9 +2370,9 @@
      {
       "sel": "section#process.relative.py-16",
       "tag": "section",
-      "top": 4732,
-      "height": 1426,
-      "words": 127,
+      "top": 4997,
+      "height": 1627,
+      "words": 135,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2318,7 +2381,7 @@
        "tag": "h2"
       },
       "left": 20,
-      "right": 20,
+      "right": 16,
       "textLeft": 22,
       "textRight": 22,
       "fullBleed": false,
@@ -2330,9 +2393,9 @@
      {
       "sel": "section#tools.relative.py-16",
       "tag": "section",
-      "top": 6158,
-      "height": 1748,
-      "words": 127,
+      "top": 6624,
+      "height": 1882,
+      "words": 138,
       "media": 1,
       "middle": 0,
       "heading": {
@@ -2353,7 +2416,7 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 7906,
+      "top": 8506,
       "height": 1831,
       "words": 88,
       "media": 3,
@@ -2376,7 +2439,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 9736,
+      "top": 10336,
       "height": 868,
       "words": 52,
       "media": 0,
@@ -2399,8 +2462,8 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 10604,
-      "height": 649,
+      "top": 11204,
+      "height": 778,
       "words": 51,
       "media": 0,
       "middle": 0,
@@ -2438,9 +2501,13 @@
      {
       "x": 20,
       "n": 3
+     },
+     {
+      "x": 64,
+      "n": 1
      }
     ],
-    "leftBlocks": 20,
+    "leftBlocks": 21,
     "bodySize": 16,
     "stage": false,
     "explains": true,

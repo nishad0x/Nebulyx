@@ -14,6 +14,7 @@ import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
 import { CONTACT, SOCIAL_LINKS } from '../../data/contact';
 import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
+import NebulyxParticleLogo from './NebulyxParticleLogo';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
@@ -80,24 +81,32 @@ const CAPABILITY_VISUAL_SPECS = [
   {
     key: 'Scope',
     accent: '#4285f4',
+    badge: 'Day 1 lock',
+    command: 'Scoping sprint · Written deliverables locked',
     prompt: 'Clear sprint deliverables and locked delivery dates before code starts.',
     lines: ['Thirty-minute scoping conversation', 'Written specification and fixed timeline', 'No hidden retainers or handoffs'],
   },
   {
     key: 'Build',
     accent: '#989aff',
+    badge: 'Weekly ship',
+    command: 'Friday staging build · Live preview updated',
     prompt: 'Working websites, AI automations and assets shipped every Friday.',
     lines: ['Interactive staging link live week one', 'Direct weekly feedback cycles', 'Production codebase from day one'],
   },
   {
     key: 'Test',
     accent: '#ba8bfc',
+    badge: 'Checks passed',
+    command: 'Pre-launch verification · Speed and AI search passed',
     prompt: 'Mobile speed, edge cases and AI crawlability verified before launch.',
     lines: ['Checked across real phones and browsers', 'Core Web Vitals and Schema verified', 'Human fallback paths on every AI flow'],
   },
   {
     key: 'Handover',
     accent: '#6fd19a',
+    badge: '100% yours',
+    command: 'Ownership transfer · Code and DNS handed over',
     prompt: 'Code repositories, domains and accounts transferred into your name.',
     lines: ['Full repository and DNS ownership', 'Recorded team walkthrough included', 'Self-editable pages and runbooks'],
   },
@@ -167,6 +176,15 @@ export function Welcome({ onBook }) {
 export function About() {
   const [reelOpen, setReelOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [reelPaused, setReelPaused] = useState(false);
+
+  useEffect(() => {
+    if (!reelOpen || reelPaused) return undefined;
+    const id = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % SERVICES_DATA.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [reelOpen, reelPaused]);
 
   return (
     <section id="showcase" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
@@ -181,31 +199,41 @@ export function About() {
         </motion.div>
 
         <motion.div {...REVEAL_PROPS} className="mt-10 sm:mt-12">
-          <div className="relative aspect-[16/9] min-h-[240px] sm:min-h-[420px] rounded-[28px] bg-[#141517] overflow-hidden">
+          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-black overflow-hidden">
             {!reelOpen ? (
               <>
                 <img
                   src="/nebulyx-glass-effect.jpg"
                   alt="Nebulyx frosted glass architecture studio visual"
-                  className="w-full h-full object-cover object-center opacity-90"
+                  className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-screen"
                 />
-                <button
-                  type="button"
-                  onClick={() => setReelOpen(true)}
-                  aria-label="Preview Nebulyx studio systems"
-                  className="flow-play-btn focus-ring absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-                >
-                  <Play className="w-6 h-6 fill-white ml-0.5" />
-                </button>
-                <div className="absolute inset-x-4 sm:inset-x-6 bottom-4 sm:bottom-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/75 text-[14px] text-white/90">
+                <NebulyxParticleLogo />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setReelPaused(false);
+                      setReelOpen(true);
+                    }}
+                    aria-label="Preview Nebulyx studio systems"
+                    className="pointer-events-auto btn-primary h-12 px-6 text-[16px] gap-2.5 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    <Play className="w-4 h-4 fill-black shrink-0" />
+                    <span>Preview studio systems</span>
+                  </button>
+
+                  <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141517]/85 text-[14px] text-white/85">
                     <Sparkles className="w-4 h-4 text-[#989aff] shrink-0" />
-                    <span>Preview all five studio systems</span>
+                    <span>Hover to scatter · Click to explore</span>
                   </span>
                 </div>
               </>
             ) : (
-              <div className="h-full w-full p-5 sm:p-10 flex flex-col justify-between bg-[#141517]">
+              <div
+                onMouseEnter={() => setReelPaused(true)}
+                onMouseLeave={() => setReelPaused(false)}
+                className="h-full w-full p-5 sm:p-10 flex flex-col justify-between bg-[#141517]"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {SERVICES_DATA.map((item, idx) => (
@@ -223,22 +251,44 @@ export function About() {
                       </button>
                     ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setReelOpen(false)}
-                    className="btn-ghost h-9 px-4 text-[14px]"
-                  >
-                    Close showcase
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setReelPaused((p) => !p)}
+                      aria-label={reelPaused ? 'Auto-cycle studio showcase' : 'Pause studio showcase'}
+                      className="btn-ghost h-9 w-9 p-0 text-[14px]"
+                    >
+                      {reelPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setReelOpen(false)}
+                      className="btn-ghost h-9 px-4 text-[14px]"
+                    >
+                      Close showcase
+                    </button>
+                  </div>
                 </div>
 
-                <div className="my-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-10 items-center py-4">
+                <motion.div
+                  key={SERVICES_DATA[activeSlide].id}
+                  initial={{ opacity: 0.75, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, ease: FLOW_EASE }}
+                  className="my-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-10 items-center py-4"
+                >
                   <div className="min-w-0">
-                    <p className="text-[14px] text-[#989aff] font-medium">
-                      {SERVICES_DATA[activeSlide].badge}
+                    <p className="inline-flex items-center gap-2 text-[14px] text-[#989aff] font-medium">
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full ag-dot-live"
+                        style={{ backgroundColor: SERVICES_DATA[activeSlide].accentColor || '#989aff' }}
+                      />
+                      <span>{SERVICES_DATA[activeSlide].badge}</span>
                     </p>
-                    <h3 className="mt-2 font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">
-                      {SERVICES_DATA[activeSlide].title}
+                    <h3 className="mt-2 font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em] inline-flex items-center gap-2 flex-wrap">
+                      <span>{SERVICES_DATA[activeSlide].title}</span>
+                      <span aria-hidden="true" className="ag-caret" />
                     </h3>
                     <p className="mt-3 text-[16px] leading-relaxed text-white/75">
                       {SERVICES_DATA[activeSlide].summary}
@@ -258,7 +308,7 @@ export function About() {
                   <div className="hidden sm:block max-w-[270px] mx-auto w-full">
                     <ServiceVisual id={SERVICES_DATA[activeSlide].id} />
                   </div>
-                </div>
+                </motion.div>
               </div>
             )}
           </div>
@@ -330,12 +380,25 @@ function DisciplineCard({ service, onHover, onBook }) {
   return (
     <motion.article
       {...REVEAL_PROPS}
+      whileHover={{ y: -6, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
       onMouseEnter={onHover}
       onFocus={onHover}
       className="flow-surface min-w-0 p-6 sm:p-8 flex flex-col justify-between group"
     >
       <div>
-        <div className="w-full max-w-[240px] mx-auto">
+        <div className="flex items-center justify-between gap-2 mb-5">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+            <span
+              aria-hidden="true"
+              className="w-2 h-2 rounded-full ag-dot-live shrink-0"
+              style={{ backgroundColor: service.accentColor || '#4285f4' }}
+            />
+            <span>{service.badge}</span>
+          </span>
+          <span className="hidden xl:inline text-[14px] text-white/55">Fixed scope</span>
+        </div>
+
+        <div className="w-full max-w-[240px] mx-auto transition-transform duration-500 ease-out group-hover:-translate-y-1">
           <ServiceVisual id={service.id} />
         </div>
 
@@ -353,7 +416,7 @@ function DisciplineCard({ service, onHover, onBook }) {
         </button>
         <a href={serviceHref(service)} className="btn-ghost h-10 px-5 text-[14px]">
           Learn more
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
         </a>
       </div>
     </motion.article>
@@ -362,8 +425,18 @@ function DisciplineCard({ service, onHover, onBook }) {
 
 export function Process() {
   const [activeStep, setActiveStep] = useState(0);
+  const [autoPaused, setAutoPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const current = PROCESS_STEPS[activeStep];
   const spec = CAPABILITY_VISUAL_SPECS[activeStep];
+
+  useEffect(() => {
+    if (autoPaused || hovered) return undefined;
+    const id = window.setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [autoPaused, hovered]);
 
   return (
     <section id="process" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
@@ -379,6 +452,8 @@ export function Process() {
 
         <motion.div
           {...REVEAL_PROPS}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
           className="mt-12 grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start"
         >
           <div className="min-w-0 space-y-2">
@@ -390,8 +465,8 @@ export function Process() {
                   type="button"
                   onClick={() => setActiveStep(i)}
                   onMouseEnter={() => setActiveStep(i)}
-                  className={`focus-ring w-full text-left px-6 py-5 rounded-2xl transition-colors ${
-                    active ? 'bg-[#161718]' : 'hover:bg-[#0e0f11]'
+                  className={`focus-ring w-full text-left px-6 py-5 rounded-2xl transition-all duration-300 ${
+                    active ? 'bg-[#161718] translate-x-1' : 'hover:bg-[#0e0f11]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-4">
@@ -411,31 +486,79 @@ export function Process() {
           </div>
 
           <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 space-y-5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-white">
                 <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  aria-hidden="true"
+                  className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
                   style={{ backgroundColor: spec.accent }}
                 />
                 <span>{current.key}</span>
+                <span className="px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/80 font-normal">
+                  {spec.badge}
+                </span>
               </span>
-              <span className="text-[14px] text-white/55">Stage {activeStep + 1} of 4</span>
+
+              <div className="flex items-center gap-2">
+                <span className="text-[14px] text-white/55">Stage {activeStep + 1} of 4</span>
+                <button
+                  type="button"
+                  onClick={() => setAutoPaused((p) => !p)}
+                  aria-label={autoPaused ? 'Resume stage animation' : 'Pause stage animation'}
+                  className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                >
+                  {autoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+            </div>
+
+            <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
+              <motion.div
+                key={`progress-${activeStep}-${autoPaused || hovered ? 'paused' : 'live'}`}
+                initial={{ width: autoPaused || hovered ? '100%' : '0%' }}
+                animate={{ width: '100%' }}
+                transition={{
+                  duration: autoPaused || hovered ? 0.3 : 4.2,
+                  ease: 'linear',
+                }}
+                className="h-full rounded-full"
+                style={{ backgroundColor: spec.accent }}
+              />
             </div>
 
             <div className="space-y-3">
-              {spec.lines.map((lineText) => (
-                <div
-                  key={lineText}
-                  className="rounded-2xl bg-[#1E1F20] px-5 py-4 text-[16px] text-white/90"
+              {spec.lines.map((lineText, idx) => (
+                <motion.div
+                  key={`${current.key}-${lineText}`}
+                  initial={{ opacity: 0.65, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: idx * 0.08, ease: FLOW_EASE }}
+                  className="rounded-2xl bg-[#1E1F20] px-5 py-4 flex items-center gap-3 text-[16px] text-white/90"
                 >
-                  {lineText}
-                </div>
+                  <Check className="w-4 h-4 shrink-0" style={{ color: spec.accent }} />
+                  <span>{lineText}</span>
+                </motion.div>
               ))}
             </div>
 
-            <div className="rounded-2xl bg-black/55 px-5 py-4 text-[16px] text-white/85">
-              {spec.prompt}
-            </div>
+            <motion.div
+              key={`prompt-${current.key}`}
+              initial={{ opacity: 0.7, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: FLOW_EASE }}
+              className="rounded-2xl bg-black/60 px-5 py-4 space-y-2"
+            >
+              <div className="flex items-center gap-2 text-[14px] text-white font-medium">
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: spec.accent }}
+                />
+                <span>{spec.command}</span>
+                <span aria-hidden="true" className="ag-caret" />
+              </div>
+              <p className="text-[16px] text-white/80 leading-relaxed">{spec.prompt}</p>
+            </motion.div>
           </div>
         </motion.div>
       </div>
@@ -445,7 +568,16 @@ export function Process() {
 
 export function Work() {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [hovered, setHovered] = useState(false);
   const current = SERVICES_DATA[selectedIdx];
+
+  useEffect(() => {
+    if (hovered) return undefined;
+    const id = window.setInterval(() => {
+      setSelectedIdx((prev) => (prev + 1) % SERVICES_DATA.length);
+    }, 5200);
+    return () => window.clearInterval(id);
+  }, [hovered]);
 
   return (
     <section id="tools" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
@@ -461,19 +593,34 @@ export function Work() {
 
         <motion.div
           {...REVEAL_PROPS}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
           className="mt-12 grid lg:grid-cols-[1.05fr_0.95fr] gap-5 items-stretch"
         >
           <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[16px] font-medium text-white">{current.title}</span>
+              <span className="inline-flex items-center gap-2 text-[16px] font-medium text-white">
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 rounded-full ag-dot-live shrink-0"
+                  style={{ backgroundColor: current.accentColor || '#4285f4' }}
+                />
+                <span>{current.title}</span>
+              </span>
               <span className="px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
                 {current.badge}
               </span>
             </div>
 
-            <div className="my-6 max-w-[270px] mx-auto w-full">
+            <motion.div
+              key={`tool-visual-${current.id}`}
+              initial={{ opacity: 0.75, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: FLOW_EASE }}
+              className="my-6 max-w-[270px] mx-auto w-full"
+            >
               <ServiceVisual id={current.id} />
-            </div>
+            </motion.div>
 
             <div>
               <div className="flex flex-wrap gap-2">
@@ -504,8 +651,8 @@ export function Work() {
                 <div
                   key={service.id}
                   onMouseEnter={() => setSelectedIdx(idx)}
-                  className={`rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-colors ${
-                    active ? 'bg-[#1E1F20]' : 'hover:bg-[#191b1d]'
+                  className={`rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-all duration-200 ${
+                    active ? 'bg-[#1E1F20] translate-x-1' : 'hover:bg-[#191b1d]'
                   }`}
                 >
                   <button
@@ -664,6 +811,7 @@ export function Studio({ onBookService }) {
             <motion.article
               key={project.id}
               {...REVEAL_PROPS}
+              whileHover={{ y: -5, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
               className="flow-surface min-w-0 p-5 sm:p-6 flex flex-col justify-between group"
             >
               <div>
@@ -781,6 +929,37 @@ export function Contact({ onBook }) {
               Terms of Service
             </a>
           </nav>
+        </div>
+
+        {/* Antigravity kinetic wordmark inspired by antigravity.google footer */}
+        <div
+          aria-hidden="true"
+          className="mt-14 pt-6 flex items-center justify-center overflow-hidden select-none"
+        >
+          <div className="inline-flex items-baseline gap-[0.02em] font-display font-medium text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em]">
+            {['N', 'e', 'b', 'u', 'l', 'y', 'x'].map((char, idx) => (
+              <motion.span
+                key={`${char}-${idx}`}
+                initial={{ y: 0 }}
+                animate={{ y: [0, -5, 0] }}
+                transition={{
+                  duration: 3.6 + idx * 0.25,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: idx * 0.18,
+                }}
+                whileHover={{
+                  y: -14,
+                  rotate: idx % 2 === 0 ? -6 : 6,
+                  color: '#ffffff',
+                  transition: { type: 'spring', stiffness: 360, damping: 18 },
+                }}
+                className="inline-block text-white/20 cursor-default transition-colors duration-200"
+              >
+                {char}
+              </motion.span>
+            ))}
+          </div>
         </div>
       </div>
     </footer>

@@ -81,10 +81,10 @@ export default function AboutPage() {
           <a href="/" aria-label="Nebulyx home" className="focus-ring"><NebulyxLogo /></a>
           <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-1.5 py-1 text-[14px]">
             <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Services</a>
-            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
             <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Process</a>
-            <a href={ABOUT_PATH} aria-current="page" className={`${navLink} px-3.5 py-1.5 rounded-full bg-white/[0.12] text-white`}>About</a>
-            <a href="/journal/" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Journal</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>FAQ</a>
+            <a href="/ai-visibility-check/" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>AI Check</a>
           </nav>
           <div className="flex items-center gap-2.5">
             <SocialIconRow className="hidden lg:flex" />

@@ -616,6 +616,86 @@ a.sp-card:hover {
   color: #ffffff;
 }
 
+/* Google Antigravity chromatic blinking caret & live pulse indicators */
+@keyframes agCaretPulse {
+  0%, 44% {
+    background-color: #4285f4;
+    opacity: 1;
+  }
+  45%, 54% {
+    background-color: #ea4335;
+    opacity: 0.35;
+  }
+  55%, 74% {
+    background-color: #fbbc04;
+    opacity: 1;
+  }
+  75%, 89% {
+    background-color: #989aff;
+    opacity: 0.4;
+  }
+  90%, 100% {
+    background-color: #6fd19a;
+    opacity: 1;
+  }
+}
+
+@keyframes agDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+.ag-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 1.08em;
+  border-radius: 2px;
+  vertical-align: -0.14em;
+  animation: agCaretPulse 2.4s ease-in-out infinite;
+}
+
+.ag-dot-live {
+  animation: agDotPulse 2.4s ease-in-out infinite;
+}
+
+/* Crisp Antigravity cadence tuning & tactile hover zoom for all 5 ServiceVisual SVGs */
+.sv-svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.group:hover .sv-svg {
+  transform: scale(1.035);
+}
+
+.sv-build { animation-duration: 3.4s; }
+.sv-type { animation-duration: 2.8s; }
+.sv-cursor { animation-duration: 2.6s; }
+.sv-ripple { animation-duration: 2.4s; }
+.sv-ring { animation-duration: 3.2s; }
+.sv-phone { animation-duration: 3.4s; }
+.sv-flow { animation-duration: 2.2s; }
+.sv-pulse { animation-duration: 2.2s; }
+.sv-float { animation-duration: 3.2s; }
+.sv-badge { animation-duration: 2.8s; }
+.sv-slide { animation-duration: 3s; }
+.sv-drop { animation-duration: 2.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-caret,
+  .ag-dot-live,
+  .sv-svg {
+    animation: none;
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flow-aura-blob,
   .flow-mosaic-track,

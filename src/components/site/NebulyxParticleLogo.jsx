@@ -1,0 +1,221 @@
+import React, { useEffect, useRef } from 'react';
+
+// Interactive dot-particle sculpture of the authentic Nebulyx mark (/nebulyx-logo-transparent.png)
+// Inspired by the glowing rainbow dot-particle showcase on antigravity.google
+const SPECTRUM_STOPS = [
+  [251, 188, 4],   // Gold
+  [234, 67, 53],   // Coral
+  [186, 139, 252], // Violet
+  [66, 133, 244],  // Google Blue
+];
+
+function sampleSpectrum(t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const scaled = clamped * (SPECTRUM_STOPS.length - 1);
+  const idx = Math.floor(scaled);
+  const next = Math.min(SPECTRUM_STOPS.length - 1, idx + 1);
+  const f = scaled - idx;
+  return [
+    Math.round(SPECTRUM_STOPS[idx][0] + (SPECTRUM_STOPS[next][0] - SPECTRUM_STOPS[idx][0]) * f),
+    Math.round(SPECTRUM_STOPS[idx][1] + (SPECTRUM_STOPS[next][1] - SPECTRUM_STOPS[idx][1]) * f),
+    Math.round(SPECTRUM_STOPS[idx][2] + (SPECTRUM_STOPS[next][2] - SPECTRUM_STOPS[idx][2]) * f),
+  ];
+}
+
+export default function NebulyxParticleLogo() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return undefined;
+
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let cancelled = false;
+    let raf = 0;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    const ambient = [];
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    let seed = 8107;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+
+    for (let i = 0; i < 95; i++) {
+      ambient.push({
+        nx: rand(),
+        ny: rand(),
+        size: 1 + rand() * 1.4,
+        phase: rand() * Math.PI * 2,
+        speed: 0.25 + rand() * 0.4,
+        alpha: 0.14 + rand() * 0.25,
+        cIdx: Math.floor(rand() * SPECTRUM_STOPS.length),
+      });
+    }
+
+    const buildParticles = (img) => {
+      const offW = 140;
+      const offH = 140;
+      const off = document.createElement('canvas');
+      off.width = offW;
+      off.height = offH;
+      const octx = off.getContext('2d');
+      const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
+      const drawH = offH * 0.84;
+      const drawW = drawH * aspect;
+      octx.drawImage(img, (offW - drawW) / 2, (offH - drawH) / 2, drawW, drawH);
+
+      const data = octx.getImageData(0, 0, offW, offH).data;
+      const nextParticles = [];
+      const step = 3;
+
+      for (let y = 0; y < offH; y += step) {
+        for (let x = 0; x < offW; x += step) {
+          const alpha = data[(y * offW + x) * 4 + 3];
+          if (alpha > 110) {
+            const nx = (x - offW * 0.5) / offW;
+            const ny = (y - offH * 0.5) / offH;
+            nextParticles.push({
+              nx,
+              ny,
+              dx: 0,
+              dy: 0,
+              vx: 0,
+              vy: 0,
+              r: 1.55 + rand() * 1.15,
+              phase: rand() * Math.PI * 2,
+              gradPos: (x / offW) * 0.55 + (y / offH) * 0.45,
+            });
+          }
+        }
+      }
+      particles = nextParticles;
+    };
+
+    const img = new Image();
+    img.src = '/nebulyx-logo-transparent.png';
+    img.onload = () => {
+      if (!cancelled) buildParticles(img);
+    };
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth || 720;
+      height = canvas.clientHeight || 420;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const onMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active =
+        pointer.x >= 0 && pointer.x <= rect.width && pointer.y >= 0 && pointer.y <= rect.height;
+    };
+    const onLeave = () => {
+      pointer.active = false;
+    };
+    canvas.addEventListener('mousemove', onMove, { passive: true });
+    canvas.addEventListener('mouseleave', onLeave);
+
+    let t = 0;
+    const render = (dt) => {
+      if (!reduceMotion) t += dt;
+      ctx.clearRect(0, 0, width, height);
+
+      // Ambient drifting stardust
+      for (let i = 0; i < ambient.length; i++) {
+        const a = ambient[i];
+        const ax = (a.nx + Math.sin(t * a.speed + a.phase) * 0.02) * width;
+        const ay = (a.ny + Math.cos(t * a.speed * 0.8 + a.phase) * 0.02) * height;
+        const c = SPECTRUM_STOPS[a.cIdx];
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.alpha})`;
+        ctx.beginPath();
+        ctx.arc(ax, ay, a.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const cx = width * 0.56;
+      const cy = height * 0.5;
+      const scale = Math.min(width, height) * 0.92;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const floatX = reduceMotion ? 0 : Math.sin(t * 1.4 + p.phase) * 2.2;
+        const floatY = reduceMotion ? 0 : Math.cos(t * 1.15 + p.phase) * 2.2;
+
+        const homeX = cx + p.nx * scale + floatX;
+        const homeY = cy + p.ny * scale + floatY;
+
+        if (pointer.active && !reduceMotion) {
+          const px = homeX + p.dx;
+          const py = homeY + p.dy;
+          const pdx = px - pointer.x;
+          const pdy = py - pointer.y;
+          const dist = Math.hypot(pdx, pdy);
+          if (dist < 110 && dist > 0.5) {
+            const force = (1 - dist / 110) * 18;
+            p.vx += (pdx / dist) * force * dt * 16;
+            p.vy += (pdy / dist) * force * dt * 16;
+          }
+        }
+
+        // Spring recover + damping
+        p.vx += -p.dx * 14 * dt;
+        p.vy += -p.dy * 14 * dt;
+        p.vx *= Math.pow(0.06, dt);
+        p.vy *= Math.pow(0.06, dt);
+        p.dx += p.vx * dt * 14;
+        p.dy += p.vy * dt * 14;
+
+        const drawX = homeX + p.dx;
+        const drawY = homeY + p.dy;
+
+        const shift = (p.gradPos + (reduceMotion ? 0 : Math.sin(t * 0.55) * 0.12)) % 1;
+        const [r, g, b] = sampleSpectrum(shift);
+        const pulse = reduceMotion ? 0.85 : 0.72 + 0.28 * Math.sin(t * 2 + p.phase);
+
+        ctx.fillStyle = `rgba(${r},${g},${b},${pulse.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(drawX, drawY, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      render(dt);
+      if (!reduceMotion) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      canvas.removeEventListener('mousemove', onMove);
+      canvas.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-label="Nebulyx glowing particle emblem showcase"
+      className="w-full h-full block cursor-crosshair"
+    />
+  );
+}

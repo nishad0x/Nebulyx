@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-// Antigravity.google-inspired orbital vector-field particle swarm for dark obsidian ground
+// Google Antigravity (antigravity.google) inspired radial/orbital particle flow canvas
 const SPECTRUM = [
   [66, 133, 244],   // Google Blue
   [152, 154, 255],  // Flow Iris
@@ -29,30 +29,33 @@ export default function AntigravityBackdrop({ paused = false }) {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    const pointer = { x: -9999, y: -9999, active: false };
 
-    // Deterministic seeded PRNG for consistent frame-zero layout
+    const targetPtr = { x: -9999, y: -9999, active: false };
+    const smoothPtr = { x: 0, y: 0, strength: 0 };
+
     let seed = 4219;
     const rand = () => {
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
 
-    const COUNT = 260;
+    const COUNT = 440;
     const particles = Array.from({ length: COUNT }, (_, i) => {
-      const ringBias = i < COUNT * 0.72;
+      const inHalo = i < COUNT * 0.78;
       const angle = rand() * Math.PI * 2;
-      const distNorm = ringBias ? 0.24 + rand() * 0.42 : rand() * 0.56;
+      const distNorm = inHalo ? 0.19 + Math.pow(rand(), 0.8) * 0.44 : rand() * 0.62;
       return {
-        nx: 0.5 + Math.cos(angle) * distNorm * (0.95 + rand() * 0.25),
-        ny: 0.5 + Math.sin(angle) * distNorm * (0.78 + rand() * 0.35),
         angle,
+        distNorm,
         phase: rand() * Math.PI * 2,
-        speed: 0.22 + rand() * 0.38,
-        len: 4 + rand() * 6,
-        thick: 1.3 + rand() * 1.1,
+        radialFreq: 0.35 + rand() * 0.55,
+        orbitSpeed: (0.045 + rand() * 0.06) * (rand() > 0.15 ? 1 : -0.6),
+        len: 4.5 + rand() * 6.5,
+        thick: 1.4 + rand() * 1.15,
         colorIdx: Math.floor(rand() * SPECTRUM.length),
-        baseAlpha: 0.16 + rand() * 0.35,
+        baseAlpha: 0.16 + rand() * 0.36,
+        ox: 0,
+        oy: 0,
       };
     });
 
@@ -63,6 +66,10 @@ export default function AntigravityBackdrop({ paused = false }) {
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!targetPtr.active) {
+        smoothPtr.x = width * 0.5;
+        smoothPtr.y = height * 0.5;
+      }
     };
 
     resize();
@@ -70,86 +77,106 @@ export default function AntigravityBackdrop({ paused = false }) {
 
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = pointer.y >= 0 && pointer.y <= rect.height;
+      targetPtr.x = e.clientX - rect.left;
+      targetPtr.y = e.clientY - rect.top;
+      targetPtr.active = targetPtr.y >= 0 && targetPtr.y <= rect.height;
     };
     const onLeave = () => {
-      pointer.active = false;
+      targetPtr.active = false;
     };
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseleave', onLeave);
 
-    let t = 1.4;
+    let t = 2.1;
 
     const drawFrame = (timeSec) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Sweeping chromatic crest rotating organically around the canvas
-      const waveAngle = timeSec * 0.38;
-      const waveNx = 0.5 + Math.cos(waveAngle) * 0.34;
-      const waveNy = 0.5 + Math.sin(waveAngle * 0.85) * 0.26;
+      if (targetPtr.active) {
+        smoothPtr.x = lerp(smoothPtr.x, targetPtr.x, 0.1);
+        smoothPtr.y = lerp(smoothPtr.y, targetPtr.y, 0.1);
+        smoothPtr.strength = lerp(smoothPtr.strength, 1, 0.08);
+      } else {
+        smoothPtr.strength = lerp(smoothPtr.strength, 0, 0.05);
+      }
+
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const radiusScale = Math.max(width, height) * 0.78;
+
+      // Rotating dual-crest chromatic swarm wave like antigravity.google
+      const waveAngle = timeSec * 0.48;
+      const waveX = 0.5 + Math.cos(waveAngle) * 0.28;
+      const waveY = 0.5 + Math.sin(waveAngle * 0.85) * 0.22;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Curl-like smooth orbital flow
-        const driftX = Math.sin(timeSec * p.speed + p.phase) * 0.018;
-        const driftY = Math.cos(timeSec * p.speed * 0.85 + p.phase) * 0.016;
-        let px = (p.nx + driftX) * width;
-        let py = (p.ny + driftY) * height;
+        const curAngle = p.angle + timeSec * p.orbitSpeed;
+        const breathe = Math.sin(timeSec * p.radialFreq + p.phase) * 0.032;
+        const rx = (p.distNorm + breathe) * radiusScale * 0.92;
+        const ry = (p.distNorm + breathe) * radiusScale * 0.7;
 
-        // Flow tangent direction (aligned along curved stream like antigravity.google)
-        const dxCenter = px - width * 0.5;
-        const dyCenter = py - height * 0.5;
-        const radialDist = Math.hypot(dxCenter, dyCenter);
-        let dirAngle = Math.atan2(dyCenter, dxCenter) + Math.PI * 0.48 + Math.sin(timeSec * 0.6 + p.phase) * 0.28;
+        let px = cx + Math.cos(curAngle) * rx;
+        let py = cy + Math.sin(curAngle) * ry;
 
-        // Subtle interactive pointer wake on desktop
-        if (pointer.active) {
-          const pdx = px - pointer.x;
-          const pdy = py - pointer.y;
+        // Swirl & radially point dashes outward along elliptical orbital flow
+        let dirAngle =
+          Math.atan2(py - cy, px - cx) +
+          Math.sin(timeSec * 0.7 + p.phase) * 0.22;
+
+        // Magnetic antigravity cursor lens ripple
+        if (smoothPtr.strength > 0.01) {
+          const pdx = px - smoothPtr.x;
+          const pdy = py - smoothPtr.y;
           const pdist = Math.hypot(pdx, pdy);
-          if (pdist < 170 && pdist > 1) {
-            const push = (1 - pdist / 170) * 20;
-            px += (pdx / pdist) * push;
-            py += (pdy / pdist) * push;
-            dirAngle = lerp(dirAngle, Math.atan2(pdy, pdx), 0.45 * (1 - pdist / 170));
+          const haloRadius = 230;
+          if (pdist < haloRadius && pdist > 1) {
+            const force = Math.pow(1 - pdist / haloRadius, 1.5) * 44 * smoothPtr.strength;
+            const nx = pdx / pdist;
+            const ny = pdy / pdist;
+            // Radial push + subtle tangential swirl
+            px += nx * force - ny * force * 0.32;
+            py += ny * force + nx * force * 0.32;
+            dirAngle = lerp(dirAngle, Math.atan2(ny, nx), 0.7 * smoothPtr.strength);
           }
         }
 
-        // Calm central text protection zone around "Nebulyx"
-        const minR = Math.min(width, height) * 0.2;
+        // Clean calm readable oval around "Nebulyx" display title
+        const titleDx = (px - cx) / Math.max(160, width * 0.19);
+        const titleDy = (py - cy) / Math.max(115, height * 0.16);
+        const titleDist = Math.hypot(titleDx, titleDy);
         let centerFade = 1;
-        if (radialDist < minR) {
-          centerFade = Math.max(0.08, Math.pow(radialDist / minR, 2.2));
+        if (titleDist < 1) {
+          centerFade = Math.max(0.06, Math.pow(titleDist, 2.5));
         }
 
-        // Edge vignette dissolve
-        const edgeX = Math.min(px, width - px) / (width * 0.14);
-        const edgeY = Math.min(py, height - py) / (height * 0.14);
+        // Edge feather
+        const edgeX = Math.min(px, width - px) / (width * 0.1);
+        const edgeY = Math.min(py, height - py) / (height * 0.1);
         const edgeFade = Math.min(1, Math.max(0, Math.min(edgeX, edgeY)));
 
-        // Proximity to traveling Antigravity chromatic wave crest
-        const wdx = px / width - waveNx;
-        const wdy = py / height - waveNy;
-        const waveDist = Math.hypot(wdx, wdy);
-        const waveBoost = Math.max(0, 1 - waveDist / 0.36);
+        // Traveling Antigravity chromatic light band
+        const wdist = Math.hypot(px / width - waveX, py / height - waveY);
+        const waveBoost = Math.max(0, 1 - wdist / 0.34);
 
+        // Angle-based Google spectrum tint blend
         const col = SPECTRUM[p.colorIdx];
-        const r = Math.round(lerp(130, col[0], 0.35 + waveBoost * 0.65));
-        const g = Math.round(lerp(148, col[1], 0.35 + waveBoost * 0.65));
-        const b = Math.round(lerp(205, col[2], 0.35 + waveBoost * 0.65));
-        const alpha = (p.baseAlpha + waveBoost * 0.58) * centerFade * edgeFade;
+        const hueCycle = (curAngle + timeSec * 0.4) % (Math.PI * 2);
+        const warmMix = 0.5 + 0.5 * Math.sin(hueCycle);
+        const r = Math.round(lerp(col[0], lerp(66, 251, warmMix), waveBoost * 0.45));
+        const g = Math.round(lerp(col[1], lerp(133, 188, warmMix), waveBoost * 0.45));
+        const b = Math.round(lerp(col[2], lerp(244, 53, warmMix), waveBoost * 0.45));
 
+        const alpha = (p.baseAlpha + waveBoost * 0.62) * centerFade * edgeFade;
         if (alpha <= 0.02) continue;
 
-        const halfLen = (p.len + waveBoost * 4.5) * 0.5;
+        const halfLen = (p.len + waveBoost * 5.2) * 0.5;
         const cos = Math.cos(dirAngle);
         const sin = Math.sin(dirAngle);
 
         ctx.strokeStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
-        ctx.lineWidth = p.thick + waveBoost * 0.7;
+        ctx.lineWidth = p.thick + waveBoost * 0.85;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(px - cos * halfLen, py - sin * halfLen);
