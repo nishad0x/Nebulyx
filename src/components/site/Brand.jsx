@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function NebulyxMark({ size = 28, title, className = '' }) {
+function NebulyxMark({ size = 28, title, className = '' }) {
   return (
     <img
       src="/nebulyx-logo-transparent.png"

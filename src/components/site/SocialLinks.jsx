@@ -1,7 +1,7 @@
 import React from 'react';
 import { SOCIAL_LINKS } from '../../data/contact';
 
-export function SocialIcon({ id, className = 'w-4 h-4' }) {
+function SocialIcon({ id, className = 'w-4 h-4' }) {
   switch (id) {
     case 'instagram':
       return (

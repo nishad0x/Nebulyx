@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-06T11:35:42.905Z",
+ "at": "2026-12-06T11:52:17.605Z",
  "allow": [],
  "viewports": [
   {
@@ -360,7 +360,7 @@
       },
       {
        "color": "#4285f4",
-       "top": -89,
+       "top": -88,
        "hsl": {
         "h": 217,
         "s": 0.89,
@@ -745,15 +745,15 @@
     0.58,
     0.77,
     0.58,
-    0.48,
+    0.53,
     0.46,
     0.28
    ],
    "motion": {
-    "elements": 148,
+    "elements": 154,
     "css": 97,
-    "transitions": 12,
-    "scripted": 39,
+    "transitions": 13,
+    "scripted": 44,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1456,18 +1456,18 @@
     0.86,
     0.92,
     0.79,
-    0.51,
+    0.5,
     0.76,
     0.81,
     0.86,
-    0.71,
+    0.7,
     0.92
    ],
    "motion": {
-    "elements": 152,
-    "css": 102,
-    "transitions": 13,
-    "scripted": 37,
+    "elements": 167,
+    "css": 108,
+    "transitions": 16,
+    "scripted": 43,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1477,8 +1477,8 @@
      "h": 844
     },
     "page": {
-     "height": 11982,
-     "screens": 14.2,
+     "height": 11942,
+     "screens": 14.1,
      "words": 792,
      "img": 5,
      "video": 0,
@@ -1844,7 +1844,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7771,
+      "top": 7731,
       "tag": "p",
       "kind": "statement"
      },
@@ -1865,7 +1865,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7884,
+      "top": 7844,
       "tag": "p",
       "kind": "statement"
      },
@@ -1886,7 +1886,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7996,
+      "top": 7956,
       "tag": "p",
       "kind": "statement"
      },
@@ -1907,7 +1907,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 8139,
+      "top": 8099,
       "tag": "p",
       "kind": "statement"
      },
@@ -1928,7 +1928,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 8311,
+      "top": 8271,
       "tag": "p",
       "kind": "statement"
      },
@@ -1949,7 +1949,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 8570,
+      "top": 8530,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1970,7 +1970,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9122,
+      "top": 9082,
       "tag": "h3",
       "kind": "heading"
      },
@@ -1991,7 +1991,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9604,
+      "top": 9564,
       "tag": "h3",
       "kind": "heading"
      },
@@ -2012,7 +2012,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 10086,
+      "top": 10046,
       "tag": "h3",
       "kind": "heading"
      },
@@ -2033,7 +2033,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 10412,
+      "top": 10372,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2054,7 +2054,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 11280,
+      "top": 11240,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2075,7 +2075,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 11845,
+      "top": 11805,
       "tag": "div",
       "kind": "heading"
      }
@@ -2136,7 +2136,7 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0,
+     "upperShare": 0.01,
      "centerShare": 0.21,
      "smallText": 0
     },
@@ -2240,13 +2240,13 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 8848
+       "top": 8808
       },
       {
        "count": 4,
        "iconTopped": false,
        "rounded": true,
-       "top": 10467
+       "top": 10427
       }
      ]
     },
@@ -2273,7 +2273,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 11982,
+    "pageH": 11942,
     "margins": {
      "left": 20,
      "right": 20
@@ -2394,7 +2394,7 @@
       "sel": "section#tools.relative.py-16",
       "tag": "section",
       "top": 6624,
-      "height": 1882,
+      "height": 1842,
       "words": 138,
       "media": 1,
       "middle": 0,
@@ -2416,7 +2416,7 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 8506,
+      "top": 8466,
       "height": 1831,
       "words": 88,
       "media": 3,
@@ -2439,7 +2439,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 10336,
+      "top": 10296,
       "height": 868,
       "words": 52,
       "media": 0,
@@ -2462,7 +2462,7 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 11204,
+      "top": 11164,
       "height": 778,
       "words": 51,
       "media": 0,

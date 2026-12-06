@@ -1,42 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 export const IO_SCRIPT = "(function(){var d=document.documentElement;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('js-io');function go(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-io]').forEach(function(el){io.observe(el);});var h=document.querySelector('[data-hero]'),hd=document.querySelector('[data-header]');if(h&&hd){new IntersectionObserver(function(es){hd.dataset.surface=es[0].isIntersecting?'dark':'light';},{rootMargin:'-64px 0px -100% 0px'}).observe(h);}}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}})();";
-
-export function useIoReveal(enabled = true) {
-  useEffect(() => {
-    const root = document.documentElement;
-    if (!enabled || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const els = [...document.querySelectorAll('[data-io]')];
-    const vh = window.innerHeight;
-    els.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) el.classList.add('is-in');
-    });
-    root.classList.add('js-io');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    els.forEach((el) => { if (!el.classList.contains('is-in')) io.observe(el); });
-    let surface = null;
-    const hero = document.querySelector('[data-hero]');
-    const header = document.querySelector('[data-header]');
-    if (hero && header) {
-      surface = new IntersectionObserver((entries) => {
-        header.dataset.surface = entries[0].isIntersecting ? 'dark' : 'light';
-      }, { rootMargin: '-64px 0px -100% 0px' });
-      surface.observe(hero);
-    }
-    return () => {
-      io.disconnect();
-      surface?.disconnect();
-      root.classList.remove('js-io');
-    };
-  }, [enabled]);
-}
 
 export function delay(i, step = 0.08, base = 0) {
   return { '--d': `${(base + i * step).toFixed(2)}s` };
