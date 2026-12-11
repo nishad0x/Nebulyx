@@ -31,10 +31,15 @@ function bookHref(service) {
   return `/?book=${encodeURIComponent(service.title)}`;
 }
 
-export default function ServicePage({ id, tone = 'dark' }) {
+export default function ServicePage({ id, tone = 'dark', onBook }) {
   const service = SERVICES_DATA.find((s) => s.id === id);
   const page = SERVICE_PAGES[id];
   const others = SERVICES_DATA.filter((s) => s.id !== id);
+  const handleBookClick = (e) => {
+    if (!onBook) return;
+    e.preventDefault();
+    onBook(service.title);
+  };
 
   return (
     <div className="service-page min-h-[100svh] antialiased" data-tone={tone}>
@@ -52,7 +57,7 @@ export default function ServicePage({ id, tone = 'dark' }) {
             <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>About Us</a>
           </nav>
           <div className="flex justify-self-end items-center gap-2.5">
-            <a href={bookHref(service)} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
+            <a href={bookHref(service)} onClick={handleBookClick} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
           </div>
         </div>
       </header>

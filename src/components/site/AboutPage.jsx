@@ -53,9 +53,9 @@ const FOUNDERS = [
     department: 'Engineering & Technology',
     tone: 'is-primary',
     avatar: { variant: 'blue', hair: 'parted', glasses: true },
-    meta: 'Chandigarh, IN · Demo profile',
+    meta: 'Chandigarh, IN · 6+ yrs Web & AI Systems (Demo)',
     emailDemo: 'sonu@nebulyx.live (demo)',
-    bio: 'Leads technical architecture, full-stack engineering and AI workflow systems. Sonu designs the product foundation, writes production web and automation code, and builds answer-engine readiness into every launch.',
+    bio: 'Leads technical architecture, full-stack engineering and AI workflow systems. Saw how slow legacy templates and disconnected scripts hurt early teams, so Sonu designs unified product codebases built for speed, automation, and AI search visibility.',
     leads: ['Engineering & Technology', 'AI Automations', 'Architecture & Brand'],
     link: { href: '/#work', label: 'Explore selected work →' },
     signature: true,
@@ -66,9 +66,9 @@ const FOUNDERS = [
     department: 'Client Relationship',
     tone: 'is-secondary',
     avatar: { variant: 'iris', hair: 'swept', glasses: false },
-    meta: 'Global Client Lead · Demo profile',
+    meta: 'Global Client Partner · Discovery & Growth (Demo)',
     emailDemo: 'hari@nebulyx.live (demo)',
-    bio: 'Leads client relationships, discovery conversations and growth alignment. Hari guides founders from initial scoping through weekly feedback cycles so every launch matches real business goals.',
+    bio: 'Leads client relationships, scoping strategy and launch growth alignment. Experienced firsthand how vague timelines frustrate founders, so Hari runs clear weekly discovery loops and turns launches into sustainable client outcomes.',
     leads: ['Client Relationship', 'Discovery & Scoping', 'Growth Strategy'],
     link: { href: '/?book=', label: 'Book a scoping call →' },
   },
@@ -78,9 +78,9 @@ const FOUNDERS = [
     department: 'Operations & Management',
     tone: 'is-tertiary',
     avatar: { variant: 'mint', hair: 'short', glasses: false },
-    meta: 'Operations Lead · Demo profile',
+    meta: 'Chandigarh, IN · Delivery & Operations Lead (Demo)',
     emailDemo: 'nishad@nebulyx.live (demo)',
-    bio: 'Leads studio operations, sprint scheduling and handover governance. Nishad orchestrates delivery timelines, multi-device quality checks and full repository/domain handovers.',
+    bio: 'Leads studio operations, sprint scheduling and handover governance. Focused on eliminating agency bottlenecks through disciplined weekly QA, documentation, and smooth repository and domain handovers.',
     leads: ['Operations & Management', 'Sprint Delivery', 'QA & Handover'],
     link: { href: '/#process', label: 'See how sprints ship →' },
   },
@@ -88,8 +88,10 @@ const FOUNDERS = [
 
 const STUDIO_DETAILS = [
   { label: 'Studio Base', value: 'Chandigarh, India · Remote sprints worldwide' },
-  { label: 'Delivery Track Record', value: '15+ clients closed & projects delivered (demo)' },
+  { label: 'Delivery Track Record', value: '15+ clients closed & 18+ projects delivered (demo)' },
+  { label: 'Response Commitment', value: 'Reply within 1 business day · Mon–Sat (demo)' },
   { label: 'Direct Desk', value: CONTACT.email },
+  { label: 'Sprint Structure', value: 'Fixed timeline, written scope & weekly Friday previews' },
   { label: 'Ownership Policy', value: '100% repository, DNS & ad account handover' },
 ];
 
@@ -115,7 +117,13 @@ function SignatureMark() {
   );
 }
 
-export default function AboutPage() {
+export default function AboutPage({ onBook }) {
+  const handleBookClick = (e) => {
+    if (!onBook) return;
+    e.preventDefault();
+    onBook();
+  };
+
   return (
     <div className="service-page min-h-[100svh] antialiased" data-tone="dark">
       <script dangerouslySetInnerHTML={{ __html: IO_SCRIPT }} />
@@ -130,7 +138,19 @@ export default function AboutPage() {
             <a href={ABOUT_PATH} aria-current="page" className={`${navLink} px-3.5 py-1.5 rounded-full bg-white/[0.14] text-white`}>About Us</a>
           </nav>
           <div className="flex justify-self-end items-center gap-2.5">
-            <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
+            <a href="/?book=" onClick={handleBookClick} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
+            <details className="md:hidden relative">
+              <summary className="list-none cursor-pointer focus-ring px-3.5 py-2 rounded-full bg-[#161718] text-[14px] text-white font-medium select-none">
+                Menu
+              </summary>
+              <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-[#161718] p-2 flex flex-col gap-1 z-50">
+                <a href="/#services" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Services</a>
+                <a href="/#process" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Process</a>
+                <a href="/#work" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Work</a>
+                <a href="/#faq" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">FAQ</a>
+                <a href="/" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Home</a>
+              </div>
+            </details>
           </div>
         </div>
       </header>
@@ -304,7 +324,7 @@ export default function AboutPage() {
             <div className="lg:text-right flex flex-col lg:items-end gap-4">
               <p className="text-[16px] text-white/80">Connect with Nebulyx</p>
               <SocialIconRow />
-              <a href="/?book=" className="sp-btn h-11 px-6 text-[14px]">Book a scoping call</a>
+              <a href="/?book=" onClick={handleBookClick} className="sp-btn h-11 px-6 text-[14px]">Book a scoping call</a>
             </div>
           </div>
         </section>
