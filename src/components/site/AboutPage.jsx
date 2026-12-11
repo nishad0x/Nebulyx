@@ -2,65 +2,95 @@ import React from 'react';
 import { NebulyxLogo } from './Brand';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
-import { CONTACT, SOCIAL_LINKS } from '../../data/contact';
+import { CONTACT } from '../../data/contact';
 import { SocialIconRow } from './SocialLinks';
+import MinimalAvatar from './MinimalAvatar';
 import ServiceVisual from './ServiceVisual';
 import { servicePath } from './ServicePage';
-import { IO_SCRIPT, delay, BgShape, Check, Statement, StepIcon } from './labs';
+import { IO_SCRIPT, delay, BgShape, Check, StepIcon } from './labs';
 
 const ink = 'text-[color:var(--sp-ink)]';
 const muted = 'text-[color:var(--sp-muted)]';
-const line = 'border-[color:var(--sp-line)]';
 const link = 'text-[color:var(--sp-accent-ink)] underline decoration-[color:var(--sp-line-strong)] underline-offset-4 hover:decoration-current';
-const kicker = `font-mono text-[12px] tracking-[0.18em] uppercase ${muted}`;
-const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04] tracking-[-0.025em]`;
-const navLink = 'focus-ring transition-opacity hover:opacity-100';
+const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]`;
+const navLink = 'focus-ring transition-colors';
 const footLink = 'focus-ring transition-colors hover:text-[color:var(--sp-ink)]';
 
 export const ABOUT_PATH = '/about/';
+
+const STORY_MILESTONES = [
+  {
+    phase: 'The problem we saw',
+    accent: '#4285f4',
+    text: 'Founders were hiring one shop for brand design, another developer for code, a freelancer for automations, and an SEO consultant — losing weeks just keeping vendors aligned.',
+  },
+  {
+    phase: 'What we built instead',
+    accent: '#989aff',
+    text: 'We united custom web engineering, workflow automation, and AI answer-engine clarity inside one studio team where scope, deadlines, and ownership are transparent from day one.',
+  },
+  {
+    phase: 'Where we are today',
+    accent: '#6fd19a',
+    text: 'With 15+ clients onboarded and shipped sprints across SaaS, security data, AI tools, and D2C brands, every project leaves with full code and account ownership in the client’s hands.',
+  },
+];
 
 const PRINCIPLES = [
   ['One team, one plan', 'Design, engineering, AI and growth sit in the same team, so nothing gets lost between agencies and you deal with one point of contact.'],
   ['A written price before work starts', 'Every project begins with a short call and a written scope, timeline and price. Nothing starts until you approve it.'],
   ['Progress you can see every week', 'We work in short cycles and show you working results every week, so you can steer early instead of waiting for a big reveal.'],
   ['You own everything', 'Code, domains, accounts and content are set up in your name. You can keep working with us, take it in-house or move to another team.'],
-  ['Built to be found', 'Sites are fast, readable by search engines and AI assistants from the first page view, and measured in Search Console.'],
-  ['Honest about what AI can do', 'We use AI where it saves real time, keep a person in charge of anything unusual, and never promise rankings, sales or recommendations.'],
+  ['Built to be found', 'Sites are fast, readable by search engines and AI assistants from the first page view, and measured cleanly.'],
+  ['Honest about what AI can do', 'We use AI where it saves real time, keep a person in charge of edge cases, and never promise magic rankings.'],
 ];
 
 const FOUNDERS = [
   {
     name: CONTACT.founder,
     alias: CONTACT.founderAlias,
-    initials: 'SK',
     role: 'Founder',
     department: 'Engineering & Technology',
     tone: 'is-primary',
-    bio: 'Leads architecture, custom engineering and AI systems. Sonu designs the platform, engineers the web codebase and AI automations behind it, and builds AI search clarity into every launch.',
+    avatar: { variant: 'blue', hair: 'parted', glasses: true },
+    meta: 'Chandigarh, IN · Demo profile',
+    emailDemo: 'sonu@nebulyx.live (demo)',
+    bio: 'Leads technical architecture, full-stack engineering and AI workflow systems. Sonu designs the product foundation, writes production web and automation code, and builds answer-engine readiness into every launch.',
     leads: ['Engineering & Technology', 'AI Automations', 'Architecture & Brand'],
     link: { href: '/#work', label: 'Explore selected work →' },
     signature: true,
   },
   {
     name: CONTACT.coFounder,
-    initials: 'SH',
     role: 'Co-founder',
     department: 'Client Relationship',
     tone: 'is-secondary',
-    bio: 'Leads client relationships, discovery and growth alignment. Hari guides founders from initial scoping through launch reviews and turns every engagement into a lasting partnership.',
+    avatar: { variant: 'iris', hair: 'swept', glasses: false },
+    meta: 'Global Client Lead · Demo profile',
+    emailDemo: 'hari@nebulyx.live (demo)',
+    bio: 'Leads client relationships, discovery conversations and growth alignment. Hari guides founders from initial scoping through weekly feedback cycles so every launch matches real business goals.',
     leads: ['Client Relationship', 'Discovery & Scoping', 'Growth Strategy'],
     link: { href: '/?book=', label: 'Book a scoping call →' },
   },
   {
     name: CONTACT.secondCoFounder,
-    initials: 'NI',
     role: 'Co-founder',
     department: 'Operations & Management',
     tone: 'is-tertiary',
-    bio: 'Leads studio operations, sprint execution and handover governance. Nishad keeps weekly deliverables, testing milestones and full account ownership transfers running on schedule.',
+    avatar: { variant: 'mint', hair: 'short', glasses: false },
+    meta: 'Operations Lead · Demo profile',
+    emailDemo: 'nishad@nebulyx.live (demo)',
+    bio: 'Leads studio operations, sprint scheduling and handover governance. Nishad orchestrates delivery timelines, multi-device quality checks and full repository/domain handovers.',
     leads: ['Operations & Management', 'Sprint Delivery', 'QA & Handover'],
     link: { href: '/#process', label: 'See how sprints ship →' },
   },
+];
+
+const STUDIO_DETAILS = [
+  { label: 'Studio Base', value: 'Chandigarh, India · Remote sprints worldwide' },
+  { label: 'Delivery Track Record', value: '15+ clients closed & projects delivered (demo)' },
+  { label: 'Direct Desk', value: CONTACT.email },
+  { label: 'Ownership Policy', value: '100% repository, DNS & ad account handover' },
 ];
 
 const SIGNATURE_PATHS = [
@@ -76,7 +106,7 @@ const SIGNATURE_PATHS = [
 
 function SignatureMark() {
   return (
-    <svg viewBox="0 0 430 150" role="img" aria-label="Signature: SKROCK" className="sig-draw shrink-0 w-[120px] sm:w-[150px] h-auto -mb-2" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox="0 0 430 150" role="img" aria-label="Signature: SKROCK" className="sig-draw shrink-0 w-[120px] sm:w-[140px] h-auto -mb-2" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
       <g transform="translate(24 0) skewX(-12)">
         {SIGNATURE_PATHS.map((d, i) => <path key={d} d={d} pathLength="1" style={{ '--sd': `${(0.5 + i * 0.16).toFixed(2)}s` }} />)}
       </g>
@@ -90,16 +120,16 @@ export default function AboutPage() {
     <div className="service-page min-h-[100svh] antialiased" data-tone="dark">
       <script dangerouslySetInnerHTML={{ __html: IO_SCRIPT }} />
       <header data-header data-surface="dark" className="sp-header">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <a href="/" aria-label="Nebulyx home" className="focus-ring"><NebulyxLogo /></a>
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1 flow-nav-glass rounded-full px-1.5 py-1 text-[14px]">
-            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Services</a>
-            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Process</a>
-            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
-            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>FAQ</a>
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-[68px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
+          <a href="/" aria-label="Nebulyx home" className="focus-ring justify-self-start"><NebulyxLogo /></a>
+          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-0.5 rounded-full bg-[#161718] p-1 text-[14px]">
+            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Services</a>
+            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Process</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>FAQ</a>
+            <a href={ABOUT_PATH} aria-current="page" className={`${navLink} px-3.5 py-1.5 rounded-full bg-white/[0.14] text-white`}>About Us</a>
           </nav>
-          <div className="flex items-center gap-2.5">
-            <SocialIconRow className="hidden lg:flex" />
+          <div className="flex justify-self-end items-center gap-2.5">
             <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
           </div>
         </div>
@@ -109,114 +139,92 @@ export default function AboutPage() {
         <div data-hero className="sp-hero-sentinel" aria-hidden="true" />
         <BgShape color="rgba(66,133,244,0.16)" style={{ '--s': '480px', left: '8%', top: '60px' }} d="0.2s" />
         <BgShape color="rgba(186,139,252,0.12)" style={{ '--s': '440px', right: '-40px', top: '40px' }} d="0.35s" />
-        <section className="relative mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 sm:pt-24 pb-28 text-center">
-          <nav aria-label="Breadcrumb" className="text-[13px] text-white/50">
+        <section className="relative mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 sm:pt-24 pb-24 text-center">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-white/55">
             <ol className="flex flex-wrap justify-center gap-2">
               <li><a href="/" className="focus-ring hover:text-white">Home</a> /</li>
-              <li aria-current="page" className="text-white/80">About</li>
+              <li aria-current="page" className="text-white/85">About Us</li>
             </ol>
           </nav>
-          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1] tracking-[-0.03em]">A studio that builds whole launches</h1>
-          <p className="mt-6 mx-auto max-w-2xl text-[19px] leading-relaxed text-white/75">
-            Nebulyx is a studio based in {CONTACT.location}, working with founders worldwide. We design, build and grow launches, with design, engineering, AI and growth under one roof.
+          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1.02] tracking-[-0.03em]">About Us</h1>
+          <p className="mt-6 mx-auto max-w-2xl text-[18px] leading-relaxed text-white/75">
+            Nebulyx is a founder-led studio based in {CONTACT.location}. We saw how fragmented launches slow teams down, so we combined web engineering, AI automation and growth inside one focused team.
           </p>
         </section>
       </div>
 
       <main className="relative">
-        <section className="px-5 sm:px-8 pt-8 pb-20 sm:pb-28">
-          <p className={`${kicker} text-center`}>Why we exist</p>
-          <div className="mt-6"><Statement text="Five vendors means five handovers. One team means one plan." /></div>
-          <p className="mt-10 mx-auto max-w-2xl text-center text-[17px] leading-relaxed" data-io>
-            Most founders hire a designer, a developer, an automation freelancer, a social agency and an SEO consultant, then spend their week keeping them in sync. We put those skills in one senior team that plans the launch together and ships it in a fixed-length sprint.
-          </p>
-        </section>
+        {/* Our Story: Origin & Real-World Problems Solved */}
+        <section className="px-5 sm:px-8 py-14 sm:py-20">
+          <div className="mx-auto max-w-[1200px] grid lg:grid-cols-[0.9fr_1.1fr] gap-8 sm:gap-12 items-start">
+            <div data-io>
+              <h2 className={h2}>How Nebulyx started</h2>
+              <p className="mt-5 text-[18px] leading-relaxed text-white/80">
+                Before Nebulyx, we kept seeing the same real-world bottlenecks across early startups and scaling teams: brilliant products slowed down by five disconnected vendors, generic websites that failed to explain what the company built, and operational staff losing hours daily to manual copy-paste workflows.
+              </p>
+              <p className="mt-4 text-[16px] leading-relaxed text-white/70">
+                So Sonu, S Hariharan and Nishad teamed up to run launches differently (demo story): one technical engineering partner, one client-relationship partner, and one operations lead working together in transparent fixed sprints — leaving every founder with software they fully own.
+              </p>
+            </div>
 
-        <section className="relative py-16 sm:py-24 px-5 sm:px-8">
-          <BgShape color="rgba(66, 133, 244, 0.14)" style={{ '--s': '520px', left: '-120px', top: '-20px' }} />
-          <div className="relative mx-auto max-w-[1200px]">
-            <h2 className={`${h2} text-center`} data-io>How we work</h2>
-            <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {PRINCIPLES.map(([title, text], i) => (
-                <li key={title} className="sp-card p-7" data-io style={delay(i, 0.08)}>
-                  <p className={`flex gap-3 font-display text-[20px] leading-snug ${ink}`}><Check />{title}</p>
-                  <p className="mt-3 text-[15px] leading-relaxed">{text}</p>
-                </li>
+            <div className="space-y-4">
+              {STORY_MILESTONES.map((step, idx) => (
+                <div
+                  key={step.phase}
+                  className="sp-card p-6 sm:p-7"
+                  data-io
+                  style={delay(idx, 0.1)}
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
+                      style={{ backgroundColor: step.accent }}
+                    />
+                    <h3 className={`font-display text-[20px] font-medium ${ink}`}>{step.phase}</h3>
+                  </div>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-white/75">{step.text}</p>
+                </div>
               ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="py-16 sm:py-24 px-5 sm:px-8">
-          <div className="mx-auto max-w-[1200px]">
-            <h2 className={`${h2} text-center`} data-io>From first call to handover</h2>
-            <div className="sp-steps mt-14" data-io>
-              <div className="sp-rail" aria-hidden="true" />
-              <ol className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                {PROCESS_STEPS.map((step, i) => (
-                  <li key={step.key} data-io style={delay(i, 0.18, 0.15)}>
-                    <StepIcon step={step} />
-                    <p className={`mt-6 flex items-baseline gap-2 font-display text-[22px] ${ink}`}>
-                      <span className={`font-mono text-[13px] ${muted}`}>0{i + 1}</span>{step.key}
-                    </p>
-                    <p className={`mt-1 text-[16px] ${ink}`}>{step.line}</p>
-                    <p className="mt-2 text-[15px] leading-relaxed">{step.text}</p>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
         </section>
 
+        {/* Founders & Profile Avatars */}
         <section className="py-16 sm:py-24 px-5 sm:px-8">
           <div className="mx-auto max-w-[1200px]">
-            <div className="flex items-end justify-between gap-6" data-io>
-              <h2 className={h2}>What we do</h2>
-              <p className={`hidden sm:block text-[14px] ${muted}`}>Swipe or scroll →</p>
+            <div className="max-w-2xl mx-auto text-center" data-io>
+              <h2 className={h2}>Meet the founders</h2>
+              <p className="mt-4 text-[18px] leading-relaxed text-white/75">
+                One founder and two co-founders leading engineering, client partnerships and studio operations.
+              </p>
             </div>
-            <ul className="sp-rail-scroll mt-10">
-              {SERVICES_DATA.map((s, i) => (
-                <li key={s.id} data-io style={delay(i, 0.1)}>
-                  <a href={servicePath(SERVICE_PAGES[s.id].slug)} className="sp-card focus-ring flex flex-col h-full p-4">
-                    <div className="sp-mini"><ServiceVisual id={s.id} /></div>
-                    <span className={`mt-5 px-2 font-mono text-[12px] ${muted}`}>{s.number}</span>
-                    <span className={`mt-1 px-2 block font-display text-[20px] leading-tight ${ink}`}>{s.title}</span>
-                    <span className="mt-1.5 px-2 pb-2 block text-[14px] leading-snug">{s.tagline}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
 
-        <section className="py-16 sm:py-24 px-5 sm:px-8">
-          <div className="mx-auto max-w-[1200px]">
-            <p className={`${kicker} text-center`} data-io>One founder. Two co-founders. One team.</p>
-            <h2 className={`${h2} mt-4 text-center`} data-io style={delay(1)}>Founders</h2>
             <ul className="mt-12 grid md:grid-cols-3 gap-5">
               {FOUNDERS.map((f, i) => (
-                <li key={f.name} className={`founder-card sp-card overflow-hidden flex flex-col ${f.tone}`} data-io style={delay(i, 0.12)}>
+                <li key={f.name} className={`founder-card sp-card overflow-hidden flex flex-col ${f.tone}`} data-io style={delay(i, 0.1)}>
                   <div className="founder-band relative h-32">
                     <span aria-hidden="true" className="founder-aurora-clip"><span className="founder-aurora" /></span>
-                    <span className="absolute right-6 top-5 font-mono text-[11px] tracking-[0.18em] uppercase text-white/75">{f.role}</span>
-                    <span aria-hidden="true" className="founder-badge-wrap absolute left-7 sm:left-9 -bottom-10">
-                      <span className="founder-badge">
-                        <span className="founder-initials">{f.initials}</span>
-                      </span>
+                    <span className="absolute right-6 top-5 px-3 py-1 rounded-full bg-black/35 text-[14px] text-white/90">{f.role}</span>
+                    <span className="founder-badge-wrap absolute left-7 -bottom-10">
+                      <MinimalAvatar {...f.avatar} size={74} />
                     </span>
                   </div>
-                  <div className="px-7 sm:px-8 pt-14 pb-8 flex flex-col flex-1">
-                    <p className={`font-display text-[26px] leading-tight ${ink}`}>{f.name}</p>
+                  <div className="px-7 pt-14 pb-8 flex flex-col flex-1">
+                    <p className={`font-display text-[24px] font-medium leading-tight ${ink}`}>{f.name}</p>
                     <p className="mt-1 text-[14px] font-medium text-[#989aff]">{f.role} ({f.department})</p>
-                    {f.alias && <p className={`mt-1 font-mono text-[12px] tracking-[0.16em] uppercase ${muted}`}>aka {f.alias}</p>}
-                    <p className="mt-4 text-[15px] leading-relaxed">{f.bio}</p>
-                    <p className={`mt-6 ${kicker}`}>Focus</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
+                    <p className="mt-1 text-[14px] text-white/55">{f.meta}{f.alias ? ` · ${f.alias}` : ''}</p>
+                    <p className="mt-4 text-[16px] leading-relaxed text-white/75">{f.bio}</p>
+
+                    <ul className="mt-5 flex flex-wrap gap-2">
                       {f.leads.map((l) => (
-                        <li key={l} className={`founder-tag px-3.5 py-1.5 rounded-full text-[13px] ${ink}`}>{l}</li>
+                        <li key={l} className={`founder-tag px-3.5 py-1.5 rounded-full text-[14px] ${ink}`}>{l}</li>
                       ))}
                     </ul>
-                    <div className="mt-auto pt-7 flex items-end justify-between gap-4">
+
+                    <p className="mt-4 text-[14px] text-white/60">{f.emailDemo}</p>
+
+                    <div className="mt-auto pt-6 flex items-end justify-between gap-4">
                       {f.link ? <a href={f.link.href} className={`whitespace-nowrap text-[14px] ${link}`}>{f.link.label}</a> : <span />}
                       {f.signature && <SignatureMark />}
                     </div>
@@ -227,45 +235,90 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Studio Principles */}
+        <section className="relative py-16 sm:py-24 px-5 sm:px-8">
+          <BgShape color="rgba(66, 133, 244, 0.14)" style={{ '--s': '520px', left: '-120px', top: '-20px' }} />
+          <div className="relative mx-auto max-w-[1200px]">
+            <h2 className={`${h2} text-center`} data-io>How we work</h2>
+            <ul className="mt-12 sp-card p-7 sm:p-10 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {PRINCIPLES.map(([title, text], i) => (
+                <li key={title} data-io style={delay(i, 0.06)}>
+                  <p className={`flex items-start gap-3 font-display text-[20px] leading-snug ${ink}`}><Check /><span>{title}</span></p>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-white/75">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Delivery Steps */}
         <section className="py-16 sm:py-24 px-5 sm:px-8">
-          <div className={`mx-auto max-w-3xl grid sm:grid-cols-2 gap-8 border-t ${line} pt-10`} data-io>
-            <div>
-              <p className={kicker}>Where we are</p>
-              <p className={`mt-3 text-[17px] ${ink}`}>{CONTACT.location}</p>
-              <p className="mt-1 text-[15px] leading-relaxed">We work remotely with founders in any time zone, with calls scheduled at a time that suits you.</p>
-            </div>
-            <div>
-              <p className={kicker}>Get in touch</p>
-              <p className="mt-3 text-[17px]"><a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></p>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px]">
-                {SOCIAL_LINKS.map((s) => (
-                  <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={link}>{s.label}</a>
+          <div className="mx-auto max-w-[1200px]">
+            <h2 className={`${h2} text-center`} data-io>From first call to handover</h2>
+            <div className="sp-steps mt-14" data-io>
+              <div className="sp-rail" aria-hidden="true" />
+              <ol className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {PROCESS_STEPS.map((step, i) => (
+                  <li key={step.key} data-io style={delay(i, 0.14)}>
+                    <StepIcon step={step} />
+                    <p className={`mt-6 font-display text-[24px] font-medium ${ink}`}>{step.key}</p>
+                    <p className="mt-1 text-[16px] text-white/85">{step.line}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed text-white/65">{step.text}</p>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
         </section>
 
-        <section className="relative py-24 sm:py-32 px-5 sm:px-8">
-          <BgShape color="rgba(152, 154, 255, 0.14)" style={{ '--s': '480px', right: '-80px', top: '-20px' }} />
-          <div className="relative mx-auto max-w-3xl text-center" data-io>
-            <h2 className={h2}>Tell us what you want to build</h2>
-            <p className="mt-5 mx-auto max-w-xl text-[17px] leading-relaxed">You get a written scope, timeline and price after a short call. No commitment until you approve them.</p>
-            <div className="mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
-              <a href="/?book=" className="sp-btn h-12 px-6 text-[15px]">Book a scoping call</a>
-              <span className={`text-[15px] ${muted}`}>or email <a href={`mailto:${CONTACT.email}`} className={link}>{CONTACT.email}</a></span>
+        {/* Studio Services Overview */}
+        <section className="py-16 sm:py-24 px-5 sm:px-8">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="flex flex-wrap items-end justify-between gap-6" data-io>
+              <h2 className={h2}>What we build</h2>
+              <a href="/#services" className={`text-[14px] ${link}`}>See all disciplines →</a>
+            </div>
+            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {SERVICES_DATA.slice(0, 3).map((s, i) => (
+                <a key={s.id} href={servicePath(SERVICE_PAGES[s.id].slug)} className="sp-card focus-ring flex flex-col p-5" data-io style={delay(i, 0.08)}>
+                  <div className="sp-mini"><ServiceVisual id={s.id} /></div>
+                  <span className={`mt-5 block font-display text-[24px] leading-tight ${ink}`}>{s.title}</span>
+                  <span className="mt-2 block text-[16px] leading-snug text-white/75">{s.tagline}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Studio Details & Contact Card */}
+        <section className="py-12 sm:py-16 px-5 sm:px-8">
+          <div className="mx-auto max-w-[1200px] sp-card p-7 sm:p-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center" data-io>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {STUDIO_DETAILS.map((item) => (
+                <div key={item.label}>
+                  <p className="text-[14px] text-[#989aff] font-medium">{item.label}</p>
+                  <p className={`mt-1 text-[16px] ${ink}`}>{item.value}</p>
+                </div>
+              ))}
+            </div>
+            <div className="lg:text-right flex flex-col lg:items-end gap-4">
+              <p className="text-[16px] text-white/80">Connect with Nebulyx</p>
+              <SocialIconRow />
+              <a href="/?book=" className="sp-btn h-11 px-6 text-[14px]">Book a scoping call</a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 border-t ${line} flex flex-wrap gap-x-6 gap-y-2 text-[14px] ${muted}`}>
-        <span>© 2026 Nebulyx · {CONTACT.location}</span>
-        {SOCIAL_LINKS.map((s) => (
-          <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={footLink}>{s.label}</a>
-        ))}
-        <a href="/privacy.html" className={footLink}>Privacy</a>
-        <a href="/terms.html" className={footLink}>Terms</a>
+      <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span>{CONTACT.location}</span>
+          <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
+          <a href="/privacy.html" className={footLink}>Privacy</a>
+          <a href="/terms.html" className={footLink}>Terms</a>
+        </div>
+        <SocialIconRow />
       </footer>
     </div>
   );

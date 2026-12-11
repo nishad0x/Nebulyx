@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import SiteNav from './components/site/SiteNav';
-import { Welcome, About, Services, Process, Work, Studio, Contact } from './components/site/Sections';
+import { Welcome, About, Services, Process, Work, Studio, Testimonials, Contact } from './components/site/Sections';
 import FaqSection from './components/FaqSection';
 import ConsultationDrawer from './components/ConsultationDrawer';
 
-const SECTION_IDS = ['overview', 'showcase', 'services', 'process', 'tools', 'work', 'faq'];
+const SECTION_IDS = ['overview', 'showcase', 'services', 'process', 'tools', 'work', 'reviews', 'faq'];
 
 export default function App() {
   const [activeId, setActiveId] = useState('overview');
@@ -82,7 +82,7 @@ export default function App() {
               bottom: '6%',
               left: '22%',
               animationDelay: '-11s',
-              backgroundColor: '#ba8bfc',
+              backgroundColor: '#5e97f6',
             }}
           />
         </div>
@@ -96,6 +96,7 @@ export default function App() {
           <Process />
           <Work />
           <Studio onBookService={book} />
+          <Testimonials />
           <FaqSection />
           <Contact onBook={() => book()} />
         </main>

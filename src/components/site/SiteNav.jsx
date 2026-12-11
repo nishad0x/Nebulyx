@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NebulyxLogo } from './Brand';
-import { SocialIconRow } from './SocialLinks';
 
-// Strictly ordered top-to-bottom matching vertical page downflow
+// Centered Google Flow pill navigation ordered top-to-bottom + dedicated About Us route
 const NAV_LINKS = [
   { label: 'Services', href: '#services', id: 'services' },
   { label: 'Process', href: '#process', id: 'process' },
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'FAQ', href: '#faq', id: 'faq' },
+  { label: 'About Us', href: '/about/', id: 'about' },
 ];
 
 export default function SiteNav({ activeId, onBook }) {
@@ -16,25 +16,31 @@ export default function SiteNav({ activeId, onBook }) {
   const currentId = activeId || 'overview';
   const navClick = () => setOpen(false);
 
-  // Map secondary intermediate sections cleanly to their parent downflow pill
+  // Map intermediate sections cleanly to their parent pill
   const resolvedActiveId =
-    currentId === 'tools' ? 'process' : currentId === 'showcase' ? 'services' : currentId;
+    currentId === 'tools'
+      ? 'process'
+      : currentId === 'showcase'
+      ? 'services'
+      : currentId === 'reviews'
+      ? 'work'
+      : currentId;
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-black/80 backdrop-blur-xl">
-      <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between gap-3 min-w-0">
+      <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 min-w-0">
         <a
           href="#overview"
           aria-label="Nebulyx home"
-          className="focus-ring shrink-0 inline-flex items-center rounded-full py-1"
+          className="focus-ring justify-self-start shrink-0 inline-flex items-center rounded-full py-1"
         >
           <NebulyxLogo />
         </a>
 
-        {/* Concise Downflow Pill Nav */}
+        {/* Centered Google Flow Downflow Pill Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-0.5 rounded-full bg-[#161718] p-1"
+          className="hidden lg:flex justify-self-center items-center gap-0.5 rounded-full bg-[#161718] p-1"
         >
           {NAV_LINKS.map((item) => {
             const isActive = Boolean(item.id && resolvedActiveId === item.id);
@@ -43,10 +49,10 @@ export default function SiteNav({ activeId, onBook }) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`focus-ring px-4 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
+                className={`focus-ring px-4 py-1.5 rounded-full text-[14px] font-medium whitespace-nowrap transition-all duration-200 ${
                   isActive
                     ? 'bg-white/[0.14] text-white'
-                    : 'text-white/65 hover:text-white hover:bg-white/[0.06]'
+                    : 'text-white/70 hover:text-white hover:bg-white/[0.06]'
                 }`}
               >
                 {item.label}
@@ -55,10 +61,8 @@ export default function SiteNav({ activeId, onBook }) {
           })}
         </nav>
 
-        {/* Right: All Social Channels + White CTA Pill */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <SocialIconRow className="hidden md:flex" />
-
+        {/* Right: Primary Action CTA (Social icons placed in footer) */}
+        <div className="flex justify-self-end items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onBook}
@@ -101,23 +105,15 @@ export default function SiteNav({ activeId, onBook }) {
                 {item.label}
               </a>
             ))}
-            <a
-              href="/about/"
-              onClick={navClick}
-              className="px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-white/75 hover:bg-white/[0.06] hover:text-white transition-colors"
-            >
-              About
-            </a>
           </div>
-          <div className="mt-3 pt-3 flex flex-wrap items-center justify-between gap-3 bg-[#1E1F20] rounded-2xl px-4 py-3">
-            <SocialIconRow />
+          <div className="mt-3">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 onBook();
               }}
-              className="btn-primary h-10 px-5 text-[14px]"
+              className="btn-primary h-10 w-full px-4 text-[14px]"
             >
               Book a scoping call
             </button>

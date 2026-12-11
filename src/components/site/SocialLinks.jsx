@@ -44,7 +44,7 @@ function SocialIcon({ id, className = 'w-4 h-4' }) {
 
 export function SocialIconRow({ className = '', itemClass = '' }) {
   return (
-    <div className={`flex items-center gap-1.5 ${className}`}>
+    <nav aria-label="Social links" className={`flex items-center gap-2 ${className}`}>
       {SOCIAL_LINKS.map((s) => (
         <a
           key={s.id}
@@ -53,11 +53,11 @@ export function SocialIconRow({ className = '', itemClass = '' }) {
           rel="noopener noreferrer"
           aria-label={`Nebulyx on ${s.label}`}
           title={s.label}
-          className={`focus-ring inline-flex items-center justify-center rounded-full bg-[#161718] text-white/70 hover:text-white hover:bg-[#232528] transition-colors ${itemClass || 'w-8 h-8'}`}
+          className={`focus-ring inline-flex items-center justify-center rounded-full bg-[#161718] text-white/75 hover:text-white hover:bg-[#26282a] hover:-translate-y-0.5 hover:scale-105 transition-all duration-200 ${itemClass || 'w-9 h-9'}`}
         >
-          <SocialIcon id={s.id} className="w-3.5 h-3.5" />
+          <SocialIcon id={s.id} className="w-4 h-4" />
         </a>
       ))}
-    </div>
+    </nav>
   );
 }

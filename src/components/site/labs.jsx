@@ -19,7 +19,7 @@ export function BgShape({ color, style, d = '0s' }) {
       style={{
         ...style,
         '--d': d,
-        background: `radial-gradient(circle, ${color || 'rgba(0, 200, 255, 0.12)'} 0%, transparent 70%)`,
+        backgroundColor: color || 'rgba(66, 133, 244, 0.16)',
       }}
     />
   );

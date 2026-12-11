@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import SiteNav from './components/site/SiteNav';
-import { Welcome, About, Services, Process, Work, Studio, Contact } from './components/site/Sections';
+import { Welcome, About, Services, Process, Work, Studio, Testimonials, Contact } from './components/site/Sections';
 import FaqSection from './components/FaqSection';
 import ServicePage, { servicePath } from './components/site/ServicePage';
 import AboutPage, { ABOUT_PATH } from './components/site/AboutPage';
@@ -27,6 +27,7 @@ function StaticHome() {
         <Process />
         <Work />
         <Studio />
+        <Testimonials />
         <FaqSection />
         <Contact onBook={noop} />
       </main>

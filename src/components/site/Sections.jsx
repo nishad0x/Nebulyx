@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import {
   ArrowRight,
   ChevronDown,
@@ -8,10 +8,17 @@ import {
   Sparkles,
   Check,
   X,
+  Users,
+  Rocket,
+  ShieldCheck,
+  Star,
+  Quote,
 } from 'lucide-react';
 import { SERVICES_DATA } from '../../data/services';
 import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
-import { CONTACT, SOCIAL_LINKS } from '../../data/contact';
+import { CONTACT } from '../../data/contact';
+import { SocialIconRow } from './SocialLinks';
+import MinimalAvatar from './MinimalAvatar';
 import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
@@ -779,6 +786,115 @@ function CaseStudyModal({ project, onClose, onBook }) {
   );
 }
 
+const WORK_STATS = [
+  {
+    target: 15,
+    suffix: '+',
+    label: 'Clients closed',
+    detail: 'Founders & growing teams launched cleanly from day one',
+    accent: '#4285f4',
+    Icon: Users,
+  },
+  {
+    target: 18,
+    suffix: '+',
+    label: 'Projects successfully delivered',
+    detail: 'Custom websites, AI workflows, search & stores shipped',
+    accent: '#989aff',
+    Icon: Rocket,
+  },
+  {
+    target: 100,
+    suffix: '%',
+    label: 'Direct client ownership',
+    detail: 'Code repositories, domains & accounts handed over to you',
+    accent: '#6fd19a',
+    Icon: ShieldCheck,
+  },
+];
+
+const DEMO_REVIEWS = [
+  {
+    id: 'aarav',
+    name: 'Aarav Mehta',
+    role: 'Founder, MetricFlow · Demo Review',
+    service: 'Website Building',
+    accent: '#4285f4',
+    avatar: { variant: 'blue', hair: 'parted', glasses: true },
+    quote:
+      'Nebulyx replaced weeks of fragmented agency handoffs with a single fast engineering sprint. Our new site loaded twice as fast and inbound demo bookings jumped in week one.',
+  },
+  {
+    id: 'elena',
+    name: 'Elena Vance',
+    role: 'Head of Ops, Northstar Supply · Demo Review',
+    service: 'AI Automations',
+    accent: '#989aff',
+    avatar: { variant: 'iris', hair: 'swept', glasses: false },
+    quote:
+      'Connecting our CRM, lead qualification, and automated invoicing through custom AI workflows gave our operations team over twelve hours back every single week.',
+  },
+  {
+    id: 'rohan',
+    name: 'Rohan Kapoor',
+    role: 'Co-founder, Verve Studio · Demo Review',
+    service: 'Social & Growth',
+    accent: '#ba8bfc',
+    avatar: { variant: 'amber', hair: 'short', glasses: false },
+    quote:
+      'Having landing architecture, short-form reels, and outreach funnels designed together by one team removed every bottleneck between launch and distribution.',
+  },
+  {
+    id: 'maya',
+    name: 'Maya Nair',
+    role: 'Product Marketing, Kinetix Cloud · Demo Review',
+    service: 'AI Search (AEO & GEO)',
+    accent: '#6fd19a',
+    avatar: { variant: 'mint', hair: 'parted', glasses: false },
+    quote:
+      'Their structured Schema.org architecture and entity cleanup transformed how AI search assistants summarize our product category and pricing.',
+  },
+];
+
+function AnimatedStatValue({ target, suffix }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [val, setVal] = useState(target);
+  const animatedRef = useRef(false);
+
+  useEffect(() => {
+    if (!inView || animatedRef.current) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVal(target);
+      animatedRef.current = true;
+      return undefined;
+    }
+    animatedRef.current = true;
+    const duration = 620;
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setVal(Math.round(target * eased));
+      if (t < 1) rafId = window.requestAnimationFrame(tick);
+      else setVal(target);
+    };
+
+    setVal(0);
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [inView, target]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {val}
+      {suffix}
+    </span>
+  );
+}
+
 export function Studio({ onBookService }) {
   const [activeCase, setActiveCase] = useState(null);
 
@@ -794,19 +910,21 @@ export function Studio({ onBookService }) {
             <p className="text-[16px] leading-relaxed text-white/75">
               Recent client launches delivered by Nebulyx across enterprise security data platforms, AI rendering software and consumer FMCG brands.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <a href="/about/" className="btn-primary h-10 px-5 text-[14px]">
-                About the studio
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium">
+              <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors">
+                <span>About Us</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="/journal/" className="btn-ghost h-10 px-5 text-[14px]">
-                Read Journal
+              <a href="#process" className="focus-ring inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
+                <span>How we ship</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
         </motion.div>
 
         {/* Real Shipped Client Work Grid: DataBahn, Vibe3D, Ecavo (Nandi) */}
-        <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {SHIPPED_WORK.map((project) => (
             <motion.article
               key={project.id}
@@ -856,6 +974,34 @@ export function Studio({ onBookService }) {
             </motion.article>
           ))}
         </div>
+
+        {/* Animated Work Done Metrics Banner */}
+        <motion.div
+          {...REVEAL_PROPS}
+          className="mt-6 rounded-[28px] bg-[#141517] p-6 sm:p-8 grid sm:grid-cols-3 gap-10 sm:gap-8"
+        >
+          {WORK_STATS.map((stat) => {
+            const StatIcon = stat.Icon;
+            return (
+              <div key={stat.label} className="min-w-0 flex flex-col justify-between gap-2">
+                <p className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-none tracking-[-0.03em]">
+                  <AnimatedStatValue target={stat.target} suffix={stat.suffix} />
+                </p>
+                <div className="mt-2 flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-[#1E1F20] grid place-items-center shrink-0"
+                    style={{ color: stat.accent }}
+                  >
+                    <StatIcon className="w-4 h-4" />
+                  </span>
+                  <span className="text-[16px] font-medium text-white">{stat.label}</span>
+                </div>
+                <p className="text-[14px] text-white/65 leading-snug">{stat.detail}</p>
+              </div>
+            );
+          })}
+        </motion.div>
       </div>
 
       <CaseStudyModal
@@ -863,6 +1009,150 @@ export function Studio({ onBookService }) {
         onClose={() => setActiveCase(null)}
         onBook={onBookService}
       />
+    </section>
+  );
+}
+
+export function Testimonials() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const current = DEMO_REVIEWS[activeIdx];
+
+  useEffect(() => {
+    if (paused || hovered) return undefined;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % DEMO_REVIEWS.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [paused, hovered]);
+
+  return (
+    <section id="reviews" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
+      <div className="max-w-[1200px] mx-auto">
+        <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
+          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+            Trusted by launching teams
+          </h2>
+          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
+            Demo client feedback highlighting web performance, automated workflows, and sprint ownership.
+          </p>
+        </motion.div>
+
+        <motion.div
+          {...REVEAL_PROPS}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="mt-12 grid lg:grid-cols-[1.15fr_0.85fr] gap-5 items-stretch"
+        >
+          {/* Left Animated Spotlight Review Card */}
+          <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
+                    style={{ backgroundColor: current.accent }}
+                  />
+                  <span className="px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+                    {current.service}
+                  </span>
+                  <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((starIdx) => (
+                      <Star
+                        key={starIdx}
+                        className="w-4 h-4 fill-[#fbbc04] text-[#fbbc04]"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPaused((p) => !p)}
+                  aria-label={paused ? 'Resume reviews carousel' : 'Pause reviews carousel'}
+                  className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                >
+                  {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+
+              <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
+                <motion.div
+                  key={`review-bar-${current.id}-${paused || hovered ? 'paused' : 'live'}`}
+                  initial={{ width: paused || hovered ? '100%' : '0%' }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: paused || hovered ? 0.3 : 5, ease: 'linear' }}
+                  className="h-full rounded-full"
+                  style={{ backgroundColor: current.accent }}
+                />
+              </div>
+            </div>
+
+            <motion.blockquote
+              key={`review-quote-${current.id}`}
+              initial={{ opacity: 0.7, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: FLOW_EASE }}
+              className="my-auto"
+            >
+              <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
+              <p className="font-display text-white text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
+                “{current.quote}”
+              </p>
+            </motion.blockquote>
+
+            <motion.div
+              key={`review-author-${current.id}`}
+              initial={{ opacity: 0.75, x: -4 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.3, ease: FLOW_EASE }}
+              className="flex items-center gap-4 pt-2"
+            >
+              <MinimalAvatar {...current.avatar} size={52} />
+              <div className="min-w-0">
+                <p className="text-[16px] font-medium text-white">{current.name}</p>
+                <p className="text-[14px] text-white/65">{current.role}</p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Reviewer Selector Rail */}
+          <div className="min-w-0 rounded-[28px] bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+            {DEMO_REVIEWS.map((review, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <button
+                  key={review.id}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-all duration-200 ${
+                    active ? 'bg-[#1E1F20] translate-x-1' : 'hover:bg-[#191b1d]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <MinimalAvatar {...review.avatar} size={44} />
+                    <div className="min-w-0">
+                      <p className={`text-[16px] font-medium truncate ${active ? 'text-white' : 'text-white/70'}`}>
+                        {review.name}
+                      </p>
+                      <p className="text-[14px] text-white/55 truncate">{review.service}</p>
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className={`w-4 h-4 shrink-0 transition-all duration-200 ${
+                      active ? 'text-white translate-x-0.5' : 'text-white/30'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -884,41 +1174,13 @@ export function Contact({ onBook }) {
               Book a scoping call
             </button>
             <a href="/about/" className="btn-ghost h-12 px-6 text-[16px]">
-              About the studio
+              About Us
             </a>
           </div>
         </motion.div>
 
-        {/* About Us & Founders in Bottom Bar */}
-        <div className="rounded-[24px] bg-[#141517] px-6 py-6 sm:px-8 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="shrink-0">
-            <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-[16px] font-medium text-white hover:text-[#989aff] transition-colors">
-              <span>About Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <p className="mt-1 text-[14px] text-white/60">
-              One founder &amp; two co-founders · {CONTACT.location}
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-5 lg:gap-8">
-            <div>
-              <p className="text-[16px] font-medium text-white">{CONTACT.founder}</p>
-              <p className="mt-0.5 text-[14px] text-white/65">Founder (Engineering &amp; Technology)</p>
-            </div>
-            <div>
-              <p className="text-[16px] font-medium text-white">{CONTACT.coFounder}</p>
-              <p className="mt-0.5 text-[14px] text-white/65">Co-founder (Client Relationship)</p>
-            </div>
-            <div>
-              <p className="text-[16px] font-medium text-white">{CONTACT.secondCoFounder}</p>
-              <p className="mt-0.5 text-[14px] text-white/65">Co-founder (Operations &amp; Management)</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
             <span>{CONTACT.location}</span>
             <a
@@ -927,22 +1189,8 @@ export function Contact({ onBook }) {
             >
               {CONTACT.email}
             </a>
-          </div>
-
-          <nav aria-label="Footer and social links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {SOCIAL_LINKS.map((s) => (
-              <a
-                key={s.id}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring hover:text-white transition-colors"
-              >
-                {s.label}
-              </a>
-            ))}
             <a href="/about/" className="focus-ring hover:text-white transition-colors">
-              About
+              About Us
             </a>
             <a href="/privacy.html" className="focus-ring hover:text-white transition-colors">
               Privacy Policy
@@ -950,7 +1198,9 @@ export function Contact({ onBook }) {
             <a href="/terms.html" className="focus-ring hover:text-white transition-colors">
               Terms of Service
             </a>
-          </nav>
+          </div>
+
+          <SocialIconRow />
         </div>
 
         {/* Antigravity kinetic wordmark inspired by antigravity.google footer */}

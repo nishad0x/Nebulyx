@@ -1,29 +1,30 @@
 {
  "url": "index.html",
- "at": "2026-12-11T07:33:47.841Z",
+ "at": "2026-12-11T07:57:21.628Z",
  "allow": [],
  "viewports": [
   {
    "width": 1440,
    "height": 900,
    "load": "load",
-   "screens": 9,
+   "screens": 10,
    "filled": [
     0.13,
     0.76,
     0.64,
     0.62,
-    0.45,
-    0.66,
-    0.51,
-    0.56,
-    0.31
+    0.44,
+    0.6,
+    0.68,
+    0.49,
+    0.47,
+    0.2
    ],
    "motion": {
-    "elements": 195,
-    "css": 118,
-    "transitions": 23,
-    "scripted": 54,
+    "elements": 256,
+    "css": 144,
+    "transitions": 31,
+    "scripted": 81,
     "videos": 0,
     "playingVideos": 0
    },
@@ -33,14 +34,14 @@
      "h": 900
     },
     "page": {
-     "height": 7916,
-     "screens": 8.8,
-     "words": 823,
+     "height": 8816,
+     "screens": 9.8,
+     "words": 910,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 33,
-     "sections": 7,
+     "svg": 53,
+     "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -211,7 +212,91 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.41,
-      "top": 5566,
+      "top": 5584,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "15+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 6222,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "18+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.25,
+      "top": 6222,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "100%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.25,
+      "top": 6222,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Trusted by launching teams",
+      "words": 4,
+      "chars": 26,
+      "lines": 1,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 6589,
       "tag": "h2",
       "kind": "heading"
      },
@@ -232,7 +317,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.83,
-      "top": 6348,
+      "top": 7365,
       "tag": "h2",
       "kind": "heading"
      },
@@ -253,7 +338,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.53,
-      "top": 7189,
+      "top": 8206,
       "tag": "h2",
       "kind": "heading"
      },
@@ -274,30 +359,30 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.83,
-      "top": 7721,
+      "top": 8621,
       "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 9,
+     "count": 13,
      "maxLines": 1,
      "over2Lines": 0,
-     "statements": 0,
-     "centered": 6,
-     "medianWords": 5,
+     "statements": 3,
+     "centered": 7,
+     "medianWords": 4,
      "mixedFontHeadings": 0
     },
     "type": {
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.91,
+       "share": 0.88,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.09,
+       "share": 0.12,
        "mono": false
       }
      ],
@@ -360,7 +445,7 @@
       },
       {
        "color": "#4285f4",
-       "top": -91,
+       "top": -102,
        "hsl": {
         "h": 217,
         "s": 0.89,
@@ -369,22 +454,31 @@
       },
       {
        "color": "#989aff",
-       "top": 280,
+       "top": 277,
        "hsl": {
         "h": 239,
         "s": 1,
         "l": 0.8
+       }
+      },
+      {
+       "color": "#5e97f6",
+       "top": 240,
+       "hsl": {
+        "h": 218,
+        "s": 0.89,
+        "l": 0.67
        }
       }
      ],
      "textColors": [
       {
        "color": "#ffffff",
-       "share": 0.94
+       "share": 0.95
       },
       {
        "color": "#000000",
-       "share": 0.04
+       "share": 0.03
       },
       {
        "color": "#989aff",
@@ -403,7 +497,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 22,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -430,7 +524,7 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 29,
+     "roundedBoxes": 31,
      "boxRadius": 28,
      "squareMedia": 1,
      "roundedMedia": 5,
@@ -447,7 +541,7 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 5669
+       "top": 5679
       }
      ]
     },
@@ -458,7 +552,7 @@
      }
     ],
     "nav": {
-     "links": 10,
+     "links": 6,
      "fixed": true,
      "height": 68,
      "floatingPill": false,
@@ -474,7 +568,7 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 7916,
+    "pageH": 8816,
     "margins": {
      "left": 120,
      "right": 120
@@ -573,7 +667,7 @@
       "tag": "section",
       "top": 3517,
       "height": 939,
-      "words": 137,
+      "words": 135,
       "media": 0,
       "middle": 8,
       "heading": {
@@ -595,8 +689,8 @@
       "sel": "section#tools.relative.py-16",
       "tag": "section",
       "top": 4456,
-      "height": 931,
-      "words": 125,
+      "height": 972,
+      "words": 140,
       "media": 1,
       "middle": 28,
       "heading": {
@@ -617,11 +711,11 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 5387,
-      "height": 865,
-      "words": 88,
+      "top": 5428,
+      "height": 1065,
+      "words": 126,
       "media": 3,
-      "middle": 68,
+      "middle": 50,
       "heading": {
        "text": "Selected Work",
        "size": 52,
@@ -638,9 +732,32 @@
       "pinned": false
      },
      {
+      "sel": "section#reviews.relative.py-16",
+      "tag": "section",
+      "top": 6493,
+      "height": 776,
+      "words": 72,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Trusted by launching teams",
+       "size": 52,
+       "tag": "h2"
+      },
+      "left": 156,
+      "right": 132,
+      "textLeft": 156,
+      "textRight": 385,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 6252,
+      "top": 7269,
       "height": 857,
       "words": 52,
       "media": 0,
@@ -663,20 +780,20 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 7109,
-      "height": 807,
-      "words": 73,
+      "top": 8126,
+      "height": 690,
+      "words": 43,
       "media": 0,
-      "middle": 1,
+      "middle": 20,
       "heading": {
        "text": "Tell us what you want to build",
        "size": 52,
        "tag": "h2"
       },
       "left": 120,
-      "right": 120,
+      "right": 390,
       "textLeft": 120,
-      "textRight": 120,
+      "textRight": 390,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -716,6 +833,10 @@
       "n": 2
      },
      {
+      "x": 156,
+      "n": 1
+     },
+     {
       "x": 734,
       "n": 1
      },
@@ -724,7 +845,7 @@
       "n": 1
      }
     ],
-    "leftBlocks": 21,
+    "leftBlocks": 22,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -744,25 +865,26 @@
    "width": 768,
    "height": 1024,
    "load": "load",
-   "screens": 11,
+   "screens": 12,
    "filled": [
     0.15,
     0.66,
     0.92,
     0.83,
     0.38,
-    0.63,
-    0.83,
-    0.57,
-    0.48,
+    0.56,
+    0.77,
+    0.56,
     0.59,
-    0.28
+    0.72,
+    0.59,
+    0.29
    ],
    "motion": {
-    "elements": 259,
-    "css": 186,
-    "transitions": 19,
-    "scripted": 54,
+    "elements": 213,
+    "css": 119,
+    "transitions": 27,
+    "scripted": 67,
     "videos": 0,
     "playingVideos": 0
    },
@@ -772,14 +894,14 @@
      "h": 1024
     },
     "page": {
-     "height": 10564,
-     "screens": 10.3,
-     "words": 802,
+     "height": 11740,
+     "screens": 11.5,
+     "words": 880,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 33,
-     "sections": 7,
+     "svg": 53,
+     "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -955,6 +1077,90 @@
       "kind": "heading"
      },
      {
+      "text": "15+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 8803,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "18+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.25,
+      "top": 8803,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "100%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.25,
+      "top": 8803,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Trusted by launching teams",
+      "words": 4,
+      "chars": 26,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 9213,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
       "text": "Questions?",
       "words": 1,
       "chars": 10,
@@ -971,7 +1177,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 8970,
+      "top": 10351,
       "tag": "h2",
       "kind": "heading"
      },
@@ -992,7 +1198,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 9790,
+      "top": 11171,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1013,30 +1219,30 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 10402,
+      "top": 11578,
       "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 9,
+     "count": 13,
      "maxLines": 1,
      "over2Lines": 0,
-     "statements": 0,
-     "centered": 6,
-     "medianWords": 5,
+     "statements": 3,
+     "centered": 7,
+     "medianWords": 4,
      "mixedFontHeadings": 0
     },
     "type": {
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.91,
+       "share": 0.88,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.09,
+       "share": 0.12,
        "mono": false
       }
      ],
@@ -1110,11 +1316,11 @@
      "textColors": [
       {
        "color": "#ffffff",
-       "share": 0.94
+       "share": 0.95
       },
       {
        "color": "#000000",
-       "share": 0.04
+       "share": 0.03
       },
       {
        "color": "#989aff",
@@ -1133,7 +1339,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 22,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -1160,7 +1366,7 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 29,
+     "roundedBoxes": 31,
      "boxRadius": 28,
      "squareMedia": 1,
      "roundedMedia": 5,
@@ -1177,7 +1383,7 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 7839
+       "top": 7808
       }
      ]
     },
@@ -1188,7 +1394,7 @@
      }
     ],
     "nav": {
-     "links": 6,
+     "links": 1,
      "fixed": true,
      "height": 68,
      "floatingPill": false,
@@ -1204,7 +1410,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 10564,
+    "pageH": 11740,
     "margins": {
      "left": 32,
      "right": 32
@@ -1348,8 +1554,8 @@
       "sel": "section#work.relative.py-16",
       "tag": "section",
       "top": 7491,
-      "height": 1383,
-      "words": 88,
+      "height": 1626,
+      "words": 126,
       "media": 3,
       "middle": 0,
       "heading": {
@@ -1360,7 +1566,30 @@
       "left": 32,
       "right": 56,
       "textLeft": 32,
-      "textRight": 70,
+      "textRight": 69,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#reviews.relative.py-16",
+      "tag": "section",
+      "top": 9117,
+      "height": 1139,
+      "words": 73,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Trusted by launching teams",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 44,
+      "textLeft": 68,
+      "textRight": 111,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -1370,7 +1599,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 8874,
+      "top": 10255,
       "height": 836,
       "words": 52,
       "media": 0,
@@ -1393,20 +1622,20 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 9710,
-      "height": 854,
-      "words": 73,
+      "top": 11091,
+      "height": 649,
+      "words": 43,
       "media": 0,
-      "middle": 0,
+      "middle": 5,
       "heading": {
        "text": "Tell us what you want to build",
        "size": 32,
        "tag": "h2"
       },
       "left": 32,
-      "right": 87,
+      "right": 162,
       "textLeft": 32,
-      "textRight": 87,
+      "textRight": 162,
       "fullBleed": false,
       "footer": true,
       "hero": false,
@@ -1438,11 +1667,15 @@
       "n": 3
      },
      {
+      "x": 68,
+      "n": 1
+     },
+     {
       "x": 88,
       "n": 1
      }
     ],
-    "leftBlocks": 21,
+    "leftBlocks": 22,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -1466,17 +1699,17 @@
     0.92,
     0.79,
     0.51,
-    0.79,
+    0.76,
+    0.81,
     0.86,
-    0.79,
-    0.79,
-    0.86
+    0.69,
+    0.92
    ],
    "motion": {
-    "elements": 189,
-    "css": 118,
-    "transitions": 19,
-    "scripted": 52,
+    "elements": 159,
+    "css": 97,
+    "transitions": 18,
+    "scripted": 44,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1486,14 +1719,14 @@
      "h": 844
     },
     "page": {
-     "height": 12193,
-     "screens": 14.4,
-     "words": 808,
+     "height": 13647,
+     "screens": 16.2,
+     "words": 886,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 33,
-     "sections": 7,
+     "svg": 53,
+     "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
@@ -1832,7 +2065,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 6662,
+      "top": 6688,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1853,7 +2086,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7643,
+      "top": 7771,
       "tag": "p",
       "kind": "statement"
      },
@@ -1874,7 +2107,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7756,
+      "top": 7884,
       "tag": "p",
       "kind": "statement"
      },
@@ -1895,7 +2128,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 7868,
+      "top": 7996,
       "tag": "p",
       "kind": "statement"
      },
@@ -1916,7 +2149,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 8011,
+      "top": 8139,
       "tag": "p",
       "kind": "statement"
      },
@@ -1937,7 +2170,7 @@
       "align": "left",
       "position": "left",
       "widthRatio": 0.5,
-      "top": 8183,
+      "top": 8311,
       "tag": "p",
       "kind": "statement"
      },
@@ -1958,7 +2191,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 8442,
+      "top": 8570,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1979,7 +2212,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 8994,
+      "top": 9091,
       "tag": "h3",
       "kind": "heading"
      },
@@ -2000,7 +2233,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9476,
+      "top": 9573,
       "tag": "h3",
       "kind": "heading"
      },
@@ -2021,8 +2254,92 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.79,
-      "top": 9958,
+      "top": 10055,
       "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "15+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 10301,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "18+",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 10464,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "100%",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.77,
+      "top": 10626,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Trusted by launching teams",
+      "words": 4,
+      "chars": 26,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1.08,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 10901,
+      "tag": "h2",
       "kind": "heading"
      },
      {
@@ -2042,7 +2359,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 10284,
+      "top": 12118,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2063,7 +2380,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 11152,
+      "top": 12986,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2084,17 +2401,17 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 12056,
+      "top": 13510,
       "tag": "div",
       "kind": "heading"
      }
     ],
     "headingSummary": {
-     "count": 26,
+     "count": 30,
      "maxLines": 3,
      "over2Lines": 0,
-     "statements": 5,
-     "centered": 6,
+     "statements": 8,
+     "centered": 7,
      "medianWords": 2,
      "mixedFontHeadings": 0
     },
@@ -2102,12 +2419,12 @@
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.91,
+       "share": 0.88,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.09,
+       "share": 0.12,
        "mono": false
       }
      ],
@@ -2182,11 +2499,11 @@
      "textColors": [
       {
        "color": "#ffffff",
-       "share": 0.94
+       "share": 0.95
       },
       {
        "color": "#000000",
-       "share": 0.04
+       "share": 0.03
       },
       {
        "color": "#989aff",
@@ -2205,7 +2522,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 22,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -2232,7 +2549,7 @@
      "outlinedBoxes": 0,
      "dashed": 0,
      "blurred": 1,
-     "roundedBoxes": 36,
+     "roundedBoxes": 39,
      "boxRadius": 28,
      "squareMedia": 1,
      "roundedMedia": 5,
@@ -2249,13 +2566,13 @@
        "count": 3,
        "iconTopped": false,
        "rounded": true,
-       "top": 8720
+       "top": 8817
       },
       {
        "count": 4,
        "iconTopped": false,
        "rounded": true,
-       "top": 10339
+       "top": 12173
       }
      ]
     },
@@ -2282,7 +2599,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 12193,
+    "pageH": 13647,
     "margins": {
      "left": 20,
      "right": 20
@@ -2380,8 +2697,8 @@
       "sel": "section#process.relative.py-16",
       "tag": "section",
       "top": 4997,
-      "height": 1601,
-      "words": 143,
+      "height": 1627,
+      "words": 135,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2402,9 +2719,9 @@
      {
       "sel": "section#tools.relative.py-16",
       "tag": "section",
-      "top": 6598,
-      "height": 1780,
-      "words": 125,
+      "top": 6624,
+      "height": 1882,
+      "words": 138,
       "media": 1,
       "middle": 0,
       "heading": {
@@ -2425,9 +2742,9 @@
      {
       "sel": "section#work.relative.py-16",
       "tag": "section",
-      "top": 8378,
-      "height": 1831,
-      "words": 88,
+      "top": 8506,
+      "height": 2319,
+      "words": 126,
       "media": 3,
       "middle": 0,
       "heading": {
@@ -2438,7 +2755,30 @@
       "left": 20,
       "right": 40,
       "textLeft": 20,
-      "textRight": 49,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#reviews.relative.py-16",
+      "tag": "section",
+      "top": 10825,
+      "height": 1218,
+      "words": 72,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Trusted by launching teams",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 30,
+      "right": 28,
+      "textLeft": 30,
+      "textRight": 30,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -2448,7 +2788,7 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 10208,
+      "top": 12042,
       "height": 868,
       "words": 52,
       "media": 0,
@@ -2471,9 +2811,9 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 11076,
-      "height": 1117,
-      "words": 73,
+      "top": 12910,
+      "height": 737,
+      "words": 43,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2505,7 +2845,7 @@
     "edges": [
      {
       "x": 40,
-      "n": 17
+      "n": 18
      },
      {
       "x": 20,
@@ -2516,7 +2856,7 @@
       "n": 1
      }
     ],
-    "leftBlocks": 21,
+    "leftBlocks": 22,
     "bodySize": 16,
     "stage": false,
     "explains": true,
