@@ -1,0 +1,1901 @@
+{
+ "url": "about/index.html",
+ "at": "2026-12-11T07:36:06.186Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.26,
+    0.32,
+    0.39,
+    0.49,
+    0.31,
+    0.1
+   ],
+   "motion": {
+    "elements": 109,
+    "css": 63,
+    "transitions": 46,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 4905,
+     "screens": 5.5,
+     "words": 645,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "A studio that builds whole launches",
+     "words": 6,
+     "chars": 35,
+     "lines": 2,
+     "size": 83.2,
+     "vw": 5.8,
+     "font": "Plus Jakarta Sans",
+     "weight": 500,
+     "tracking": -0.03,
+     "leading": 1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.62,
+     "top": 204,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "A studio that builds whole launches",
+     "words": 6,
+     "lines": 2,
+     "size": 83.2,
+     "font": "Plus Jakarta Sans"
+    },
+    "headings": [
+     {
+      "text": "A studio that builds whole launches",
+      "words": 6,
+      "chars": 35,
+      "lines": 2,
+      "size": 83.2,
+      "vw": 5.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 204,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Five vendors means five handovers. One team means one plan.",
+      "words": 10,
+      "chars": 59,
+      "lines": 2,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.18,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.62,
+      "top": 673,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "How we work",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 1144,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "From first call to handover",
+      "words": 5,
+      "chars": 27,
+      "lines": 1,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 1826,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "What we do",
+      "words": 3,
+      "chars": 10,
+      "lines": 1,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 2384,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Founders",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.83,
+      "top": 3183,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Tell us what you want to build",
+      "words": 7,
+      "chars": 30,
+      "lines": 1,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.53,
+      "top": 4460,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 7,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 1,
+     "centered": 6,
+     "medianWords": 5,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Google Sans Text",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Plus Jakarta Sans",
+       "share": 0.13,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.04,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22,
+      23,
+      26,
+      48,
+      54,
+      83
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "Google Sans Text",
+      "size": 15,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18
+     },
+     "measureChars": 79,
+     "max": {
+      "size": 83.2,
+      "vw": 5.8,
+      "font": "Plus Jakarta Sans",
+      "text": "A studio that builds whole launches"
+     },
+     "monoShare": 0.04,
+     "monoProseShare": 0.04,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "Why we exist",
+      "01",
+      "02",
+      "03",
+      "04",
+      "01"
+     ],
+     "microLabels": 11,
+     "microLabelShare": 0.034,
+     "microSamples": [
+      "Why we exist",
+      "One founder. Two co-founders. One team.",
+      "Founder",
+      "aka SKROCK",
+      "Focus",
+      "Co-founder"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.21,
+     "smallText": 4
+    },
+    "eyebrows": [
+     {
+      "text": "Why we exist",
+      "above": "Five vendors means five handovers. One t",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12,
+      "top": 631
+     },
+     {
+      "text": "One founder. Two co-founders. One team.",
+      "above": "Founders",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12,
+      "top": 3149
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 2061
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 2061
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 2061
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 2061
+     },
+     {
+      "text": "01",
+      "size": 12,
+      "top": 2793
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 2793
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 2793
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 2793
+     },
+     {
+      "text": "05",
+      "size": 12,
+      "top": 2807
+     }
+    ],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#000000",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.97
+      },
+      {
+       "color": "#989aff",
+       "share": 0.03
+      },
+      {
+       "color": "#000000",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#000000"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book a call"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 4,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.16) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(186, 139, 252, 0.12) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.14) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(152, 154, 255, 0.14) 0%, rgba(0, 0, 0, 0) 70%)"
+     ],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "div.mx-auto.max-w-3xl 768px",
+      "footer.mx-auto.max-w-[1200px] 1200px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 2,
+     "roundedBoxes": 19,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 6,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1249
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 3288
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 11,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "google sans text",
+     "plus jakarta sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 4905,
+    "margins": {
+     "left": 120,
+     "right": 120
+    },
+    "sections": [
+     {
+      "sel": "div.sp-hero-band.sp-hero-band--full",
+      "tag": "div",
+      "top": 0,
+      "height": 599,
+      "words": 37,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A studio that builds whole launches",
+       "size": 83,
+       "tag": "h1"
+      },
+      "left": 367,
+      "right": 367,
+      "textLeft": 367,
+      "textRight": 367,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.px-5.sm:px-8",
+      "tag": "section",
+      "top": 599,
+      "height": 450,
+      "words": 57,
+      "media": 0,
+      "middle": 7,
+      "heading": {
+       "text": "Five",
+       "size": 48,
+       "tag": "span"
+      },
+      "left": 280,
+      "right": 280,
+      "textLeft": 280,
+      "textRight": 280,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.relative.py-16",
+      "tag": "section",
+      "top": 1048,
+      "height": 681,
+      "words": 169,
+      "media": 0,
+      "middle": 76,
+      "heading": {
+       "text": "How we work",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 148,
+      "right": 152,
+      "textLeft": 148,
+      "textRight": 152,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 1730,
+      "height": 559,
+      "words": 85,
+      "media": 0,
+      "middle": 28,
+      "heading": {
+       "text": "From first call to handover",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 154,
+      "textLeft": 120,
+      "textRight": 154,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 2288,
+      "height": 765,
+      "words": 54,
+      "media": 4,
+      "middle": 52,
+      "heading": {
+       "text": "What we do",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 120,
+      "right": 76,
+      "textLeft": 120,
+      "textRight": 120,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 3053,
+      "height": 937,
+      "words": 158,
+      "media": 0,
+      "middle": 75,
+      "heading": {
+       "text": "Founders",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 152,
+      "right": 144,
+      "textLeft": 152,
+      "textRight": 144,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 3990,
+      "height": 341,
+      "words": 31,
+      "media": 0,
+      "middle": 38,
+      "heading": null,
+      "left": 336,
+      "right": 385,
+      "textLeft": 336,
+      "textRight": 385,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.relative.py-24",
+      "tag": "section",
+      "top": 4332,
+      "height": 472,
+      "words": 33,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell us what you want to build",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 371,
+      "right": 371,
+      "textLeft": 371,
+      "textRight": 371,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "A studio that builds whole launches",
+      "size": 83,
+      "top": 204,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 120,
+      "n": 1
+     },
+     {
+      "x": 336,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.15,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 360,
+     "h": 540
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.44,
+    0.7,
+    0.79,
+    0.25,
+    0.5,
+    0.63,
+    0.91,
+    0.63,
+    0.24
+   ],
+   "motion": {
+    "elements": 106,
+    "css": 63,
+    "transitions": 43,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 7536,
+     "screens": 8.9,
+     "words": 637,
+     "img": 1,
+     "video": 0,
+     "canvas": 0,
+     "svg": 21,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 1,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "A studio that builds whole launches",
+     "words": 6,
+     "chars": 35,
+     "lines": 2,
+     "size": 40,
+     "vw": 10.3,
+     "font": "Plus Jakarta Sans",
+     "weight": 500,
+     "tracking": -0.03,
+     "leading": 1,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "center",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 172,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "A studio that builds whole launches",
+     "words": 6,
+     "lines": 2,
+     "size": 40,
+     "font": "Plus Jakarta Sans"
+    },
+    "headings": [
+     {
+      "text": "A studio that builds whole launches",
+      "words": 6,
+      "chars": 35,
+      "lines": 2,
+      "size": 40,
+      "vw": 10.3,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.03,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 172,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Five vendors means five handovers. One team means one plan.",
+      "words": 10,
+      "chars": 59,
+      "lines": 3,
+      "size": 27.2,
+      "vw": 7,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.18,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 616,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "How we work",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1062,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "From first call to handover",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2563,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "01 Scope",
+      "words": 2,
+      "chars": 8,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2797,
+      "mixedFonts": [
+       "Plus Jakarta Sans",
+       "ui-monospace"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "02 Build",
+      "words": 2,
+      "chars": 8,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3059,
+      "mixedFonts": [
+       "Plus Jakarta Sans",
+       "ui-monospace"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "03 Test",
+      "words": 2,
+      "chars": 7,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3321,
+      "mixedFonts": [
+       "Plus Jakarta Sans",
+       "ui-monospace"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "04 Handover",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3583,
+      "mixedFonts": [
+       "Plus Jakarta Sans",
+       "ui-monospace"
+      ],
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "What we do",
+      "words": 3,
+      "chars": 10,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 3828,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Founders",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 4521,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "SK",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Google Sans Text",
+      "weight": 600,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 4692,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Sonu Kumar",
+      "words": 2,
+      "chars": 10,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 4786,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "SH",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Google Sans Text",
+      "weight": 600,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 5332,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "S Hariharan",
+      "words": 2,
+      "chars": 11,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 5426,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "NI",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 23,
+      "vw": 5.9,
+      "font": "Google Sans Text",
+      "weight": 600,
+      "tracking": -0.02,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 5938,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Nishad",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Plus Jakarta Sans",
+      "weight": 400,
+      "tracking": 0,
+      "leading": 1.25,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.75,
+      "top": 6032,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Tell us what you want to build",
+      "words": 7,
+      "chars": 30,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Plus Jakarta Sans",
+      "weight": 500,
+      "tracking": -0.025,
+      "leading": 1.04,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6988,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 17,
+     "maxLines": 3,
+     "over2Lines": 0,
+     "statements": 11,
+     "centered": 6,
+     "medianWords": 2,
+     "mixedFontHeadings": 4
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Google Sans Text",
+       "share": 0.83,
+       "mono": false
+      },
+      {
+       "family": "Plus Jakarta Sans",
+       "share": 0.13,
+       "mono": false
+      },
+      {
+       "family": "ui-monospace",
+       "share": 0.04,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      22,
+      23,
+      26,
+      27,
+      32,
+      40
+     ],
+     "sizeCount": 15,
+     "notLoaded": [],
+     "body": {
+      "font": "Google Sans Text",
+      "size": 15,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 18
+     },
+     "measureChars": 41,
+     "max": {
+      "size": 40,
+      "vw": 10.3,
+      "font": "Plus Jakarta Sans",
+      "text": "A studio that builds whole launches"
+     },
+     "monoShare": 0.04,
+     "monoProseShare": 0.04,
+     "monoFamilies": [
+      "ui-monospace"
+     ],
+     "monoSamples": [
+      "Why we exist",
+      "01",
+      "02",
+      "03",
+      "04",
+      "01"
+     ],
+     "microLabels": 11,
+     "microLabelShare": 0.034,
+     "microSamples": [
+      "Why we exist",
+      "One founder. Two co-founders. One team.",
+      "Founder",
+      "aka SKROCK",
+      "Focus",
+      "Co-founder"
+     ],
+     "upperShare": 0.04,
+     "centerShare": 0.21,
+     "smallText": 4
+    },
+    "eyebrows": [
+     {
+      "text": "Why we exist",
+      "above": "Five vendors means five handovers. One t",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12,
+      "top": 574
+     },
+     {
+      "text": "One founder. Two co-founders. One team.",
+      "above": "Founders",
+      "upper": true,
+      "tracked": true,
+      "mono": true,
+      "pill": false,
+      "size": 12,
+      "top": 4487
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 13,
+      "top": 2808
+     },
+     {
+      "text": "02",
+      "size": 13,
+      "top": 3070
+     },
+     {
+      "text": "03",
+      "size": 13,
+      "top": 3332
+     },
+     {
+      "text": "04",
+      "size": 13,
+      "top": 3594
+     },
+     {
+      "text": "01",
+      "size": 12,
+      "top": 4194
+     },
+     {
+      "text": "02",
+      "size": 12,
+      "top": 4194
+     },
+     {
+      "text": "03",
+      "size": 12,
+      "top": 4204
+     },
+     {
+      "text": "04",
+      "size": 12,
+      "top": 4204
+     },
+     {
+      "text": "05",
+      "size": 12,
+      "top": 4204
+     }
+    ],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#000000",
+       "top": 0,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#161718",
+       "top": 3910,
+       "hsl": {
+        "h": 210,
+        "s": 0.04,
+        "l": 0.09
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#ffffff",
+       "share": 0.96
+      },
+      {
+       "color": "#989aff",
+       "share": 0.03
+      },
+      {
+       "color": "#000000",
+       "share": 0.01
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#000000"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 2,
+     "inHero": 1,
+     "radius": "pill",
+     "height": 40,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Book a call"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 4,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.16) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(186, 139, 252, 0.12) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.14) 0%, rgba(0, 0, 0, 0) 70%)",
+      "div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(152, 154, 255, 0.14) 0%, rgba(0, 0, 0, 0) 70%)"
+     ],
+     "gradientText": 0,
+     "hairlines": 2,
+     "hairlineSamples": [
+      "div.mx-auto.max-w-3xl 350px",
+      "footer.mx-auto.max-w-[1200px] 390px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 19,
+     "boxRadius": 24,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 6,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1143
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4602
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "google sans text",
+     "plus jakarta sans"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 7536,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "div.sp-hero-band.sp-hero-band--full",
+      "tag": "div",
+      "top": 0,
+      "height": 542,
+      "words": 37,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "A studio that builds whole launches",
+       "size": 40,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.px-5.sm:px-8",
+      "tag": "section",
+      "top": 542,
+      "height": 456,
+      "words": 57,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Five",
+       "size": 27,
+       "tag": "span"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.sp-shape.pointer-events-none",
+      "tag": "div",
+      "top": 978,
+      "height": 312,
+      "words": 0,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": null,
+      "right": null,
+      "textLeft": null,
+      "textRight": null,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.relative.mx-auto",
+      "tag": "div",
+      "top": 1062,
+      "height": 1373,
+      "words": 166,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 48,
+      "right": 51,
+      "textLeft": 48,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 2499,
+      "height": 1266,
+      "words": 85,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "From first call to handover",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 21,
+      "textLeft": 20,
+      "textRight": 21,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 3764,
+      "height": 658,
+      "words": 23,
+      "media": 2,
+      "middle": 52,
+      "heading": {
+       "text": "What we do",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 0,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 4423,
+      "height": 2074,
+      "words": 158,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Founders",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.py-16.sm:py-24",
+      "tag": "section",
+      "top": 6497,
+      "height": 395,
+      "words": 31,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 35,
+      "textLeft": 20,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.relative.py-24",
+      "tag": "section",
+      "top": 6892,
+      "height": 484,
+      "words": 33,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Tell us what you want to build",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 28,
+      "right": 28,
+      "textLeft": 28,
+      "textRight": 28,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.mx-auto.max-w-[1200px]",
+      "tag": "footer",
+      "top": 7376,
+      "height": 160,
+      "words": 12,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 20,
+      "right": 53,
+      "textLeft": 20,
+      "textRight": 53,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "A studio that builds whole launches",
+      "size": 40,
+      "top": 172,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 2
+     }
+    ],
+    "leftBlocks": 2,
+    "bodySize": 15,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "2 eyebrow/kicker label(s) above headings: \"Why we exist\" above \"Five vendors means five handovers. One t\"; \"One founder. Two co-founders. One team.\" above \"Founders\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: ui-monospace — e.g. \"Why we exist\", \"01\", \"02\", \"03\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"04\", \"01\", \"02\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "micro-label",
+   "width": 1440,
+   "message": "11 tiny uppercase letter-spaced labels (e.g. \"Why we exist\", \"One founder. Two co-founders. One team.\", \"Founder\", \"aka SKROCK\").",
+   "fix": "Use sentence-case text at a readable size, or delete the label.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "4 gradient fill(s): div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.16) 0%, rgba(0, 0, 0, 0) 70%) | div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(186, 139, 252, 0.12) 0%, rgba(0, 0, 0, 0) 70%) | div.sp-shape.pointer-events-none → radial-gradient(circle, rgba(66, 133, 244, 0.14) 0%, rgba(0, 0, 0, 0) 70%)",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "2 thin rule(s)/divider line(s): div.mx-auto.max-w-3xl 768px | footer.mx-auto.max-w-[1200px] 1200px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "glass",
+   "width": 1440,
+   "message": "2 backdrop-blur surfaces.",
+   "fix": "One blurred sticky bar at most; glass cards are a tell."
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "1 row(s) of identical cards each topped with a small icon (6 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Google Sans Text, Plus Jakarta Sans, ui-monospace).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "15 different font sizes (11, 12, 13, 14, 15, 16, 17, 19, 20, 22, 23, 26, 48, 54, 83).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 15px.",
+   "fix": "Body copy 16–20px."
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "side-scroll",
+   "width": 1440,
+   "message": "1 row(s) scroll sideways with content past their edge.",
+   "fix": "Jurors and most visitors read a row cut at the edge as clipped, not as scrollable. Wrap it onto more lines, or end it inside the grid.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "4 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "font-not-dealt",
+   "width": 1440,
+   "message": "The sheet dealt General Sans and General Sans, but the page renders Google Sans Text, Plus Jakarta Sans.",
+   "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Five vendors means five handovers. One team mean\" → 3 lines (10 words, 27.2px, a paragraph set above 24px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 390,
+   "message": "4 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "d:\\Nebulyx\\.taste-skill\\inspect-about\\desktop-fold.jpg",
+   "pages": [
+    "d:\\Nebulyx\\.taste-skill\\inspect-about\\desktop-page-01.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect-about\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "d:\\Nebulyx\\.taste-skill\\inspect-about\\mobile-fold.jpg",
+   "pages": [
+    "d:\\Nebulyx\\.taste-skill\\inspect-about\\mobile-page-01.jpg",
+    "d:\\Nebulyx\\.taste-skill\\inspect-about\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

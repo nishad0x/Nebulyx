@@ -49,7 +49,6 @@ export default function ServicePage({ id, tone = 'dark' }) {
             <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Process</a>
             <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
             <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>FAQ</a>
-            <a href="/ai-visibility-check/" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>AI Check</a>
           </nav>
           <div className="flex items-center gap-2.5">
             <SocialIconRow className="hidden lg:flex" />
@@ -253,8 +252,6 @@ export default function ServicePage({ id, tone = 'dark' }) {
           <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={footLink}>{s.label}</a>
         ))}
         <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
-        <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
-        <a href="/journal/" className={footLink}>Journal</a>
         <a href="/about/" className={footLink}>About</a>
         <a href="/privacy.html" className={footLink}>Privacy</a>
         <a href="/terms.html" className={footLink}>Terms</a>

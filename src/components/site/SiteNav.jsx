@@ -3,13 +3,12 @@ import { Menu, X } from 'lucide-react';
 import { NebulyxLogo } from './Brand';
 import { SocialIconRow } from './SocialLinks';
 
-// Strictly ordered top-to-bottom matching vertical page downflow + high-priority AI Check instead of Journal
+// Strictly ordered top-to-bottom matching vertical page downflow
 const NAV_LINKS = [
   { label: 'Services', href: '#services', id: 'services' },
   { label: 'Process', href: '#process', id: 'process' },
   { label: 'Work', href: '#work', id: 'work' },
   { label: 'FAQ', href: '#faq', id: 'faq' },
-  { label: 'AI Check', href: '/ai-visibility-check/' },
 ];
 
 export default function SiteNav({ activeId, onBook }) {

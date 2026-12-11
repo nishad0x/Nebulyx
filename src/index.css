@@ -320,6 +320,11 @@ a.sp-card:hover {
   --fb-b: #2b6ad2;
   --fb-ink: #ffffff;
 }
+.founder-card.is-tertiary {
+  --fb-a: #2b6ad2;
+  --fb-b: #6fd19a;
+  --fb-ink: #ffffff;
+}
 .founder-card:hover {
   transform: translateY(-4px);
 }

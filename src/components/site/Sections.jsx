@@ -883,13 +883,41 @@ export function Contact({ onBook }) {
             <button type="button" onClick={onBook} className="btn-primary h-12 px-7 text-[16px]">
               Book a scoping call
             </button>
-            <a href="/ai-visibility-check/" className="btn-ghost h-12 px-6 text-[16px]">
-              Free AI visibility check
+            <a href="/about/" className="btn-ghost h-12 px-6 text-[16px]">
+              About the studio
             </a>
           </div>
         </motion.div>
 
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
+        {/* About Us & Founders in Bottom Bar */}
+        <div className="rounded-[24px] bg-[#141517] px-6 py-6 sm:px-8 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="shrink-0">
+            <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-[16px] font-medium text-white hover:text-[#989aff] transition-colors">
+              <span>About Us</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <p className="mt-1 text-[14px] text-white/60">
+              One founder &amp; two co-founders · {CONTACT.location}
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-3 gap-5 lg:gap-8">
+            <div>
+              <p className="text-[16px] font-medium text-white">{CONTACT.founder}</p>
+              <p className="mt-0.5 text-[14px] text-white/65">Founder (Engineering &amp; Technology)</p>
+            </div>
+            <div>
+              <p className="text-[16px] font-medium text-white">{CONTACT.coFounder}</p>
+              <p className="mt-0.5 text-[14px] text-white/65">Co-founder (Client Relationship)</p>
+            </div>
+            <div>
+              <p className="text-[16px] font-medium text-white">{CONTACT.secondCoFounder}</p>
+              <p className="mt-0.5 text-[14px] text-white/65">Co-founder (Operations &amp; Management)</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
             <span>{CONTACT.location}</span>
@@ -913,12 +941,6 @@ export function Contact({ onBook }) {
                 {s.label}
               </a>
             ))}
-            <a href="/ai-visibility-check/" className="focus-ring hover:text-white transition-colors">
-              Free AI check
-            </a>
-            <a href="/journal/" className="focus-ring hover:text-white transition-colors">
-              Journal
-            </a>
             <a href="/about/" className="focus-ring hover:text-white transition-colors">
               About
             </a>

@@ -34,19 +34,32 @@ const FOUNDERS = [
     alias: CONTACT.founderAlias,
     initials: 'SK',
     role: 'Founder',
-    primary: true,
-    bio: 'Owns the look, the build and the reach. Sonu designs the brand, engineers the site and the AI automations behind it, and makes sure search engines and AI assistants find everything he ships.',
-    leads: ['Design & brand', 'Engineering & AI', 'Growth & AI search'],
-    link: { href: '/journal/', label: 'Read the Journal →' },
+    department: 'Engineering & Technology',
+    tone: 'is-primary',
+    bio: 'Leads architecture, custom engineering and AI systems. Sonu designs the platform, engineers the web codebase and AI automations behind it, and builds AI search clarity into every launch.',
+    leads: ['Engineering & Technology', 'AI Automations', 'Architecture & Brand'],
+    link: { href: '/#work', label: 'Explore selected work →' },
     signature: true,
   },
   {
     name: CONTACT.coFounder,
-    initials: 'HH',
+    initials: 'SH',
     role: 'Co-founder',
-    bio: 'Owns growth and delivery. Hari turns launches into audiences with content, ads and marketing, and runs every project from the first call to the handover, so nothing slips.',
-    leads: ['Growth & marketing', 'Client success & ops'],
+    department: 'Client Relationship',
+    tone: 'is-secondary',
+    bio: 'Leads client relationships, discovery and growth alignment. Hari guides founders from initial scoping through launch reviews and turns every engagement into a lasting partnership.',
+    leads: ['Client Relationship', 'Discovery & Scoping', 'Growth Strategy'],
     link: { href: '/?book=', label: 'Book a scoping call →' },
+  },
+  {
+    name: CONTACT.secondCoFounder,
+    initials: 'NI',
+    role: 'Co-founder',
+    department: 'Operations & Management',
+    tone: 'is-tertiary',
+    bio: 'Leads studio operations, sprint execution and handover governance. Nishad keeps weekly deliverables, testing milestones and full account ownership transfers running on schedule.',
+    leads: ['Operations & Management', 'Sprint Delivery', 'QA & Handover'],
+    link: { href: '/#process', label: 'See how sprints ship →' },
   },
 ];
 
@@ -84,7 +97,6 @@ export default function AboutPage() {
             <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Process</a>
             <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>Work</a>
             <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>FAQ</a>
-            <a href="/ai-visibility-check/" className={`${navLink} px-3.5 py-1.5 rounded-full hover:bg-white/[0.06]`}>AI Check</a>
           </nav>
           <div className="flex items-center gap-2.5">
             <SocialIconRow className="hidden lg:flex" />
@@ -178,26 +190,27 @@ export default function AboutPage() {
         </section>
 
         <section className="py-16 sm:py-24 px-5 sm:px-8">
-          <div className="mx-auto max-w-[1000px]">
-            <p className={`${kicker} text-center`} data-io>Two founders. One team.</p>
+          <div className="mx-auto max-w-[1200px]">
+            <p className={`${kicker} text-center`} data-io>One founder. Two co-founders. One team.</p>
             <h2 className={`${h2} mt-4 text-center`} data-io style={delay(1)}>Founders</h2>
-            <ul className="mt-12 grid md:grid-cols-2 gap-5">
+            <ul className="mt-12 grid md:grid-cols-3 gap-5">
               {FOUNDERS.map((f, i) => (
-                <li key={f.name} className={`founder-card sp-card overflow-hidden flex flex-col ${f.primary ? 'is-primary' : ''}`} data-io style={delay(i, 0.12)}>
+                <li key={f.name} className={`founder-card sp-card overflow-hidden flex flex-col ${f.tone}`} data-io style={delay(i, 0.12)}>
                   <div className="founder-band relative h-32">
                     <span aria-hidden="true" className="founder-aurora-clip"><span className="founder-aurora" /></span>
-                    <span className="absolute right-6 top-5 font-mono text-[11px] tracking-[0.18em] uppercase text-white/70">{f.role}</span>
+                    <span className="absolute right-6 top-5 font-mono text-[11px] tracking-[0.18em] uppercase text-white/75">{f.role}</span>
                     <span aria-hidden="true" className="founder-badge-wrap absolute left-7 sm:left-9 -bottom-10">
                       <span className="founder-badge">
                         <span className="founder-initials">{f.initials}</span>
                       </span>
                     </span>
                   </div>
-                  <div className="px-7 sm:px-9 pt-14 pb-8 flex flex-col flex-1">
+                  <div className="px-7 sm:px-8 pt-14 pb-8 flex flex-col flex-1">
                     <p className={`font-display text-[26px] leading-tight ${ink}`}>{f.name}</p>
+                    <p className="mt-1 text-[14px] font-medium text-[#989aff]">{f.role} ({f.department})</p>
                     {f.alias && <p className={`mt-1 font-mono text-[12px] tracking-[0.16em] uppercase ${muted}`}>aka {f.alias}</p>}
                     <p className="mt-4 text-[15px] leading-relaxed">{f.bio}</p>
-                    <p className={`mt-6 ${kicker}`}>Leads</p>
+                    <p className={`mt-6 ${kicker}`}>Focus</p>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {f.leads.map((l) => (
                         <li key={l} className={`founder-tag px-3.5 py-1.5 rounded-full text-[13px] ${ink}`}>{l}</li>
@@ -251,8 +264,6 @@ export default function AboutPage() {
         {SOCIAL_LINKS.map((s) => (
           <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className={footLink}>{s.label}</a>
         ))}
-        <a href="/ai-visibility-check/" className={footLink}>Free AI check</a>
-        <a href="/journal/" className={footLink}>Journal</a>
         <a href="/privacy.html" className={footLink}>Privacy</a>
         <a href="/terms.html" className={footLink}>Terms</a>
       </footer>
