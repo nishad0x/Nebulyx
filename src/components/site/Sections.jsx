@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
+import { AnimatePresence, motion, useInView } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,6 +24,51 @@ import NebulyxParticleLogo from './NebulyxParticleLogo';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
+
+/**
+ * Minimal 3-stroke curved spark drawing motif inspired by clip reveal accents.
+ */
+export function SparkAccent({ color = '#4285f4' }) {
+  return (
+    <motion.svg
+      aria-hidden="true"
+      viewBox="0 0 28 28"
+      fill="none"
+      className="inline-block w-6 h-6 sm:w-7 sm:h-7 ml-1.5 -mt-5 align-middle"
+    >
+      <motion.path
+        d="M6 19C7.5 13 10.5 8 15 5"
+        stroke={color}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        initial={{ pathLength: 0.25 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.55, ease: FLOW_EASE }}
+      />
+      <motion.path
+        d="M11 21C14 16.5 18 13.5 23 11.5"
+        stroke={color}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        initial={{ pathLength: 0.25 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.6, delay: 0.08, ease: FLOW_EASE }}
+      />
+      <motion.path
+        d="M15 24C18.5 22 22 20.5 25 20"
+        stroke={color}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        initial={{ pathLength: 0.25 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true, amount: 'some' }}
+        transition={{ duration: 0.6, delay: 0.14, ease: FLOW_EASE }}
+      />
+    </motion.svg>
+  );
+}
 
 const REVEAL_PROPS = {
   initial: { y: 12 },
@@ -157,13 +202,15 @@ export function Welcome({ onBook }) {
           </a>
         </p>
 
-        <a
+        <motion.a
           href="#showcase"
           aria-label="Scroll to overview"
+          animate={motionPaused ? { y: 0 } : { y: [0, 5, 0] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
           className="focus-ring mt-6 inline-flex items-center justify-center w-10 h-10 rounded-full text-white/55 hover:text-white transition-colors"
         >
           <ChevronDown className="w-5 h-5" />
-        </a>
+        </motion.a>
       </div>
 
       <button
@@ -349,6 +396,7 @@ export function Services({ onBookService }) {
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
           <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Five launch disciplines
+            <SparkAccent color="#4285f4" />
           </h2>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
             Built to stand alone or ship together inside one fixed-scope sprint.
@@ -471,10 +519,18 @@ export function Process() {
                   type="button"
                   onClick={() => setActiveStep(i)}
                   onMouseEnter={() => setActiveStep(i)}
-                  className={`focus-ring w-full text-left px-6 py-5 rounded-2xl transition-all duration-300 ${
-                    active ? 'bg-[#161718] translate-x-1' : 'hover:bg-[#0e0f11]'
+                  className={`relative focus-ring w-full text-left px-6 py-5 rounded-2xl transition-transform duration-200 hover:translate-x-1 ${
+                    active ? 'translate-x-1' : 'hover:bg-[#0e0f11]'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="process-active-pill"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 rounded-2xl bg-[#161718] -z-10"
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="flex items-center justify-between gap-4">
                     <span
                       className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
@@ -521,13 +577,13 @@ export function Process() {
             <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
               <motion.div
                 key={`progress-${activeStep}-${autoPaused || hovered ? 'paused' : 'live'}`}
-                initial={{ width: autoPaused || hovered ? '100%' : '0%' }}
-                animate={{ width: '100%' }}
+                initial={{ scaleX: autoPaused || hovered ? 1 : 0 }}
+                animate={{ scaleX: 1 }}
                 transition={{
-                  duration: autoPaused || hovered ? 0.3 : 4.2,
+                  duration: autoPaused || hovered ? 0.25 : 4.2,
                   ease: 'linear',
                 }}
-                className="h-full rounded-full"
+                className="h-full w-full origin-left rounded-full"
                 style={{ backgroundColor: spec.accent }}
               />
             </div>
@@ -629,7 +685,13 @@ export function Work() {
             </motion.div>
 
             <div>
-              <div className="flex flex-wrap gap-2">
+              <motion.div
+                key={`stack-${current.id}`}
+                initial={{ opacity: 0.7, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, ease: FLOW_EASE }}
+                className="flex flex-wrap gap-2"
+              >
                 {current.techStack.map((tool) => (
                   <span
                     key={tool}
@@ -638,7 +700,7 @@ export function Work() {
                     {tool}
                   </span>
                 ))}
-              </div>
+              </motion.div>
               <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-[14px] text-white/75">
                 {current.deliverables.slice(0, 4).map((d) => (
                   <li key={d} className="flex items-start gap-2">
@@ -657,10 +719,18 @@ export function Work() {
                 <div
                   key={service.id}
                   onMouseEnter={() => setSelectedIdx(idx)}
-                  className={`rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-all duration-200 ${
-                    active ? 'bg-[#1E1F20] translate-x-1' : 'hover:bg-[#191b1d]'
+                  className={`relative rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
+                    active ? 'translate-x-1' : 'hover:bg-[#191b1d]'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="workflow-active-pill"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 rounded-2xl bg-[#1E1F20] -z-10"
+                      aria-hidden="true"
+                    />
+                  )}
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
@@ -1197,38 +1267,82 @@ export function Studio({ onBookService }) {
 }
 
 export function Testimonials() {
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.2 });
   const [activeIdx, setActiveIdx] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const current = DEMO_REVIEWS[activeIdx];
 
+  const selectReview = (nextIdx, dir = 1) => {
+    setDirection(dir);
+    setActiveIdx((nextIdx + DEMO_REVIEWS.length) % DEMO_REVIEWS.length);
+  };
+
   useEffect(() => {
-    if (paused || hovered) return undefined;
+    if (!inView || paused || hovered) return undefined;
     const id = window.setInterval(() => {
+      setDirection(1);
       setActiveIdx((prev) => (prev + 1) % DEMO_REVIEWS.length);
     }, 5000);
     return () => window.clearInterval(id);
-  }, [paused, hovered]);
+  }, [inView, paused, hovered]);
+
+  const bubbleHighlights = [
+    { reviewIdx: 0, text: 'Fast sprint', bg: '#2347b8' },
+    { reviewIdx: 1, text: '12h saved', bg: '#1c7c4d' },
+    { reviewIdx: 3, text: 'Schema live', bg: '#46388a' },
+  ];
 
   return (
-    <section id="reviews" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
+    <section ref={sectionRef} id="reviews" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
           <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Trusted by launching teams
+            <SparkAccent color="#6fd19a" />
           </h2>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
             Demo client feedback highlighting web performance, automated workflows, and sprint ownership.
           </p>
+
+          {/* Clip-inspired Orbiting Avatar & Micro-Bubble Strip */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            {bubbleHighlights.map((item, bIdx) => {
+              const rev = DEMO_REVIEWS[item.reviewIdx];
+              const isSelected = activeIdx === item.reviewIdx;
+              return (
+                <motion.button
+                  key={rev.id}
+                  type="button"
+                  onClick={() => selectReview(item.reviewIdx, item.reviewIdx >= activeIdx ? 1 : -1)}
+                  animate={inView ? { y: [0, bIdx % 2 === 0 ? -3 : 3, 0] } : { y: 0 }}
+                  transition={{ duration: 3.4 + bIdx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className={`focus-ring inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full transition-transform active:scale-95 ${
+                    isSelected ? 'bg-[#1E1F20] text-white' : 'bg-[#141517] text-white/75 hover:text-white'
+                  }`}
+                >
+                  <MinimalAvatar {...rev.avatar} size={28} />
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[14px] text-white font-medium"
+                    style={{ backgroundColor: item.bg }}
+                  >
+                    {item.text}
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
         </motion.div>
 
         <motion.div
           {...REVEAL_PROPS}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="mt-12 grid lg:grid-cols-[1.15fr_0.85fr] gap-5 items-stretch"
+          className="mt-10 sm:mt-12 grid lg:grid-cols-[1.15fr_0.85fr] gap-5 items-stretch"
         >
-          {/* Left Animated Spotlight Review Card */}
+          {/* Left Animated Spotlight Review Card with Minimal Directional Arrow Controls */}
           <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1252,46 +1366,67 @@ export function Testimonials() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? 'Resume reviews carousel' : 'Pause reviews carousel'}
-                  className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
-                >
-                  {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => selectReview(activeIdx - 1, -1)}
+                    aria-label="Previous review"
+                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaused((p) => !p)}
+                    aria-label={paused ? 'Resume reviews carousel' : 'Pause reviews carousel'}
+                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                  >
+                    {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => selectReview(activeIdx + 1, 1)}
+                    aria-label="Next review"
+                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
               <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
                 <motion.div
-                  key={`review-bar-${current.id}-${paused || hovered ? 'paused' : 'live'}`}
-                  initial={{ width: paused || hovered ? '100%' : '0%' }}
-                  animate={{ width: '100%' }}
-                  transition={{ duration: paused || hovered ? 0.3 : 5, ease: 'linear' }}
-                  className="h-full rounded-full"
+                  key={`review-bar-${current.id}-${paused || hovered || !inView ? 'paused' : 'live'}`}
+                  initial={{ scaleX: paused || hovered || !inView ? 1 : 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: paused || hovered || !inView ? 0.25 : 5, ease: 'linear' }}
+                  className="h-full w-full origin-left rounded-full"
                   style={{ backgroundColor: current.accent }}
                 />
               </div>
             </div>
 
-            <motion.blockquote
-              key={`review-quote-${current.id}`}
-              initial={{ opacity: 0.7, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: FLOW_EASE }}
-              className="my-auto"
-            >
-              <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
-              <p className="font-display text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
-                “{current.quote}”
-              </p>
-            </motion.blockquote>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.blockquote
+                key={`review-quote-${current.id}`}
+                initial={{ opacity: 0.55, x: direction * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0.4, x: direction * -16 }}
+                transition={{ duration: 0.28, ease: FLOW_EASE }}
+                className="my-auto"
+              >
+                <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
+                <p className="font-display text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
+                  “{current.quote}”
+                </p>
+              </motion.blockquote>
+            </AnimatePresence>
 
             <motion.div
               key={`review-author-${current.id}`}
-              initial={{ opacity: 0.75, x: -4 }}
+              initial={{ opacity: 0.75, x: direction * 10 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, ease: FLOW_EASE }}
+              transition={{ duration: 0.28, ease: FLOW_EASE }}
               className="flex items-center gap-4 pt-2"
             >
               <MinimalAvatar {...current.avatar} size={52} />
@@ -1310,12 +1445,20 @@ export function Testimonials() {
                 <button
                   key={review.id}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  onMouseEnter={() => setActiveIdx(idx)}
-                  className={`focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-all duration-200 ${
-                    active ? 'bg-[#1E1F20] translate-x-1' : 'hover:bg-[#191b1d]'
+                  onClick={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
+                  onMouseEnter={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
+                  className={`relative focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
+                    active ? 'translate-x-1' : 'hover:bg-[#191b1d]'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="review-active-pill"
+                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                      className="absolute inset-0 rounded-2xl bg-[#1E1F20] -z-10"
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="flex items-center gap-3.5 min-w-0">
                     <MinimalAvatar {...review.avatar} size={44} />
                     <div className="min-w-0">

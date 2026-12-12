@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import { FAQS } from '../data/faqs';
 import { CONTACT } from '../data/contact';
+import { SparkAccent } from './site/Sections';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 
@@ -10,29 +12,54 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
-      <div className="max-w-[1200px] mx-auto">
+      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-12 items-start">
         <motion.div
           initial={{ y: 12 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: FLOW_EASE }}
+          className="lg:sticky lg:top-24"
         >
           <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Questions?
+            <SparkAccent color="#989aff" />
           </h2>
+
+          <p className="mt-4 text-[16px] leading-relaxed text-white/75 max-w-sm">
+            Clear answers on sprint timing, pricing structure, and full repository ownership before anything begins.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="/ai-visibility-check/"
+              className="focus-ring inline-flex items-center gap-3 rounded-full bg-[#141517] hover:bg-[#191b1e] pl-4 pr-2 py-2 text-[14px] text-white/85 hover:text-white transition-colors group"
+            >
+              <span>Free AI visibility check</span>
+              <span className="w-8 h-8 rounded-full bg-white text-black grid place-items-center transition-transform duration-200 group-hover:translate-x-0.5">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </a>
+
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="focus-ring text-[14px] text-white/65 hover:text-white underline underline-offset-4 transition-colors px-2 py-1"
+            >
+              {CONTACT.email}
+            </a>
+          </div>
         </motion.div>
 
-        <div className="mt-8 sm:mt-10 space-y-3">
+        <div className="space-y-3 min-w-0">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${idx}`;
             return (
               <div
                 key={item.q}
-                className={`transition-colors duration-300 ${
+                className={`transition-colors duration-200 ${
                   isOpen
                     ? 'rounded-[24px] bg-[#1c1d20]'
-                    : 'rounded-[32px] bg-[#141517] hover:bg-[#191b1e]'
+                    : 'rounded-[28px] bg-[#141517] hover:bg-[#191b1e]'
                 }`}
               >
                 <button
@@ -40,51 +67,42 @@ export default function FaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="focus-ring w-full px-6 sm:px-8 py-5 sm:py-6 flex items-center justify-between gap-6 text-left rounded-[inherit]"
+                  className="focus-ring w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-5 text-left rounded-[inherit] group"
                 >
-                  <span className="font-sans text-[18px] font-medium text-white">
+                  <span className="font-sans text-[18px] font-medium text-white transition-transform duration-200 group-hover:translate-x-1">
                     {item.q}
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`shrink-0 w-7 h-7 grid place-items-center text-[18px] font-normal leading-none transition-transform duration-300 ${
-                      isOpen ? 'rotate-45 text-white' : 'text-white/70'
+                    className={`relative shrink-0 w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center transition-transform duration-300 ${
+                      isOpen ? 'rotate-45 text-white bg-[#2b2d30]' : 'text-white/75 group-hover:text-white'
                     }`}
                   >
-                    +
+                    <span className="w-3.5 h-[2px] rounded-full bg-current" />
+                    <span className="absolute w-[2px] h-3.5 rounded-full bg-current" />
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    className="px-6 sm:px-8 pb-6 pt-1 text-[16px] leading-[1.65] text-white/75 max-w-3xl"
-                  >
-                    {item.a}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.28, ease: FLOW_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-6 sm:px-7 pb-6 pt-1 text-[16px] leading-[1.65] text-white/75">
+                        {item.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
         </div>
-
-        <p className="mt-8 text-[14px] text-white/60">
-          Still deciding? Request a{' '}
-          <a
-            href="/ai-visibility-check/"
-            className="focus-ring text-white underline underline-offset-4"
-          >
-            free AI visibility check
-          </a>{' '}
-          or email{' '}
-          <a
-            href={`mailto:${CONTACT.email}`}
-            className="focus-ring text-white underline underline-offset-4"
-          >
-            {CONTACT.email}
-          </a>
-          .
-        </p>
       </div>
     </section>
   );

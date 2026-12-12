@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-12T04:55:01.881Z",
+ "at": "2026-12-12T05:07:40.348Z",
  "allow": [],
  "viewports": [
   {
@@ -11,20 +11,20 @@
    "filled": [
     0.13,
     0.76,
-    0.64,
+    0.65,
     0.62,
-    0.45,
+    0.43,
     0.66,
     0.4,
-    0.48,
-    0.58,
-    0.2
+    0.5,
+    0.42,
+    0.23
    ],
    "motion": {
-    "elements": 218,
-    "css": 134,
-    "transitions": 28,
-    "scripted": 56,
+    "elements": 236,
+    "css": 135,
+    "transitions": 20,
+    "scripted": 81,
     "videos": 0,
     "playingVideos": 0
    },
@@ -34,13 +34,13 @@
      "h": 900
     },
     "page": {
-     "height": 8701,
-     "screens": 9.7,
-     "words": 862,
+     "height": 8625,
+     "screens": 9.6,
+     "words": 875,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 57,
+     "svg": 66,
      "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -252,9 +252,9 @@
       "italic": false,
       "mono": false,
       "align": "left",
-      "position": "center",
-      "widthRatio": 0.83,
-      "top": 7250,
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 7347,
       "tag": "h2",
       "kind": "heading"
      },
@@ -275,7 +275,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.53,
-      "top": 8092,
+      "top": 8015,
       "tag": "h2",
       "kind": "heading"
      },
@@ -296,7 +296,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.83,
-      "top": 8506,
+      "top": 8430,
       "tag": "div",
       "kind": "heading"
      }
@@ -314,12 +314,12 @@
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.88,
+       "share": 0.87,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.12,
+       "share": 0.13,
        "mono": false
       }
      ],
@@ -382,7 +382,7 @@
       },
       {
        "color": "#4285f4",
-       "top": -65,
+       "top": -63,
        "hsl": {
         "h": 217,
         "s": 0.89,
@@ -391,7 +391,7 @@
       },
       {
        "color": "#989aff",
-       "top": 299,
+       "top": 288,
        "hsl": {
         "h": 239,
         "s": 1,
@@ -400,7 +400,7 @@
       },
       {
        "color": "#5e97f6",
-       "top": 240,
+       "top": 239,
        "hsl": {
         "h": 218,
         "s": 0.89,
@@ -434,7 +434,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 26,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -499,7 +499,7 @@
      "w": 1440,
      "h": 900
     },
-    "pageH": 8701,
+    "pageH": 8625,
     "margins": {
      "left": 120,
      "right": 120
@@ -598,7 +598,7 @@
       "tag": "section",
       "top": 3517,
       "height": 939,
-      "words": 135,
+      "words": 136,
       "media": 0,
       "middle": 8,
       "heading": {
@@ -666,8 +666,8 @@
       "sel": "section#reviews.relative.py-16",
       "tag": "section",
       "top": 6411,
-      "height": 744,
-      "words": 72,
+      "height": 840,
+      "words": 79,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -678,7 +678,7 @@
       "left": 156,
       "right": 132,
       "textLeft": 156,
-      "textRight": 381,
+      "textRight": 385,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -688,11 +688,11 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 7154,
-      "height": 857,
-      "words": 52,
+      "top": 7251,
+      "height": 684,
+      "words": 62,
       "media": 0,
-      "middle": 0,
+      "middle": 137,
       "heading": {
        "text": "Questions?",
        "size": 52,
@@ -701,7 +701,7 @@
       "left": 120,
       "right": 120,
       "textLeft": 120,
-      "textRight": 763,
+      "textRight": 246,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -711,7 +711,7 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 8012,
+      "top": 7935,
       "height": 690,
       "words": 43,
       "media": 0,
@@ -748,6 +748,10 @@
       "n": 8
      },
      {
+      "x": 120,
+      "n": 2
+     },
+     {
       "x": 559,
       "n": 2
      },
@@ -758,10 +762,6 @@
      {
       "x": 965,
       "n": 2
-     },
-     {
-      "x": 120,
-      "n": 1
      },
      {
       "x": 156,
@@ -784,7 +784,7 @@
       "n": 1
      }
     ],
-    "leftBlocks": 20,
+    "leftBlocks": 21,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -812,17 +812,17 @@
     0.83,
     0.38,
     0.58,
-    0.77,
+    0.83,
     0.49,
-    0.58,
-    0.62,
-    0.29
+    0.56,
+    0.49,
+    0.35
    ],
    "motion": {
-    "elements": 293,
-    "css": 217,
-    "transitions": 19,
-    "scripted": 57,
+    "elements": 319,
+    "css": 228,
+    "transitions": 16,
+    "scripted": 75,
     "videos": 0,
     "playingVideos": 0
    },
@@ -832,13 +832,13 @@
      "h": 1024
     },
     "page": {
-     "height": 11043,
-     "screens": 10.8,
-     "words": 830,
+     "height": 11244,
+     "screens": 11,
+     "words": 843,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 57,
+     "svg": 66,
      "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -1010,7 +1010,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 7570,
+      "top": 7612,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1031,7 +1031,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 8548,
+      "top": 8590,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1052,7 +1052,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 9654,
+      "top": 9792,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1073,7 +1073,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 10473,
+      "top": 10675,
       "tag": "h2",
       "kind": "heading"
      },
@@ -1094,7 +1094,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.92,
-      "top": 10881,
+      "top": 11082,
       "tag": "div",
       "kind": "heading"
      }
@@ -1155,7 +1155,7 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0,
-     "centerShare": 0.26,
+     "centerShare": 0.27,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1214,7 +1214,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 26,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -1279,7 +1279,7 @@
      "w": 768,
      "h": 1024
     },
-    "pageH": 11043,
+    "pageH": 11244,
     "margins": {
      "left": 32,
      "right": 32
@@ -1378,7 +1378,7 @@
       "tag": "section",
       "top": 4754,
       "height": 1318,
-      "words": 135,
+      "words": 136,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1400,7 +1400,7 @@
       "sel": "section#tools.relative.py-16",
       "tag": "section",
       "top": 6072,
-      "height": 1418,
+      "height": 1460,
       "words": 138,
       "media": 1,
       "middle": 0,
@@ -1422,7 +1422,7 @@
      {
       "sel": "section#work.relative.py-14",
       "tag": "section",
-      "top": 7490,
+      "top": 7532,
       "height": 962,
       "words": 56,
       "media": 3,
@@ -1445,9 +1445,9 @@
      {
       "sel": "section#reviews.relative.py-16",
       "tag": "section",
-      "top": 8452,
-      "height": 1106,
-      "words": 72,
+      "top": 8494,
+      "height": 1203,
+      "words": 79,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1458,7 +1458,7 @@
       "left": 48,
       "right": 44,
       "textLeft": 68,
-      "textRight": 77,
+      "textRight": 111,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -1468,9 +1468,9 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 9558,
-      "height": 836,
-      "words": 52,
+      "top": 9696,
+      "height": 899,
+      "words": 62,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -1481,7 +1481,7 @@
       "left": 32,
       "right": 32,
       "textLeft": 32,
-      "textRight": 179,
+      "textRight": 183,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -1491,7 +1491,7 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 10393,
+      "top": 10595,
       "height": 649,
       "words": 43,
       "media": 0,
@@ -1528,16 +1528,16 @@
       "n": 12
      },
      {
+      "x": 32,
+      "n": 2
+     },
+     {
       "x": 68,
       "n": 2
      },
      {
       "x": 426,
       "n": 2
-     },
-     {
-      "x": 32,
-      "n": 1
      },
      {
       "x": 88,
@@ -1548,7 +1548,7 @@
       "n": 1
      }
     ],
-    "leftBlocks": 19,
+    "leftBlocks": 20,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -1571,18 +1571,18 @@
     0.86,
     0.92,
     0.79,
-    0.5,
+    0.46,
     0.76,
     0.81,
-    0.92,
+    0.86,
     0.64,
-    0.63
+    0.64
    ],
    "motion": {
-    "elements": 220,
+    "elements": 228,
     "css": 134,
-    "transitions": 28,
-    "scripted": 58,
+    "transitions": 20,
+    "scripted": 74,
     "videos": 0,
     "playingVideos": 0
    },
@@ -1592,13 +1592,13 @@
      "h": 844
     },
     "page": {
-     "height": 12103,
-     "screens": 14.3,
-     "words": 813,
+     "height": 12370,
+     "screens": 14.7,
+     "words": 826,
      "img": 5,
      "video": 0,
      "canvas": 2,
-     "svg": 57,
+     "svg": 66,
      "sections": 8,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -2127,7 +2127,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 10574,
+      "top": 10692,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2148,7 +2148,7 @@
       "align": "center",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 11442,
+      "top": 11709,
       "tag": "h2",
       "kind": "heading"
      },
@@ -2169,7 +2169,7 @@
       "align": "left",
       "position": "center",
       "widthRatio": 0.9,
-      "top": 11965,
+      "top": 12233,
       "tag": "div",
       "kind": "heading"
      }
@@ -2187,12 +2187,12 @@
      "families": [
       {
        "family": "Google Sans Text",
-       "share": 0.88,
+       "share": 0.87,
        "mono": false
       },
       {
        "family": "Plus Jakarta Sans",
-       "share": 0.12,
+       "share": 0.13,
        "mono": false
       }
      ],
@@ -2271,7 +2271,7 @@
       },
       {
        "color": "#000000",
-       "share": 0.04
+       "share": 0.03
       },
       {
        "color": "#989aff",
@@ -2290,7 +2290,7 @@
      "lowContrast": []
     },
     "buttons": {
-     "count": 23,
+     "count": 26,
      "inHero": 3,
      "radius": "pill",
      "height": 40,
@@ -2334,7 +2334,7 @@
        "count": 4,
        "iconTopped": false,
        "rounded": true,
-       "top": 10629
+       "top": 10962
       }
      ]
     },
@@ -2361,7 +2361,7 @@
      "w": 390,
      "h": 844
     },
-    "pageH": 12103,
+    "pageH": 12370,
     "margins": {
      "left": 20,
      "right": 20
@@ -2528,8 +2528,8 @@
       "sel": "section#reviews.relative.py-16",
       "tag": "section",
       "top": 9345,
-      "height": 1153,
-      "words": 72,
+      "height": 1272,
+      "words": 79,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2550,9 +2550,9 @@
      {
       "sel": "section#faq.relative.py-16",
       "tag": "section",
-      "top": 10498,
-      "height": 868,
-      "words": 52,
+      "top": 10616,
+      "height": 1017,
+      "words": 62,
       "media": 0,
       "middle": 0,
       "heading": {
@@ -2563,7 +2563,7 @@
       "left": 20,
       "right": 20,
       "textLeft": 20,
-      "textRight": 20,
+      "textRight": 34,
       "fullBleed": false,
       "footer": false,
       "hero": false,
@@ -2573,7 +2573,7 @@
      {
       "sel": "footer.relative.py-16",
       "tag": "footer",
-      "top": 11366,
+      "top": 11633,
       "height": 737,
       "words": 43,
       "media": 0,
@@ -2611,7 +2611,7 @@
      },
      {
       "x": 20,
-      "n": 1
+      "n": 2
      },
      {
       "x": 64,
@@ -2622,7 +2622,7 @@
       "n": 1
      }
     ],
-    "leftBlocks": 18,
+    "leftBlocks": 19,
     "bodySize": 16,
     "stage": false,
     "explains": true,
@@ -2648,6 +2648,13 @@
    "width": 1440,
    "message": "The sheet dealt General Sans and General Sans, but the page renders Google Sans Text, Plus Jakarta Sans.",
    "fix": "Load the dealt face (the link on the sheet) and put it first in font-family. A build that falls back to a default face lands on the default look."
+  },
+  {
+   "level": "WARN",
+   "id": "ragged-edges",
+   "width": 1440,
+   "message": "Left-aligned text starts at 10 different lines (144px, 120px, 559px, 762px, 965px, 156px, 185px); the three most used hold only 57% of it.",
+   "fix": "Pick two or three anchor lines from the grid and start every heading and paragraph on one of them."
   },
   {
    "level": "WARN",
