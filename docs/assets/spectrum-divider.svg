@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 10" width="1200" height="10" role="img" aria-hidden="true">
+  <rect width="1200" height="10" fill="none"/>
+  <rect x="0" y="4" width="1200" height="2" rx="1" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="0" y="3.5" width="220" height="3" rx="1.5" fill="#4285f4">
+    <animate attributeName="x" values="-220;1200" dur="5.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="3.5" width="140" height="3" rx="1.5" fill="#989aff" opacity="0.8">
+    <animate attributeName="x" values="-140;1200" dur="5.5s" begin="2.75s" repeatCount="indefinite"/>
+  </rect>
+</svg>

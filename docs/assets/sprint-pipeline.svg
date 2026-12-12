@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Animated Nebulyx sprint and SSR build architecture">
+  <defs>
+    <clipPath id="pipeClip">
+      <rect x="8" y="8" width="1184" height="244" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="260" fill="#000000"/>
+  <g clip-path="url(#pipeClip)">
+    <rect x="8" y="8" width="1184" height="244" rx="24" fill="#0d0e11"/>
+
+    <!-- Header Strip -->
+    <circle cx="38" cy="38" r="5" fill="#4285f4">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="54" y="43" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="600">
+      End-to-End Sprint &amp; Pre-Render Pipeline
+    </text>
+    <text x="1164" y="43" text-anchor="end" fill="#9aa0a6" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">
+      Vite 5 · Static SSR · Vercel Edge · Zero Vendor Handoffs
+    </text>
+
+    <!-- Connector Lines -->
+    <g stroke="#ffffff" stroke-opacity="0.14" stroke-width="2" fill="none">
+      <path id="p1" d="M276 146 C305 146 312 146 340 146"/>
+      <path id="p2" d="M576 146 C605 146 612 146 640 146"/>
+      <path id="p3" d="M876 146 C905 146 912 146 940 146"/>
+    </g>
+
+    <!-- Animated Signal Dots Flowing Through Pipeline -->
+    <circle r="4" fill="#4285f4">
+      <animateMotion dur="1.8s" repeatCount="indefinite" path="M276 146 L340 146"/>
+    </circle>
+    <circle r="4" fill="#989aff">
+      <animateMotion dur="1.8s" begin="0.45s" repeatCount="indefinite" path="M576 146 L640 146"/>
+    </circle>
+    <circle r="4" fill="#6fd19a">
+      <animateMotion dur="1.8s" begin="0.9s" repeatCount="indefinite" path="M876 146 L940 146"/>
+    </circle>
+
+    <!-- Stage 01 -->
+    <g transform="translate(40, 76)">
+      <rect width="236" height="142" rx="20" fill="#141517" stroke="#4285f4" stroke-opacity="0.45"/>
+      <rect x="18" y="18" width="76" height="24" rx="12" fill="#1E1F20"/>
+      <text x="56" y="34" text-anchor="middle" fill="#4285f4" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="12" font-weight="600">01 SCOPE</text>
+      <text x="18" y="72" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="600">Written Spec</text>
+      <text x="18" y="96" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">Fixed timeline, pricing</text>
+      <text x="18" y="114" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">&amp; architecture locked Day 1</text>
+      <rect x="18" y="128" width="200" height="3" rx="1.5" fill="#4285f4">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Stage 02 -->
+    <g transform="translate(340, 76)">
+      <rect width="236" height="142" rx="20" fill="#141517" stroke="#989aff" stroke-opacity="0.45"/>
+      <rect x="18" y="18" width="76" height="24" rx="12" fill="#1E1F20"/>
+      <text x="56" y="34" text-anchor="middle" fill="#989aff" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="12" font-weight="600">02 BUILD</text>
+      <text x="18" y="72" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="600">React + Motion</text>
+      <text x="18" y="96" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">UI components, AI flows</text>
+      <text x="18" y="114" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">&amp; Friday staging previews</text>
+      <rect x="18" y="128" width="200" height="3" rx="1.5" fill="#989aff">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Stage 03 -->
+    <g transform="translate(640, 76)">
+      <rect width="236" height="142" rx="20" fill="#141517" stroke="#ba8bfc" stroke-opacity="0.45"/>
+      <rect x="18" y="18" width="76" height="24" rx="12" fill="#1E1F20"/>
+      <text x="56" y="34" text-anchor="middle" fill="#ba8bfc" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="12" font-weight="600">03 SSR</text>
+      <text x="18" y="72" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="600">Prerender + AEO</text>
+      <text x="18" y="96" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">HTML routes, JSON-LD,</text>
+      <text x="18" y="114" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">sitemap &amp; Core Web Vitals</text>
+      <rect x="18" y="128" width="200" height="3" rx="1.5" fill="#ba8bfc">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" begin="1s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Stage 04 -->
+    <g transform="translate(940, 76)">
+      <rect width="220" height="142" rx="20" fill="#141517" stroke="#6fd19a" stroke-opacity="0.45"/>
+      <rect x="18" y="18" width="94" height="24" rx="12" fill="#1E1F20"/>
+      <text x="65" y="34" text-anchor="middle" fill="#6fd19a" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="12" font-weight="600">04 HANDOVER</text>
+      <text x="18" y="72" fill="#ffffff" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="600">100% Ownership</text>
+      <text x="18" y="96" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">Full Git, DNS &amp; Vercel</text>
+      <text x="18" y="114" fill="#a8adb8" font-family="Google Sans Text, Segoe UI, sans-serif" font-size="13">control in your name</text>
+      <rect x="18" y="128" width="184" height="3" rx="1.5" fill="#6fd19a">
+        <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+  <rect x="8.5" y="8.5" width="1183" height="243" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+</svg>
