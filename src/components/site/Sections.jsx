@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView } from 'motion/react';
+import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -822,94 +822,107 @@ function CaseStudyModal({ project, onClose, onBook }) {
   const panelRef = useRef(null);
 
   useEffect(() => {
+    if (!project) return undefined;
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  if (!project) return null;
+  }, [project, onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
-    >
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="case-study-title"
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#161718] p-6 sm:p-8"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close case study"
-          className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="case-study-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: FLOW_EASE }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+          onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
-          <X className="w-4 h-4" />
-        </button>
-
-        <p className="text-[14px] text-[#989aff] font-medium">{project.category}</p>
-        <h3 id="case-study-title" className="mt-2 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
-          {project.name}
-        </h3>
-        <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
-
-        {project.image ? (
-          <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-white/30" />
-                <span className="w-2 h-2 rounded-full bg-white/30" />
-                <span className="w-2 h-2 rounded-full bg-white/30" />
-              </div>
-              <span className="text-[14px] text-white/60">{project.url}</span>
-            </div>
-            <img
-              src={project.image}
-              alt={`${project.name} website screenshot`}
-              className="w-full aspect-[16/10] object-cover object-top"
-            />
-          </div>
-        ) : (
-          <div className="mt-6 rounded-[20px] bg-[#0e0f12] p-5 flex items-center justify-center">
-            <div className="w-full max-w-[260px]">
-              <ServiceVisual id={project.visualId} />
-            </div>
-          </div>
-        )}
-
-        <p className="mt-6 text-[16px] leading-relaxed text-white/80">{project.details}</p>
-
-        <ul className="mt-5 space-y-2 text-[16px] text-white/85">
-          {project.deliverables.map((d) => (
-            <li key={d} className="flex items-start gap-3">
-              <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
-              <span>{d}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onBook?.(project.serviceTitle);
-            }}
-            className="btn-primary h-11 px-6 text-[15px]"
+          <motion.div
+            key={`case-study-panel-${project.id}`}
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-title"
+            initial={{ opacity: 0, y: 18, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#161718] p-6 sm:p-8"
           >
-            Scope a similar build
-          </button>
-          <button type="button" onClick={onClose} className="btn-ghost h-11 px-5 text-[15px]">
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close case study"
+              className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <p className="text-[14px] text-[#989aff] font-medium">{project.category}</p>
+            <h3 id="case-study-title" className="mt-2 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
+              {project.name}
+            </h3>
+            <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
+
+            {project.image ? (
+              <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
+                <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-white/30" />
+                    <span className="w-2 h-2 rounded-full bg-white/30" />
+                    <span className="w-2 h-2 rounded-full bg-white/30" />
+                  </div>
+                  <span className="text-[14px] text-white/60">{project.url}</span>
+                </div>
+                <img
+                  src={project.image}
+                  alt={`${project.name} website screenshot`}
+                  className="w-full aspect-[16/10] object-cover object-top"
+                />
+              </div>
+            ) : (
+              <div className="mt-6 rounded-[20px] bg-[#0e0f12] p-5 flex items-center justify-center">
+                <div className="w-full max-w-[260px]">
+                  <ServiceVisual id={project.visualId} />
+                </div>
+              </div>
+            )}
+
+            <p className="mt-6 text-[16px] leading-relaxed text-white/80">{project.details}</p>
+
+            <ul className="mt-5 space-y-2 text-[16px] text-white/85">
+              {project.deliverables.map((d) => (
+                <li key={d} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onBook?.(project.serviceTitle);
+                }}
+                className="btn-primary h-11 px-6 text-[15px]"
+              >
+                Scope a similar build
+              </button>
+              <button type="button" onClick={onClose} className="btn-ghost h-11 px-5 text-[15px]">
+                Close
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
@@ -956,6 +969,179 @@ const DEMO_REVIEWS = [
   },
 ];
 
+const DECK_SPRING = { type: 'spring', stiffness: 175, damping: 26, mass: 0.95 };
+
+function FannedProjectCard({
+  project,
+  rawOffset,
+  spreadMode,
+  onSelect,
+  onOpenCase,
+}) {
+  const absOff = Math.abs(rawOffset);
+  const isCenter = rawOffset === 0;
+  const theme = CARD_THEMES[project.id] || { cardColor: '#161718', pillAccent: '#e8f858' };
+
+  const xStep = spreadMode === 'mobile' ? 46 : spreadMode === 'tablet' ? 200 : 206;
+  const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 0;
+  const rot = spreadMode === 'mobile' ? rawOffset * 5.2 : rawOffset * 5.6;
+  const rotY = spreadMode === 'mobile' ? 0 : rawOffset * -6.5;
+  const scale = isCenter ? 1.04 : absOff === 1 ? 0.94 : 0.87;
+  const hiddenDeckCard =
+    (spreadMode === 'mobile' && absOff > 1) ||
+    (spreadMode === 'tablet' && absOff > 1);
+  const hideSideHeaderOnMobile = spreadMode === 'mobile' && !isCenter;
+  const alignRight = rawOffset > 0;
+
+  // Smooth zero-re-render 3D pointer tilt on the center active card
+  const rawTiltX = useMotionValue(0);
+  const rawTiltY = useMotionValue(0);
+  const tiltX = useSpring(rawTiltX, { stiffness: 210, damping: 24 });
+  const tiltY = useSpring(rawTiltY, { stiffness: 210, damping: 24 });
+  const rectRef = useRef(null);
+
+  useEffect(() => {
+    if (!isCenter) {
+      rawTiltX.set(0);
+      rawTiltY.set(0);
+    }
+  }, [isCenter, rawTiltX, rawTiltY]);
+
+  const handlePointerMove = (e) => {
+    if (!isCenter || e.pointerType === 'touch') return;
+    if (!rectRef.current) rectRef.current = e.currentTarget.getBoundingClientRect();
+    const r = rectRef.current;
+    const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+    const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+    rawTiltY.set(px * 8.5);
+    rawTiltX.set(-py * 7.5);
+  };
+
+  const handlePointerLeave = () => {
+    rectRef.current = null;
+    rawTiltX.set(0);
+    rawTiltY.set(0);
+  };
+
+  return (
+    <motion.article
+      initial={false}
+      animate={{
+        x: rawOffset * xStep,
+        y: yDrop,
+        rotate: rot,
+        rotateY: rotY,
+        scale,
+        opacity: hiddenDeckCard ? 0 : 1,
+        zIndex: isCenter ? 30 : absOff === 1 ? 20 : 10,
+      }}
+      whileHover={!hiddenDeckCard ? { y: yDrop - 10, scale: scale + 0.024 } : undefined}
+      transition={DECK_SPRING}
+      onClick={() => {
+        if (isCenter) onOpenCase(project);
+        else onSelect();
+      }}
+      onPointerEnter={(e) => {
+        rectRef.current = e.currentTarget.getBoundingClientRect();
+      }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{
+        pointerEvents: hiddenDeckCard ? 'none' : 'auto',
+        visibility: hiddenDeckCard ? 'hidden' : 'visible',
+        transformOrigin: 'center 78%',
+        transformPerspective: 1300,
+        willChange: 'transform',
+      }}
+      aria-hidden={hiddenDeckCard || undefined}
+      className="absolute w-[256px] sm:w-[252px] lg:w-[266px] h-[360px] sm:h-[375px] lg:h-[385px] cursor-pointer select-none"
+    >
+      <motion.div
+        style={{
+          backgroundColor: theme.cardColor,
+          rotateX: isCenter ? tiltX : 0,
+          rotateY: isCenter ? tiltY : 0,
+          transformPerspective: 1100,
+        }}
+        className="w-full h-full rounded-[28px] p-4 sm:p-5 flex flex-col justify-between group/card"
+      >
+        {/* Top Card Title & Domain */}
+        <div
+          aria-hidden={hideSideHeaderOnMobile || undefined}
+          className={`min-w-0 transition-opacity duration-200 ${alignRight ? 'text-right' : 'text-left'} ${
+            hideSideHeaderOnMobile ? 'opacity-0 invisible' : 'opacity-100 visible'
+          }`}
+        >
+          <h3 className="font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">
+            {project.name}
+          </h3>
+          <p className="mt-1 text-[14px] text-white/85 truncate">{project.url}</p>
+        </div>
+
+        {/* Card Framed Visual / Live Screenshot Window */}
+        <div className="relative rounded-[20px] bg-[#0e0f12] overflow-hidden mt-3 flex-1 flex flex-col">
+          <div className="px-3 py-2 bg-[#1E1F20] flex items-center justify-between gap-2 shrink-0">
+            <div className="flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+              <span className="w-2 h-2 rounded-full bg-white/30" />
+            </div>
+            <span className="text-[14px] text-white/60 truncate">{project.category.split(' · ')[0]}</span>
+          </div>
+
+          {project.image ? (
+            <div className="flex-1 overflow-hidden">
+              <img
+                src={project.image}
+                alt={`${project.name} website screenshot`}
+                decoding="async"
+                draggable={false}
+                className={`w-full h-full object-cover object-top transition-transform duration-700 ease-out ${
+                  isCenter ? 'group-hover/card:scale-[1.04]' : 'scale-100'
+                }`}
+              />
+            </div>
+          ) : (
+            <div className="flex-1 p-2 flex items-center justify-center bg-[#0e0f12] overflow-hidden">
+              <div
+                className={`w-[168px] sm:w-[180px] transition-transform duration-500 ease-out ${
+                  isCenter ? 'group-hover/card:scale-[1.04]' : 'scale-100'
+                }`}
+              >
+                <ServiceVisual id={project.visualId} />
+              </div>
+            </div>
+          )}
+
+          {isCenter && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0.7, y: 6, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.28, ease: FLOW_EASE }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenCase(project);
+              }}
+              aria-label={`Open ${project.name} case study`}
+              className="focus-ring absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white text-black text-[14px] font-medium hover:bg-[#f1f3f4] transition-transform active:scale-95 group/pill"
+            >
+              <span>Case study</span>
+              <span
+                aria-hidden="true"
+                className="w-6 h-6 rounded-full grid place-items-center text-black transition-transform duration-200 group-hover/pill:translate-x-0.5 group-hover/pill:-translate-y-0.5"
+                style={{ backgroundColor: theme.pillAccent }}
+              >
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </motion.button>
+          )}
+        </div>
+      </motion.div>
+    </motion.article>
+  );
+}
+
 export function Studio({ onBookService }) {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.2 });
@@ -964,6 +1150,7 @@ export function Studio({ onBookService }) {
   const [hovered, setHovered] = useState(false);
   const [activeCase, setActiveCase] = useState(null);
   const [spreadMode, setSpreadMode] = useState('desktop');
+  const swipeStartX = useRef(null);
 
   useEffect(() => {
     const syncViewport = () => {
@@ -981,13 +1168,23 @@ export function Studio({ onBookService }) {
     if (!inView || paused || hovered || activeCase) return undefined;
     const id = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % SHOWCASE_PROJECTS.length);
-    }, 4500);
+    }, 4800);
     return () => window.clearInterval(id);
   }, [inView, paused, hovered, activeCase]);
 
   const activeProject = SHOWCASE_PROJECTS[activeIdx];
   const stepCard = (dir) => {
     setActiveIdx((prev) => (prev + dir + SHOWCASE_PROJECTS.length) % SHOWCASE_PROJECTS.length);
+  };
+
+  const handleStageKeyDown = (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepCard(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepCard(1);
+    }
   };
 
   return (
@@ -1045,11 +1242,25 @@ export function Studio({ onBookService }) {
           </motion.div>
         </motion.div>
 
-        {/* Interactive Fanned Card Deck Stage */}
+        {/* Interactive 3D Fanned Card Deck Stage (drag/swipe, keyboard, click, 3D hover tilt) */}
         <div
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected client projects"
+          onKeyDown={handleStageKeyDown}
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
-          className="relative mt-10 sm:mt-14 h-[400px] sm:h-[435px] flex items-center justify-center overflow-hidden"
+          onPointerDown={(e) => {
+            swipeStartX.current = e.clientX;
+          }}
+          onPointerUp={(e) => {
+            if (swipeStartX.current == null) return;
+            const dx = e.clientX - swipeStartX.current;
+            swipeStartX.current = null;
+            if (Math.abs(dx) >= 44) stepCard(dx < 0 ? 1 : -1);
+          }}
+          className="focus-ring relative mt-10 sm:mt-14 h-[405px] sm:h-[440px] flex items-center justify-center overflow-hidden rounded-[32px]"
         >
           {/* Flanking Animated Vector Props matching reference illustration depth */}
           <motion.div
@@ -1083,125 +1294,34 @@ export function Studio({ onBookService }) {
             </svg>
           </motion.div>
 
-          <div className="relative w-full h-full flex items-center justify-center">
+          <div
+            style={{ perspective: '1400px' }}
+            className="relative w-full h-full flex items-center justify-center"
+          >
             {SHOWCASE_PROJECTS.map((project, idx) => {
               const rawOffset = ((idx - activeIdx + SHOWCASE_PROJECTS.length + 2) % SHOWCASE_PROJECTS.length) - 2;
-              const absOff = Math.abs(rawOffset);
-              const isCenter = rawOffset === 0;
-              const theme = CARD_THEMES[project.id] || { cardColor: '#161718', pillAccent: '#e8f858' };
-
-              const xStep = spreadMode === 'mobile' ? 46 : spreadMode === 'tablet' ? 200 : 204;
-              const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 0;
-              const rot = spreadMode === 'mobile' ? rawOffset * 5.5 : rawOffset * 5.8;
-              const scale = isCenter ? 1.03 : absOff === 1 ? 0.94 : 0.87;
-              const hiddenDeckCard =
-                (spreadMode === 'mobile' && absOff > 1) ||
-                (spreadMode === 'tablet' && absOff > 1);
-              const hideSideHeaderOnMobile = spreadMode === 'mobile' && !isCenter;
-              const alignRight = rawOffset > 0;
-
               return (
-                <motion.article
+                <FannedProjectCard
                   key={project.id}
-                  initial={false}
-                  animate={{
-                    x: rawOffset * xStep,
-                    y: yDrop,
-                    rotate: rot,
-                    scale,
-                    opacity: hiddenDeckCard ? 0 : 1,
-                    zIndex: isCenter ? 30 : absOff === 1 ? 20 : 10,
-                  }}
-                  whileHover={!hiddenDeckCard ? { y: yDrop - 8, scale: scale + 0.02 } : undefined}
-                  transition={{ type: 'spring', stiffness: 260, damping: 25, mass: 0.9 }}
-                  onClick={() => {
-                    if (isCenter) setActiveCase(project);
-                    else setActiveIdx(idx);
-                  }}
-                  style={{
-                    backgroundColor: theme.cardColor,
-                    pointerEvents: hiddenDeckCard ? 'none' : 'auto',
-                    visibility: hiddenDeckCard ? 'hidden' : 'visible',
-                  }}
-                  aria-hidden={hiddenDeckCard || undefined}
-                  className="absolute w-[256px] sm:w-[252px] lg:w-[266px] h-[360px] sm:h-[375px] lg:h-[385px] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between cursor-pointer select-none"
-                >
-                  {/* Top Card Title & Domain */}
-                  <div
-                    aria-hidden={hideSideHeaderOnMobile || undefined}
-                    className={`min-w-0 transition-opacity duration-200 ${alignRight ? 'text-right' : 'text-left'} ${
-                      hideSideHeaderOnMobile ? 'opacity-0 invisible' : 'opacity-100 visible'
-                    }`}
-                  >
-                    <h3 className="font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">
-                      {project.name}
-                    </h3>
-                    <p className="mt-1 text-[14px] text-white/85 truncate">{project.url}</p>
-                  </div>
-
-                  {/* Card Framed Visual / Live Screenshot Window */}
-                  <div className="relative rounded-[20px] bg-[#0e0f12] overflow-hidden mt-3 flex-1 flex flex-col">
-                    <div className="px-3 py-2 bg-[#1E1F20] flex items-center justify-between gap-2 shrink-0">
-                      <div className="flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-full bg-white/30" />
-                        <span className="w-2 h-2 rounded-full bg-white/30" />
-                        <span className="w-2 h-2 rounded-full bg-white/30" />
-                      </div>
-                      <span className="text-[14px] text-white/60 truncate">{project.category.split(' · ')[0]}</span>
-                    </div>
-
-                    {project.image ? (
-                      <div className="flex-1 overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={`${project.name} website screenshot`}
-                          decoding="async"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex-1 p-2 flex items-center justify-center bg-[#0e0f12] overflow-hidden">
-                        <div className="w-[168px] sm:w-[180px]">
-                          <ServiceVisual id={project.visualId} />
-                        </div>
-                      </div>
-                    )}
-
-                    {isCenter && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setActiveCase(project);
-                        }}
-                        aria-label={`Open ${project.name} case study`}
-                        className="focus-ring absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white text-black text-[14px] font-medium hover:bg-[#f1f3f4] transition-transform active:scale-95"
-                      >
-                        <span>Case study</span>
-                        <span
-                          aria-hidden="true"
-                          className="w-6 h-6 rounded-full grid place-items-center text-black"
-                          style={{ backgroundColor: theme.pillAccent }}
-                        >
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </span>
-                      </button>
-                    )}
-                  </div>
-                </motion.article>
+                  project={project}
+                  rawOffset={rawOffset}
+                  spreadMode={spreadMode}
+                  onSelect={() => setActiveIdx(idx)}
+                  onOpenCase={setActiveCase}
+                />
               );
             })}
           </div>
         </div>
 
-        {/* Interactive Deck Navigation Bar & Active Project Caption */}
+        {/* Interactive Deck Navigation Dock & Smooth Progress Indicator */}
         <div className="mt-6 flex flex-col items-center gap-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#161718] p-1.5">
             <button
               type="button"
               onClick={() => stepCard(-1)}
               aria-label="Previous project"
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -1210,17 +1330,30 @@ export function Studio({ onBookService }) {
               {SHOWCASE_PROJECTS.map((project, idx) => {
                 const selected = idx === activeIdx;
                 const theme = CARD_THEMES[project.id] || { cardColor: '#ffffff' };
+                const indicatorColor = theme.cardColor === '#0a7385' ? '#32c5da' : theme.cardColor;
+                const isAnimating = selected && inView && !paused && !hovered && !activeCase;
+
                 return (
                   <button
                     key={project.id}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`Focus ${project.name}`}
-                    className={`focus-ring h-2.5 rounded-full transition-all duration-300 ${
-                      selected ? 'w-7' : 'w-2.5 bg-white/25 hover:bg-white/45'
+                    className={`focus-ring relative h-2.5 rounded-full overflow-hidden transition-[width,background-color] duration-300 ${
+                      selected ? 'w-9 bg-[#26282a]' : 'w-2.5 bg-white/25 hover:bg-white/45'
                     }`}
-                    style={selected ? { backgroundColor: theme.cardColor === '#0a7385' ? '#32c5da' : theme.cardColor } : undefined}
-                  />
+                  >
+                    {selected && (
+                      <motion.span
+                        key={`work-progress-${project.id}-${isAnimating ? 'live' : 'hold'}`}
+                        initial={{ scaleX: isAnimating ? 0 : 1 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: isAnimating ? 4.8 : 0.25, ease: 'linear' }}
+                        style={{ backgroundColor: indicatorColor }}
+                        className="absolute inset-0 w-full h-full origin-left rounded-full"
+                      />
+                    )}
+                  </button>
                 );
               })}
             </div>
@@ -1229,7 +1362,7 @@ export function Studio({ onBookService }) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Play project showcase carousel' : 'Pause project showcase carousel'}
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
             >
               {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
@@ -1238,22 +1371,31 @@ export function Studio({ onBookService }) {
               type="button"
               onClick={() => stepCard(1)}
               aria-label="Next project"
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
-          <p className="text-[16px] text-white/75 max-w-lg">
-            <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.{' '}
-            <button
-              type="button"
-              onClick={() => setActiveCase(activeProject)}
-              className="focus-ring text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`work-caption-${activeProject.id}`}
+              initial={{ opacity: 0.45, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0.45, y: -4 }}
+              transition={{ duration: 0.24, ease: FLOW_EASE }}
+              className="text-[16px] text-white/75 max-w-lg"
             >
-              Read case study
-            </button>
-          </p>
+              <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.{' '}
+              <button
+                type="button"
+                onClick={() => setActiveCase(activeProject)}
+                className="focus-ring text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
+              >
+                Read case study
+              </button>
+            </motion.p>
+          </AnimatePresence>
         </div>
       </div>
 
