@@ -5,6 +5,9 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ExternalLink,
+  GitBranch,
+  Globe,
   Pause,
   Play,
   Sparkles,
@@ -79,51 +82,122 @@ const REVEAL_PROPS = {
 
 const SHIPPED_WORK = [
   {
-    id: 'databahn',
-    name: 'DataBahn',
-    category: 'Cybersecurity · Enterprise Data',
-    summary: 'An enterprise website for a security data platform',
-    url: 'databahn.ai',
-    image: '/screenshots/databahn.jpg',
-    serviceTitle: 'Website Building',
+    id: 'rescueflow',
+    name: 'RescueFlow AI',
+    kind: 'GitHub Repo',
+    category: 'Autonomous AI · Shopify NDR',
+    summary: 'Plan-Act-Observe agent resolving last-mile failed deliveries via Shopify Admin REST API',
+    url: 'github.com/SKrock-1',
+    repoUrl: 'https://github.com/SKrock-1/RescueFlow-AI',
+    image: '/screenshots/rescueflow.png',
+    serviceTitle: 'AI Automations',
+    stack: ['Python 3.11', 'FastAPI', 'Streamlit', 'Shopify REST'],
     details:
-      'Designed and built an enterprise marketing architecture showcasing DataBahn’s agentic telemetry control plane, SIEM routing visualization, and enterprise demo booking pipeline.',
+      'Engineered an autonomous delivery-exception decision engine backed by deterministic policy guardrails. Inspects VIP tiers, office hours and delivery preferences from Shopify Admin, evaluates fleet capacities, dispatches tailored WhatsApp updates, and commits verified rescheduling back to orders.',
     deliverables: [
-      'Interactive telemetry node visualization',
-      'Enterprise security architecture & product positioning',
-      'Fast responsive build with conversion-focused demo flow',
+      'Plan-Act-Observe tool loop with deterministic policy guardrails',
+      'Live bidirectional Shopify Admin REST sync & operations console',
+      'Automated WhatsApp buyer dispatch & 44-test automated suite',
     ],
   },
   {
     id: 'vibe3d',
     name: 'Vibe3D',
-    category: 'AI Software · Architecture and Interiors',
-    summary: 'A product-led website for an AI rendering tool',
+    kind: 'Live Client Site',
+    category: 'AI Software · Architecture',
+    summary: 'Product-led launch site for a photorealistic 3D architectural rendering suite',
     url: 'vibe3d.ai',
+    liveUrl: 'https://vibe3d.ai/',
     image: '/screenshots/vibe3d.jpg',
     serviceTitle: 'Website Building',
+    stack: ['SaaS Web', 'Visual Gallery', 'Self-Serve Flow', 'Performance UI'],
     details:
-      'Built a clean, editorial SaaS launch experience highlighting AI-powered interior rendering workflows, rapid architectural output previews, and direct onboarding.',
+      'Built an editorial product-led SaaS site highlighting promptless AI interior rendering, photorealistic lighting previews, walkthrough video generation, and streamlined trial conversion for architects and interior designers.',
     deliverables: [
-      'Product-led landing page & workflow showcase',
-      'Crisp visual gallery framing AI architectural renders',
-      'Self-serve sign-up entry & performance tuning',
+      'Editorial product-led landing page & workflow narrative',
+      'High-resolution interior render showcase framing AI output',
+      'Low-friction sign-up entry & Core Web Vitals optimization',
+    ],
+  },
+  {
+    id: 'databahn',
+    name: 'DataBahn',
+    kind: 'Live Client Site',
+    category: 'Cybersecurity · Telemetry',
+    summary: 'Enterprise platform site for an agentic security data and SIEM telemetry pipeline',
+    url: 'databahn.ai',
+    liveUrl: 'https://www.databahn.ai/',
+    image: '/screenshots/databahn.jpg',
+    serviceTitle: 'Website Building',
+    stack: ['Enterprise Web', 'Telemetry Visuals', 'Security Positioning', 'Demo Pipeline'],
+    details:
+      'Designed and built an enterprise marketing architecture showcasing DataBahn’s agentic telemetry control plane, real-time Move-Detect-Search routing visualization across 700+ sources, and enterprise demo conversion flows.',
+    deliverables: [
+      'Interactive Move · Detect · Search telemetry control plane visual',
+      'Enterprise security architecture & product capability hierarchy',
+      'Responsive conversion pipeline for SIEM & AI security teams',
     ],
   },
   {
     id: 'ecavo',
     name: 'Ecavo (Nandi)',
+    kind: 'Live Client Site',
     category: 'Packaged Food · FMCG',
-    summary: 'A bilingual brand website for a flour and spice maker',
+    summary: 'Bilingual English & Hindi brand website for a heritage flour and spice maker',
     url: 'ecavo.in',
+    liveUrl: 'https://ecavo.in/',
     image: '/screenshots/ecavo.jpg',
     serviceTitle: 'Online Stores & Dropshipping',
+    stack: ['Bilingual EN / हिं', 'FMCG Catalog', 'Quick Commerce', 'Brand Storytelling'],
     details:
-      'Created a culturally rooted bilingual consumer brand site and storefront experience showcasing heritage packaged foods alongside quick-commerce marketplace links and direct ordering.',
+      'Created a culturally rooted bilingual consumer brand platform showcasing Nandi Chakki Fresh Atta alongside quality certifications, regional heritage, recipes, and 10-minute quick-commerce store connections.',
     deliverables: [
-      'Bilingual English and Hindi brand storefront',
-      'Product catalog, recipes and regional story pages',
-      'Quick-commerce marketplace & direct order links',
+      'Seamless bilingual English and Hindi brand storefront',
+      'Product catalog, recipes & FSSAI / FSSC quality trust pillars',
+      'Quick-commerce links across Blinkit, Zepto, Instamart & BigBasket',
+    ],
+  },
+  {
+    id: 'fraudguard',
+    name: 'FraudGuard',
+    kind: 'Live App · GitHub',
+    category: 'FinTech ML · Live Scoring',
+    summary: 'Sub-second transaction fraud engine pairing Django REST, Isolation Forest & Next.js',
+    url: 'fraudgaurd.vercel.app',
+    liveUrl: 'https://fraudgaurd.vercel.app/',
+    repoUrl: 'https://github.com/SKrock-1/fraudguard',
+    image: '/screenshots/fraudguard.jpg',
+    serviceTitle: 'AI Automations',
+    stack: ['Django REST', 'Celery ML', 'Isolation Forest', 'Next.js'],
+    details:
+      'Full-stack real-time fraud scoring engine combining deterministic velocity rules with an Isolation Forest challenger/champion pipeline, Celery async workers, WebSocket alert streaming, and an explainable Next.js analyst triage console.',
+    deliverables: [
+      'Real-time WebSocket analyst console with per-signal score breakdown',
+      'Automated challenger/champion Isolation Forest retraining workflow',
+      'Audit trail governance & Dockerized Django + Celery deployment',
+    ],
+  },
+  {
+    id: 'smartbus',
+    name: 'smartBus',
+    kind: 'GitHub Repo',
+    category: 'Transit PWA · Offline-First',
+    summary: 'Low-connectivity HRTC live bus tracking & vertical ETA timeline built as an offline PWA',
+    url: 'github.com/nishad0x',
+    repoUrl: 'https://github.com/nishad0x/smartBus',
+    image: '/screenshots/smartbus-welcome.png',
+    gallery: [
+      { label: 'Welcome View', src: '/screenshots/smartbus-welcome.png' },
+      { label: 'Live Timeline', src: '/screenshots/smartbus-eta.png' },
+    ],
+    serviceTitle: 'Website Building',
+    stack: ['React 19', 'Tailwind 4', 'Express 5', 'MongoDB PWA'],
+    details:
+      'Mobile-first public transit intelligence platform engineered for mountain highways and 2G connectivity across Himachal & North India. Features a three-column vertical route spine, live ETA progression, and offline stand directories without heavy map tiles.',
+    deliverables: [
+      'Zero-tile Where-is-my-Bus live route timeline & ETA engine',
+      'Offline-first PWA caching with Smart From -> To trip finder',
+      'Operator dispatch, admin fleet panel & multi-language UI',
     ],
   },
 ];
@@ -768,58 +842,24 @@ export function Work() {
   );
 }
 
-const SHOWCASE_PROJECTS = [
-  {
-    id: 'automation-hub',
-    name: 'AI Automations',
-    category: 'n8n & Agent Systems',
-    summary: 'Automated lead routing, inbox triage and CRM sync running 24/7',
-    url: 'automations · n8n',
-    visualId: 'platform-automation',
-    cardColor: '#46388a',
-    pillAccent: '#e8f858',
-    serviceTitle: 'AI Automations',
-    details:
-      'Custom workflow agents built across CRM, forms, messaging and reporting tools so founder teams remove manual copy-paste work without fragile glue scripts.',
-    deliverables: [
-      'Webhook & CRM workflow orchestration',
-      'AI enrichment with human fallback alerts',
-      'Full workflow ownership and documentation',
-    ],
-  },
-  SHIPPED_WORK[1],
-  SHIPPED_WORK[0],
-  SHIPPED_WORK[2],
-  {
-    id: 'ai-search',
-    name: 'AI Search',
-    category: 'Schema.org · AEO & GEO',
-    summary: 'Structured site entities so AI assistants describe your product clearly',
-    url: 'schema · aeo & geo',
-    visualId: 'aeo-geo-marketing',
-    cardColor: '#2347b8',
-    pillAccent: '#e8f858',
-    serviceTitle: 'AI Search Visibility (AEO & GEO)',
-    details:
-      'Comprehensive Schema.org architecture, llms.txt structuring, and entity cleanup engineered to improve how ChatGPT, Perplexity, Claude, and Gemini cite your company.',
-    deliverables: [
-      'JSON-LD & Schema.org knowledge graph setup',
-      'Crawler & llms.txt entity architecture',
-      'Clear product comparison and citation structure',
-    ],
-  },
-];
+const SHOWCASE_PROJECTS = SHIPPED_WORK;
 
 const CARD_THEMES = {
-  'automation-hub': { cardColor: '#46388a', pillAccent: '#e8f858' },
+  rescueflow: { cardColor: '#46388a', pillAccent: '#e8f858' },
   vibe3d: { cardColor: '#b83c4c', pillAccent: '#fbbc04' },
   databahn: { cardColor: '#0a7385', pillAccent: '#e8f858' },
   ecavo: { cardColor: '#1c7c4d', pillAccent: '#e8f858' },
-  'ai-search': { cardColor: '#2347b8', pillAccent: '#e8f858' },
+  fraudguard: { cardColor: '#2347b8', pillAccent: '#e8f858' },
+  smartbus: { cardColor: '#1e5f74', pillAccent: '#e8f858' },
 };
 
 function CaseStudyModal({ project, onClose, onBook }) {
   const panelRef = useRef(null);
+  const [galleryIdx, setGalleryIdx] = useState(0);
+
+  useEffect(() => {
+    setGalleryIdx(0);
+  }, [project]);
 
   useEffect(() => {
     if (!project) return undefined;
@@ -829,6 +869,8 @@ function CaseStudyModal({ project, onClose, onBook }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [project, onClose]);
+
+  const activeImage = project?.gallery?.[galleryIdx]?.src || project?.image;
 
   return (
     <AnimatePresence>
@@ -863,39 +905,71 @@ function CaseStudyModal({ project, onClose, onBook }) {
               <X className="w-4 h-4" />
             </button>
 
-            <p className="text-[14px] text-[#989aff] font-medium">{project.category}</p>
-            <h3 id="case-study-title" className="mt-2 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
+            <div className="flex flex-wrap items-center gap-2 pr-12">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+                {project.repoUrl && !project.liveUrl ? (
+                  <GitBranch className="w-3.5 h-3.5 text-[#989aff]" />
+                ) : (
+                  <Globe className="w-3.5 h-3.5 text-[#6fd19a]" />
+                )}
+                <span>{project.kind}</span>
+              </span>
+              <span className="text-[14px] text-[#989aff] font-medium">{project.category}</span>
+            </div>
+
+            <h3 id="case-study-title" className="mt-3 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
               {project.name}
             </h3>
             <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
 
-            {project.image ? (
-              <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
-                <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-white/30" />
-                    <span className="w-2 h-2 rounded-full bg-white/30" />
-                    <span className="w-2 h-2 rounded-full bg-white/30" />
-                  </div>
-                  <span className="text-[14px] text-white/60">{project.url}</span>
-                </div>
-                <img
-                  src={project.image}
-                  alt={`${project.name} website screenshot`}
-                  className="w-full aspect-[16/10] object-cover object-top"
-                />
-              </div>
-            ) : (
-              <div className="mt-6 rounded-[20px] bg-[#0e0f12] p-5 flex items-center justify-center">
-                <div className="w-full max-w-[260px]">
-                  <ServiceVisual id={project.visualId} />
-                </div>
+            {project.gallery?.length > 1 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.gallery.map((item, idx) => (
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => setGalleryIdx(idx)}
+                    className={`focus-ring px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
+                      galleryIdx === idx
+                        ? 'bg-white text-black'
+                        : 'bg-[#1E1F20] text-white/75 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
             )}
 
-            <p className="mt-6 text-[16px] leading-relaxed text-white/80">{project.details}</p>
+            <div className="mt-5 rounded-[20px] bg-[#0e0f12] overflow-hidden">
+              <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-white/30" />
+                  <span className="w-2 h-2 rounded-full bg-white/30" />
+                  <span className="w-2 h-2 rounded-full bg-white/30" />
+                </div>
+                <span className="text-[14px] text-white/60">{project.url}</span>
+              </div>
+              <img
+                src={activeImage}
+                alt={`${project.name} showcase preview`}
+                className="w-full aspect-[16/10] object-cover object-top"
+              />
+            </div>
 
-            <ul className="mt-5 space-y-2 text-[16px] text-white/85">
+            {project.stack?.length > 0 && (
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span key={tech} className="px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <p className="mt-5 text-[16px] leading-relaxed text-white/80">{project.details}</p>
+
+            <ul className="mt-4 space-y-2 text-[16px] text-white/85">
               {project.deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-3">
                   <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
@@ -905,16 +979,40 @@ function CaseStudyModal({ project, onClose, onBook }) {
             </ul>
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  onBook?.(project.serviceTitle);
-                }}
-                className="btn-primary h-11 px-6 text-[15px]"
-              >
-                Scope a similar build
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onBook?.(project.serviceTitle);
+                  }}
+                  className="btn-primary h-11 px-6 text-[15px]"
+                >
+                  Scope a similar build
+                </button>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost h-11 px-4 text-[14px]"
+                  >
+                    <span>Visit live site</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost h-11 px-4 text-[14px]"
+                  >
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>GitHub repo</span>
+                  </a>
+                )}
+              </div>
               <button type="button" onClick={onClose} className="btn-ghost h-11 px-5 text-[15px]">
                 Close
               </button>
@@ -983,13 +1081,13 @@ function FannedProjectCard({
   const theme = CARD_THEMES[project.id] || { cardColor: '#161718', pillAccent: '#e8f858' };
 
   const xStep = spreadMode === 'mobile' ? 46 : spreadMode === 'tablet' ? 200 : 206;
-  const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 0;
+  const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 84;
   const rot = spreadMode === 'mobile' ? rawOffset * 5.2 : rawOffset * 5.6;
   const rotY = spreadMode === 'mobile' ? 0 : rawOffset * -6.5;
-  const scale = isCenter ? 1.04 : absOff === 1 ? 0.94 : 0.87;
+  const scale = isCenter ? 1.04 : absOff === 1 ? 0.94 : absOff === 2 ? 0.87 : 0.8;
   const hiddenDeckCard =
-    (spreadMode === 'mobile' && absOff > 1) ||
-    (spreadMode === 'tablet' && absOff > 1);
+    absOff > 2 ||
+    ((spreadMode === 'mobile' || spreadMode === 'tablet') && absOff > 1);
   const hideSideHeaderOnMobile = spreadMode === 'mobile' && !isCenter;
   const alignRight = rawOffset > 0;
 
@@ -1027,13 +1125,13 @@ function FannedProjectCard({
     <motion.article
       initial={false}
       animate={{
-        x: rawOffset * xStep,
+        x: hiddenDeckCard ? 0 : rawOffset * xStep,
         y: yDrop,
-        rotate: rot,
-        rotateY: rotY,
+        rotate: hiddenDeckCard ? 0 : rot,
+        rotateY: hiddenDeckCard ? 0 : rotY,
         scale,
         opacity: hiddenDeckCard ? 0 : 1,
-        zIndex: isCenter ? 30 : absOff === 1 ? 20 : 10,
+        zIndex: isCenter ? 30 : absOff === 1 ? 20 : absOff === 2 ? 10 : 0,
       }}
       whileHover={!hiddenDeckCard ? { y: yDrop - 10, scale: scale + 0.024 } : undefined}
       transition={DECK_SPRING}
@@ -1067,9 +1165,9 @@ function FannedProjectCard({
       >
         {/* Top Card Title & Domain */}
         <div
-          aria-hidden={hideSideHeaderOnMobile || undefined}
+          aria-hidden={hideSideHeaderOnMobile || hiddenDeckCard || undefined}
           className={`min-w-0 transition-opacity duration-200 ${alignRight ? 'text-right' : 'text-left'} ${
-            hideSideHeaderOnMobile ? 'opacity-0 invisible' : 'opacity-100 visible'
+            hideSideHeaderOnMobile || hiddenDeckCard ? 'opacity-0 invisible' : 'opacity-100'
           }`}
         >
           <h3 className="font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">
@@ -1188,7 +1286,7 @@ export function Studio({ onBookService }) {
   };
 
   return (
-    <section ref={sectionRef} id="work" className="relative py-14 sm:py-20 px-5 sm:px-8 overflow-x-clip">
+    <section ref={sectionRef} id="work" className="relative py-12 sm:py-16 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         {/* Section Heading + Floating Cursor Collaboration Badges */}
         <motion.div {...REVEAL_PROPS} className="relative max-w-3xl mx-auto text-center">
@@ -1197,18 +1295,32 @@ export function Studio({ onBookService }) {
           </h2>
 
           <p className="mt-4 mx-auto max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-white/75">
-            Recent client launches delivered by Nebulyx across enterprise security platforms, AI rendering software, consumer commerce, and automation systems.
+            Live client sites and open-source AI & transit platforms built by Nebulyx.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] font-medium">
-            <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors">
-              <span>About Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a href="#process" className="focus-ring inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
-              <span>How we ship</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {SHOWCASE_PROJECTS.map((project, idx) => {
+              const selected = idx === activeIdx;
+              return (
+                <button
+                  key={`chip-${project.id}`}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`focus-ring inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
+                    selected
+                      ? 'bg-white text-black'
+                      : 'bg-[#161718] text-white/75 hover:text-white hover:bg-[#1E1F20]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full shrink-0"
+                    style={{ backgroundColor: CARD_THEMES[project.id]?.cardColor || '#4285f4' }}
+                  />
+                  <span>{project.name}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Floating Cursor Badge — Left (desktop only, safely inside outer margins) */}
@@ -1260,7 +1372,7 @@ export function Studio({ onBookService }) {
             swipeStartX.current = null;
             if (Math.abs(dx) >= 44) stepCard(dx < 0 ? 1 : -1);
           }}
-          className="focus-ring relative mt-10 sm:mt-14 h-[405px] sm:h-[440px] flex items-center justify-center overflow-hidden rounded-[32px]"
+          className="focus-ring relative mt-6 sm:mt-8 h-[390px] sm:h-[420px] flex items-center justify-center overflow-hidden rounded-[32px]"
         >
           {/* Flanking Animated Vector Props matching reference illustration depth */}
           <motion.div
@@ -1299,7 +1411,7 @@ export function Studio({ onBookService }) {
             className="relative w-full h-full flex items-center justify-center"
           >
             {SHOWCASE_PROJECTS.map((project, idx) => {
-              const rawOffset = ((idx - activeIdx + SHOWCASE_PROJECTS.length + 2) % SHOWCASE_PROJECTS.length) - 2;
+              const rawOffset = ((idx - activeIdx + 9) % 6) - 3;
               return (
                 <FannedProjectCard
                   key={project.id}
@@ -1378,23 +1490,59 @@ export function Studio({ onBookService }) {
           </div>
 
           <AnimatePresence mode="wait">
-            <motion.p
+            <motion.div
               key={`work-caption-${activeProject.id}`}
               initial={{ opacity: 0.45, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0.45, y: -4 }}
               transition={{ duration: 0.24, ease: FLOW_EASE }}
-              className="text-[16px] text-white/75 max-w-lg"
+              className="space-y-3 max-w-xl"
             >
-              <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.{' '}
-              <button
-                type="button"
-                onClick={() => setActiveCase(activeProject)}
-                className="focus-ring text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
-              >
-                Read case study
-              </button>
-            </motion.p>
+              <p className="text-[16px] text-white/80">
+                <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {activeProject.stack?.map((tag) => (
+                  <span key={tag} className="px-3 py-1 rounded-full bg-[#161718] text-[14px] text-white/75">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-4 text-[14px] font-medium pt-0.5">
+                <button
+                  type="button"
+                  onClick={() => setActiveCase(activeProject)}
+                  className="focus-ring inline-flex items-center gap-1.5 text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
+                >
+                  <span>Inspect case details</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#6fd19a] transition-colors"
+                  >
+                    <span>Live site</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {activeProject.repoUrl && (
+                  <a
+                    href={activeProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors"
+                  >
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>View GitHub repo</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
           </AnimatePresence>
         </div>
       </div>
