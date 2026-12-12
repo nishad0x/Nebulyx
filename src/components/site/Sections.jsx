@@ -1,16 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import {
+  ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   ChevronDown,
   Pause,
   Play,
   Sparkles,
   Check,
   X,
-  Users,
-  Rocket,
-  ShieldCheck,
   Star,
   Quote,
 } from 'lucide-react';
@@ -699,6 +698,56 @@ export function Work() {
   );
 }
 
+const SHOWCASE_PROJECTS = [
+  {
+    id: 'automation-hub',
+    name: 'AI Automations',
+    category: 'n8n & Agent Systems',
+    summary: 'Automated lead routing, inbox triage and CRM sync running 24/7',
+    url: 'automations · n8n',
+    visualId: 'platform-automation',
+    cardColor: '#46388a',
+    pillAccent: '#e8f858',
+    serviceTitle: 'AI Automations',
+    details:
+      'Custom workflow agents built across CRM, forms, messaging and reporting tools so founder teams remove manual copy-paste work without fragile glue scripts.',
+    deliverables: [
+      'Webhook & CRM workflow orchestration',
+      'AI enrichment with human fallback alerts',
+      'Full workflow ownership and documentation',
+    ],
+  },
+  SHIPPED_WORK[1],
+  SHIPPED_WORK[0],
+  SHIPPED_WORK[2],
+  {
+    id: 'ai-search',
+    name: 'AI Search',
+    category: 'Schema.org · AEO & GEO',
+    summary: 'Structured site entities so AI assistants describe your product clearly',
+    url: 'schema · aeo & geo',
+    visualId: 'aeo-geo-marketing',
+    cardColor: '#2347b8',
+    pillAccent: '#e8f858',
+    serviceTitle: 'AI Search Visibility (AEO & GEO)',
+    details:
+      'Comprehensive Schema.org architecture, llms.txt structuring, and entity cleanup engineered to improve how ChatGPT, Perplexity, Claude, and Gemini cite your company.',
+    deliverables: [
+      'JSON-LD & Schema.org knowledge graph setup',
+      'Crawler & llms.txt entity architecture',
+      'Clear product comparison and citation structure',
+    ],
+  },
+];
+
+const CARD_THEMES = {
+  'automation-hub': { cardColor: '#46388a', pillAccent: '#e8f858' },
+  vibe3d: { cardColor: '#b83c4c', pillAccent: '#fbbc04' },
+  databahn: { cardColor: '#0a7385', pillAccent: '#e8f858' },
+  ecavo: { cardColor: '#1c7c4d', pillAccent: '#e8f858' },
+  'ai-search': { cardColor: '#2347b8', pillAccent: '#e8f858' },
+};
+
 function CaseStudyModal({ project, onClose, onBook }) {
   const panelRef = useRef(null);
 
@@ -739,21 +788,29 @@ function CaseStudyModal({ project, onClose, onBook }) {
         </h3>
         <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
 
-        <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
-          <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-white/30" />
-              <span className="w-2 h-2 rounded-full bg-white/30" />
-              <span className="w-2 h-2 rounded-full bg-white/30" />
+        {project.image ? (
+          <div className="mt-6 rounded-[20px] bg-[#0e0f12] overflow-hidden">
+            <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-white/30" />
+                <span className="w-2 h-2 rounded-full bg-white/30" />
+                <span className="w-2 h-2 rounded-full bg-white/30" />
+              </div>
+              <span className="text-[14px] text-white/60">{project.url}</span>
             </div>
-            <span className="text-[14px] text-white/60">{project.url}</span>
+            <img
+              src={project.image}
+              alt={`${project.name} website screenshot`}
+              className="w-full aspect-[16/10] object-cover object-top"
+            />
           </div>
-          <img
-            src={project.image}
-            alt={`${project.name} website screenshot`}
-            className="w-full aspect-[16/10] object-cover object-top"
-          />
-        </div>
+        ) : (
+          <div className="mt-6 rounded-[20px] bg-[#0e0f12] p-5 flex items-center justify-center">
+            <div className="w-full max-w-[260px]">
+              <ServiceVisual id={project.visualId} />
+            </div>
+          </div>
+        )}
 
         <p className="mt-6 text-[16px] leading-relaxed text-white/80">{project.details}</p>
 
@@ -785,33 +842,6 @@ function CaseStudyModal({ project, onClose, onBook }) {
     </div>
   );
 }
-
-const WORK_STATS = [
-  {
-    target: 15,
-    suffix: '+',
-    label: 'Clients closed',
-    detail: 'Founders & growing teams launched cleanly from day one',
-    accent: '#4285f4',
-    Icon: Users,
-  },
-  {
-    target: 18,
-    suffix: '+',
-    label: 'Projects successfully delivered',
-    detail: 'Custom websites, AI workflows, search & stores shipped',
-    accent: '#989aff',
-    Icon: Rocket,
-  },
-  {
-    target: 100,
-    suffix: '%',
-    label: 'Direct client ownership',
-    detail: 'Code repositories, domains & accounts handed over to you',
-    accent: '#6fd19a',
-    Icon: ShieldCheck,
-  },
-];
 
 const DEMO_REVIEWS = [
   {
@@ -856,152 +886,305 @@ const DEMO_REVIEWS = [
   },
 ];
 
-function AnimatedStatValue({ target, suffix }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
-  const [val, setVal] = useState(target);
-  const animatedRef = useRef(false);
+export function Studio({ onBookService }) {
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.2 });
+  const [activeIdx, setActiveIdx] = useState(2); // Default center card: DataBahn
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [activeCase, setActiveCase] = useState(null);
+  const [spreadMode, setSpreadMode] = useState('desktop');
 
   useEffect(() => {
-    if (!inView || animatedRef.current) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVal(target);
-      animatedRef.current = true;
-      return undefined;
-    }
-    animatedRef.current = true;
-    const duration = 620;
-    const start = performance.now();
-    let rafId = 0;
-
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setVal(Math.round(target * eased));
-      if (t < 1) rafId = window.requestAnimationFrame(tick);
-      else setVal(target);
+    const syncViewport = () => {
+      const w = window.innerWidth;
+      if (w < 640) setSpreadMode('mobile');
+      else if (w < 1024) setSpreadMode('tablet');
+      else setSpreadMode('desktop');
     };
+    syncViewport();
+    window.addEventListener('resize', syncViewport, { passive: true });
+    return () => window.removeEventListener('resize', syncViewport);
+  }, []);
 
-    setVal(0);
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [inView, target]);
+  useEffect(() => {
+    if (!inView || paused || hovered || activeCase) return undefined;
+    const id = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % SHOWCASE_PROJECTS.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, [inView, paused, hovered, activeCase]);
+
+  const activeProject = SHOWCASE_PROJECTS[activeIdx];
+  const stepCard = (dir) => {
+    setActiveIdx((prev) => (prev + dir + SHOWCASE_PROJECTS.length) % SHOWCASE_PROJECTS.length);
+  };
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {val}
-      {suffix}
-    </span>
-  );
-}
-
-export function Studio({ onBookService }) {
-  const [activeCase, setActiveCase] = useState(null);
-
-  return (
-    <section id="work" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
+    <section ref={sectionRef} id="work" className="relative py-14 sm:py-20 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
-        <motion.div {...REVEAL_PROPS} className="grid lg:grid-cols-2 gap-8 items-end">
+        {/* Section Heading + Floating Cursor Collaboration Badges */}
+        <motion.div {...REVEAL_PROPS} className="relative max-w-3xl mx-auto text-center">
           <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">
             Selected Work
           </h2>
 
-          <div className="max-w-md lg:ml-auto">
-            <p className="text-[16px] leading-relaxed text-white/75">
-              Recent client launches delivered by Nebulyx across enterprise security data platforms, AI rendering software and consumer FMCG brands.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] font-medium">
-              <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors">
-                <span>About Us</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a href="#process" className="focus-ring inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
-                <span>How we ship</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
+          <p className="mt-4 mx-auto max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-white/75">
+            Recent client launches delivered by Nebulyx across enterprise security platforms, AI rendering software, consumer commerce, and automation systems.
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] font-medium">
+            <a href="/about/" className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors">
+              <span>About Us</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <a href="#process" className="focus-ring inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
+              <span>How we ship</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
+
+          {/* Floating Cursor Badge — Left (desktop only, safely inside outer margins) */}
+          <motion.div
+            aria-hidden="true"
+            animate={inView ? { y: [0, -7, 0], x: [0, 4, 0] } : { y: 0, x: 0 }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden lg:flex items-center gap-1.5 absolute -left-24 xl:-left-32 top-6 pointer-events-none select-none"
+          >
+            <span className="px-3.5 py-1.5 rounded-full bg-[#1c7c4d] text-white text-[14px] font-medium">
+              Live Build
+            </span>
+            <svg viewBox="0 0 20 20" className="w-4 h-4 -mt-4 -ml-0.5 text-[#3ab46c]" fill="currentColor">
+              <path d="M2 2l15 6.5-6.5 2-2 6.5z" />
+            </svg>
+          </motion.div>
+
+          {/* Floating Cursor Badge — Right (desktop only, safely inside outer margins) */}
+          <motion.div
+            aria-hidden="true"
+            animate={inView ? { y: [0, 6, 0], x: [0, -4, 0] } : { y: 0, x: 0 }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+            className="hidden lg:flex items-center gap-1.5 absolute -right-24 xl:-right-32 top-12 pointer-events-none select-none"
+          >
+            <svg viewBox="0 0 20 20" className="w-4 h-4 -mt-4 -mr-0.5 text-[#d95f6e]" fill="currentColor">
+              <path d="M18 2L3 8.5l6.5 2 2 6.5z" />
+            </svg>
+            <span className="px-3.5 py-1.5 rounded-full bg-[#b83c4c] text-white text-[14px] font-medium">
+              Full Ownership
+            </span>
+          </motion.div>
         </motion.div>
 
-        {/* Real Shipped Client Work Grid: DataBahn, Vibe3D, Ecavo (Nandi) */}
-        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SHIPPED_WORK.map((project) => (
-            <motion.article
-              key={project.id}
-              {...REVEAL_PROPS}
-              whileHover={{ y: -5, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
-              className="flow-surface min-w-0 p-5 sm:p-6 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="rounded-[20px] bg-[#0e0f12] overflow-hidden">
-                  <div className="px-3.5 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-white/30" />
-                      <span className="w-2 h-2 rounded-full bg-white/30" />
-                      <span className="w-2 h-2 rounded-full bg-white/30" />
-                    </div>
-                    <span className="text-[14px] text-white/55">{project.url}</span>
-                  </div>
-                  <div className="overflow-hidden">
-                    <img
-                      src={project.image}
-                      alt={`${project.name} website`}
-                      loading="lazy"
-                      className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                </div>
+        {/* Interactive Fanned Card Deck Stage */}
+        <div
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className="relative mt-10 sm:mt-14 h-[400px] sm:h-[435px] flex items-center justify-center overflow-hidden"
+        >
+          {/* Flanking Animated Vector Props matching reference illustration depth */}
+          <motion.div
+            aria-hidden="true"
+            animate={inView ? { y: [-5, 5, -5], rotate: [-12, -8, -12] } : { y: 0 }}
+            transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden lg:flex items-center gap-1.5 absolute left-10 top-10 z-20 pointer-events-none select-none"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-[#1E1F20] grid place-items-center text-[#989aff]">
+              <svg viewBox="0 0 28 28" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h4l9-5v14l-9-5H5z" fill="#4285f4" stroke="none" />
+                <path d="M5 12h4l9-5v14l-9-5H5z" />
+                <path d="M22 10.5c1 .9 1.5 2.1 1.5 3.5s-.5 2.6-1.5 3.5" />
+              </svg>
+            </div>
+            <span className="w-3.5 h-3.5 rounded-full bg-[#e8f858] -mt-6" />
+          </motion.div>
 
-                <h3 className="mt-5 font-display text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
-                  {project.name}
-                </h3>
-                <p className="mt-2 text-[16px] leading-relaxed text-white/75">
-                  {project.summary}
-                </p>
-              </div>
+          <motion.div
+            aria-hidden="true"
+            animate={inView ? { y: [5, -5, 5], rotate: [10, 14, 10] } : { y: 0 }}
+            transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+            className="hidden lg:flex items-center gap-1 absolute right-10 top-12 z-20 pointer-events-none select-none"
+          >
+            <div className="w-12 h-10 rounded-xl bg-[#4285f4] p-2 flex flex-col justify-between">
+              <span className="h-1.5 w-6 rounded-full bg-white/80" />
+              <span className="h-2.5 w-full rounded bg-[#141517]" />
+            </div>
+            <svg viewBox="0 0 18 18" className="w-4 h-4 text-white -ml-2 mt-6" fill="currentColor">
+              <path d="M2 2l13 5.5-5.5 1.8-1.8 5.5z" />
+            </svg>
+          </motion.div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[14px] text-[#989aff]">{project.category}</span>
-                <button
-                  type="button"
-                  onClick={() => setActiveCase(project)}
-                  className="focus-ring inline-flex items-center gap-1.5 text-[14px] font-medium text-white hover:text-[#989aff] transition-colors"
+          <div className="relative w-full h-full flex items-center justify-center">
+            {SHOWCASE_PROJECTS.map((project, idx) => {
+              const rawOffset = ((idx - activeIdx + SHOWCASE_PROJECTS.length + 2) % SHOWCASE_PROJECTS.length) - 2;
+              const absOff = Math.abs(rawOffset);
+              const isCenter = rawOffset === 0;
+              const theme = CARD_THEMES[project.id] || { cardColor: '#161718', pillAccent: '#e8f858' };
+
+              const xStep = spreadMode === 'mobile' ? 46 : spreadMode === 'tablet' ? 200 : 204;
+              const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 0;
+              const rot = spreadMode === 'mobile' ? rawOffset * 5.5 : rawOffset * 5.8;
+              const scale = isCenter ? 1.03 : absOff === 1 ? 0.94 : 0.87;
+              const hiddenDeckCard =
+                (spreadMode === 'mobile' && absOff > 1) ||
+                (spreadMode === 'tablet' && absOff > 1);
+              const hideSideHeaderOnMobile = spreadMode === 'mobile' && !isCenter;
+              const alignRight = rawOffset > 0;
+
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={false}
+                  animate={{
+                    x: rawOffset * xStep,
+                    y: yDrop,
+                    rotate: rot,
+                    scale,
+                    opacity: hiddenDeckCard ? 0 : 1,
+                    zIndex: isCenter ? 30 : absOff === 1 ? 20 : 10,
+                  }}
+                  whileHover={!hiddenDeckCard ? { y: yDrop - 8, scale: scale + 0.02 } : undefined}
+                  transition={{ type: 'spring', stiffness: 260, damping: 25, mass: 0.9 }}
+                  onClick={() => {
+                    if (isCenter) setActiveCase(project);
+                    else setActiveIdx(idx);
+                  }}
+                  style={{
+                    backgroundColor: theme.cardColor,
+                    pointerEvents: hiddenDeckCard ? 'none' : 'auto',
+                    visibility: hiddenDeckCard ? 'hidden' : 'visible',
+                  }}
+                  aria-hidden={hiddenDeckCard || undefined}
+                  className="absolute w-[256px] sm:w-[252px] lg:w-[266px] h-[360px] sm:h-[375px] lg:h-[385px] rounded-[28px] p-4 sm:p-5 flex flex-col justify-between cursor-pointer select-none"
                 >
-                  <span>Read the case study</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </motion.article>
-          ))}
+                  {/* Top Card Title & Domain */}
+                  <div
+                    aria-hidden={hideSideHeaderOnMobile || undefined}
+                    className={`min-w-0 transition-opacity duration-200 ${alignRight ? 'text-right' : 'text-left'} ${
+                      hideSideHeaderOnMobile ? 'opacity-0 invisible' : 'opacity-100 visible'
+                    }`}
+                  >
+                    <h3 className="font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em]">
+                      {project.name}
+                    </h3>
+                    <p className="mt-1 text-[14px] text-white/85 truncate">{project.url}</p>
+                  </div>
+
+                  {/* Card Framed Visual / Live Screenshot Window */}
+                  <div className="relative rounded-[20px] bg-[#0e0f12] overflow-hidden mt-3 flex-1 flex flex-col">
+                    <div className="px-3 py-2 bg-[#1E1F20] flex items-center justify-between gap-2 shrink-0">
+                      <div className="flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-white/30" />
+                        <span className="w-2 h-2 rounded-full bg-white/30" />
+                        <span className="w-2 h-2 rounded-full bg-white/30" />
+                      </div>
+                      <span className="text-[14px] text-white/60 truncate">{project.category.split(' · ')[0]}</span>
+                    </div>
+
+                    {project.image ? (
+                      <div className="flex-1 overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={`${project.name} website screenshot`}
+                          decoding="async"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex-1 p-2 flex items-center justify-center bg-[#0e0f12] overflow-hidden">
+                        <div className="w-[168px] sm:w-[180px]">
+                          <ServiceVisual id={project.visualId} />
+                        </div>
+                      </div>
+                    )}
+
+                    {isCenter && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveCase(project);
+                        }}
+                        aria-label={`Open ${project.name} case study`}
+                        className="focus-ring absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-white text-black text-[14px] font-medium hover:bg-[#f1f3f4] transition-transform active:scale-95"
+                      >
+                        <span>Case study</span>
+                        <span
+                          aria-hidden="true"
+                          className="w-6 h-6 rounded-full grid place-items-center text-black"
+                          style={{ backgroundColor: theme.pillAccent }}
+                        >
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Animated Work Done Metrics Banner */}
-        <motion.div
-          {...REVEAL_PROPS}
-          className="mt-6 rounded-[28px] bg-[#141517] p-6 sm:p-8 grid sm:grid-cols-3 gap-10 sm:gap-8"
-        >
-          {WORK_STATS.map((stat) => {
-            const StatIcon = stat.Icon;
-            return (
-              <div key={stat.label} className="min-w-0 flex flex-col justify-between gap-2">
-                <p className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-none tracking-[-0.03em]">
-                  <AnimatedStatValue target={stat.target} suffix={stat.suffix} />
-                </p>
-                <div className="mt-2 flex items-center gap-2.5">
-                  <span
-                    aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-[#1E1F20] grid place-items-center shrink-0"
-                    style={{ color: stat.accent }}
-                  >
-                    <StatIcon className="w-4 h-4" />
-                  </span>
-                  <span className="text-[16px] font-medium text-white">{stat.label}</span>
-                </div>
-                <p className="text-[14px] text-white/65 leading-snug">{stat.detail}</p>
-              </div>
-            );
-          })}
-        </motion.div>
+        {/* Interactive Deck Navigation Bar & Active Project Caption */}
+        <div className="mt-6 flex flex-col items-center gap-4 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#161718] p-1.5">
+            <button
+              type="button"
+              onClick={() => stepCard(-1)}
+              aria-label="Previous project"
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5 px-2">
+              {SHOWCASE_PROJECTS.map((project, idx) => {
+                const selected = idx === activeIdx;
+                const theme = CARD_THEMES[project.id] || { cardColor: '#ffffff' };
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    aria-label={`Focus ${project.name}`}
+                    className={`focus-ring h-2.5 rounded-full transition-all duration-300 ${
+                      selected ? 'w-7' : 'w-2.5 bg-white/25 hover:bg-white/45'
+                    }`}
+                    style={selected ? { backgroundColor: theme.cardColor === '#0a7385' ? '#32c5da' : theme.cardColor } : undefined}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? 'Play project showcase carousel' : 'Pause project showcase carousel'}
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+            >
+              {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => stepCard(1)}
+              aria-label="Next project"
+              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <p className="text-[16px] text-white/75 max-w-lg">
+            <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.{' '}
+            <button
+              type="button"
+              onClick={() => setActiveCase(activeProject)}
+              className="focus-ring text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
+            >
+              Read case study
+            </button>
+          </p>
+        </div>
       </div>
 
       <CaseStudyModal
@@ -1099,7 +1282,7 @@ export function Testimonials() {
               className="my-auto"
             >
               <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
-              <p className="font-display text-white text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
+              <p className="font-display text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
                 “{current.quote}”
               </p>
             </motion.blockquote>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 const BLUE = 'var(--sv-blue)';
 const DEEP = 'var(--sv-deep)';
@@ -14,11 +14,11 @@ function paint(fill, stroke, extra) {
 }
 
 function Mark({ x, y, s }) {
-  const w = Math.round(75 * s);
-  const h = Math.round(105 * s);
+  const scale = s * 0.72;
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <image href="/nebulyx-logo-transparent.png" width={w} height={h} />
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <rect x="6" y="6" width="60" height="84" rx="18" fill="#ffffff" />
+      <rect x="22" y="24" width="28" height="48" rx="14" fill="#161718" />
     </g>
   );
 }
@@ -105,21 +105,31 @@ function Tile({ x, y, children, className }) {
 
 function Automation() {
   const nodes = [
-    { x: 72, y: 112, path: 'M200 200C150 200 120 112 72 112', icon: (
-      <><rect x="0" y="4" width="24" height="17" rx="3" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 6l11 8 11-8" style={paint(null, BLUE, { strokeWidth: 2, strokeLinejoin: 'round' })} /></>
-    ) },
-    { x: 328, y: 112, path: 'M200 200C250 200 280 112 328 112', icon: (
-      <><rect x="1" y="1" width="22" height="22" rx="4" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 9h22M1 16h22M9 1v22" style={paint(null, SOFT, { strokeWidth: 2 })} /></>
-    ) },
-    { x: 60, y: 260, path: 'M200 200C140 200 110 260 60 260', icon: (
-      <path d="M2 4h20v13H10l-5 5v-5H2z" style={paint(SOFT, BLUE, { strokeWidth: 2, strokeLinejoin: 'round' })} />
-    ) },
-    { x: 340, y: 260, path: 'M200 200C260 200 290 260 340 260', icon: (
-      <><rect x="2" y="1" width="20" height="22" rx="3" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M7 8h10M7 13h10M7 18h6" style={paint(null, SOFT, { strokeWidth: 2, strokeLinecap: 'round' })} /></>
-    ) },
-    { x: 200, y: 64, path: 'M200 200V64', icon: (
-      <><rect x="1" y="3" width="22" height="20" rx="4" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 9h22M7 1v5M17 1v5" style={paint(null, BLUE, { strokeWidth: 2, strokeLinecap: 'round' })} /><rect x="6" y="13" width="5" height="5" rx="1" style={paint(SOFT)} /></>
-    ) },
+    {
+      x: 72, y: 112, path: 'M200 200C150 200 120 112 72 112', icon: (
+        <><rect x="0" y="4" width="24" height="17" rx="3" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 6l11 8 11-8" style={paint(null, BLUE, { strokeWidth: 2, strokeLinejoin: 'round' })} /></>
+      )
+    },
+    {
+      x: 328, y: 112, path: 'M200 200C250 200 280 112 328 112', icon: (
+        <><rect x="1" y="1" width="22" height="22" rx="4" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 9h22M1 16h22M9 1v22" style={paint(null, SOFT, { strokeWidth: 2 })} /></>
+      )
+    },
+    {
+      x: 60, y: 260, path: 'M200 200C140 200 110 260 60 260', icon: (
+        <path d="M2 4h20v13H10l-5 5v-5H2z" style={paint(SOFT, BLUE, { strokeWidth: 2, strokeLinejoin: 'round' })} />
+      )
+    },
+    {
+      x: 340, y: 260, path: 'M200 200C260 200 290 260 340 260', icon: (
+        <><rect x="2" y="1" width="20" height="22" rx="3" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M7 8h10M7 13h10M7 18h6" style={paint(null, SOFT, { strokeWidth: 2, strokeLinecap: 'round' })} /></>
+      )
+    },
+    {
+      x: 200, y: 64, path: 'M200 200V64', icon: (
+        <><rect x="1" y="3" width="22" height="20" rx="4" style={paint(null, BLUE, { strokeWidth: 2 })} /><path d="M1 9h22M7 1v5M17 1v5" style={paint(null, BLUE, { strokeWidth: 2, strokeLinecap: 'round' })} /><rect x="6" y="13" width="5" height="5" rx="1" style={paint(SOFT)} /></>
+      )
+    },
   ];
   return (
     <svg viewBox="0 0 400 400" className="sv-svg" aria-hidden="true">
@@ -348,8 +358,23 @@ const VISUALS = {
 
 export default function ServiceVisual({ id }) {
   const Visual = VISUALS[id];
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        el.classList.toggle('sv-paused', !entries[0]?.isIntersecting);
+      },
+      { rootMargin: '60px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="service-visual">
+    <div ref={ref} className="service-visual">
       <Visual />
     </div>
   );

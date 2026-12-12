@@ -32,7 +32,7 @@ const STORY_MILESTONES = [
   {
     phase: 'Where we are today',
     accent: '#6fd19a',
-    text: 'With 15+ clients onboarded and shipped sprints across SaaS, security data, AI tools, and D2C brands, every project leaves with full code and account ownership in the client’s hands.',
+    text: 'Across shipped sprints spanning SaaS, security data, AI tools, and D2C brands, every project leaves with full code and account ownership in the client’s hands.',
   },
 ];
 
@@ -88,7 +88,7 @@ const FOUNDERS = [
 
 const STUDIO_DETAILS = [
   { label: 'Studio Base', value: 'Chandigarh, India · Remote sprints worldwide' },
-  { label: 'Delivery Track Record', value: '15+ clients closed & 18+ projects delivered (demo)' },
+  { label: 'Delivery Model', value: 'Senior engineering, AI automation & sprint handover' },
   { label: 'Response Commitment', value: 'Reply within 1 business day · Mon–Sat (demo)' },
   { label: 'Direct Desk', value: CONTACT.email },
   { label: 'Sprint Structure', value: 'Fixed timeline, written scope & weekly Friday previews' },
