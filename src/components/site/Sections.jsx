@@ -12,6 +12,8 @@ import {
   Play,
   Sparkles,
   Check,
+  Volume2,
+  VolumeX,
   X,
   Star,
   Quote,
@@ -24,6 +26,8 @@ import MinimalAvatar from './MinimalAvatar';
 import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
+import { useTheme } from '../../utils/theme';
+import { playStudioTick } from '../../utils/studioSound';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
@@ -300,18 +304,90 @@ export function Welcome({ onBook }) {
   );
 }
 
+const SHOWREEL_CHAPTERS = [
+  { id: 'websites', label: 'Websites', seek: 2.25 },
+  { id: 'automations', label: 'Automations', seek: 4.85 },
+  { id: 'social', label: 'Social', seek: 7.45 },
+  { id: 'ai-search', label: 'AI Search', seek: 10.05 },
+  { id: 'stores', label: 'Stores', seek: 12.65 },
+];
+
 export function About() {
+  const { theme } = useTheme();
   const [reelOpen, setReelOpen] = useState(false);
-  const [activeSlide, setActiveSlide] = useState(0);
   const [reelPaused, setReelPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [videoTime, setVideoTime] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(15);
+  const videoRef = useRef(null);
+  const pendingSeekRef = useRef(null);
+
+  const videoSrc = theme === 'light' ? '/studio-preview-light.mp4' : '/studio-preview-dark.mp4';
+  const posterSrc = theme === 'light' ? '/studio-poster-light.png' : '/studio-poster-dark.png';
+
+  const startReelPlayback = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = isMuted;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        v.muted = true;
+        setIsMuted(true);
+        v.play().catch(() => {});
+      });
+    }
+  };
+
+  // Preserve current timestamp cleanly when switching Light/Dark theme mid-playback
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!reelOpen || !v) return;
+    pendingSeekRef.current = v.currentTime || videoTime;
+  }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!reelOpen || reelPaused) return undefined;
-    const id = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % SERVICES_DATA.length);
-    }, 4500);
-    return () => window.clearInterval(id);
-  }, [reelOpen, reelPaused]);
+    const v = videoRef.current;
+    if (!reelOpen || !v) return;
+    v.muted = isMuted;
+  }, [reelOpen, isMuted]);
+
+  const togglePlayPause = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (!isMuted) playStudioTick(920);
+    if (v.paused) {
+      setReelPaused(false);
+      startReelPlayback();
+    } else {
+      v.pause();
+      setReelPaused(true);
+    }
+  };
+
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) videoRef.current.muted = nextMuted;
+    if (!nextMuted) playStudioTick(1040);
+  };
+
+  const seekTo = (t) => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (!isMuted) playStudioTick(980);
+    const clamped = Math.max(0, Math.min(videoDuration || 15, t));
+    v.currentTime = clamped;
+    setVideoTime(clamped);
+    if (v.paused) {
+      setReelPaused(false);
+      startReelPlayback();
+    }
+  };
+
+  const activeChapterIdx = SHOWREEL_CHAPTERS.reduce((acc, ch, idx) => {
+    return videoTime >= ch.seek - 0.1 ? idx : acc;
+  }, -1);
 
   return (
     <section id="showcase" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
@@ -334,7 +410,9 @@ export function About() {
                   <button
                     type="button"
                     onClick={() => {
+                      playStudioTick(880);
                       setReelPaused(false);
+                      setVideoTime(0);
                       setReelOpen(true);
                     }}
                     aria-label="Preview Nebulyx studio systems"
@@ -346,91 +424,122 @@ export function About() {
 
                   <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
                     <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
-                    <span>Interactive studio core · Click to explore</span>
+                    <span>Interactive studio core · Click for reel & sound</span>
                   </span>
                 </div>
               </>
             ) : (
-              <div
-                onMouseEnter={() => setReelPaused(true)}
-                onMouseLeave={() => setReelPaused(false)}
-                className="h-full w-full p-5 sm:p-10 flex flex-col justify-between bg-white dark:bg-[#141517]"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {SERVICES_DATA.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setActiveSlide(idx)}
-                        className={`focus-ring px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
-                          activeSlide === idx
-                            ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
-                            : 'bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white'
-                        }`}
-                      >
-                        {item.shortTitle}
-                      </button>
-                    ))}
+              <div className="relative h-full w-full bg-[#f2f5fb] dark:bg-[#090a0e]">
+                <video
+                  ref={videoRef}
+                  src={videoSrc}
+                  poster={posterSrc}
+                  playsInline
+                  loop
+                  preload="auto"
+                  onClick={togglePlayPause}
+                  onLoadedData={(e) => {
+                    const v = e.currentTarget;
+                    if (Number.isFinite(v.duration) && v.duration > 0) {
+                      setVideoDuration(v.duration);
+                    }
+                    if (pendingSeekRef.current != null) {
+                      v.currentTime = pendingSeekRef.current;
+                      pendingSeekRef.current = null;
+                    }
+                    if (!reelPaused) startReelPlayback();
+                  }}
+                  onTimeUpdate={(e) => setVideoTime(e.currentTarget.currentTime)}
+                  aria-label="Nebulyx studio systems animated showreel"
+                  className="w-full h-full object-cover cursor-pointer"
+                />
+
+                {/* Top Minimal Floating Studio Controls */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 p-3 sm:p-5 flex items-center justify-between gap-3">
+                  <div className="pointer-events-auto hidden md:flex flex-wrap items-center gap-1 rounded-full bg-white/85 dark:bg-[#161718]/85 backdrop-blur-md p-1">
+                    {SHOWREEL_CHAPTERS.map((ch, idx) => {
+                      const active = activeChapterIdx === idx;
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          onClick={() => seekTo(ch.seek)}
+                          className={`focus-ring px-3 py-1 rounded-full text-[13px] font-medium transition-colors ${
+                            active
+                              ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
+                              : 'text-[#111318]/70 hover:text-[#111318] dark:text-white/75 dark:hover:text-white'
+                          }`}
+                        >
+                          {ch.label}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <div className="flex items-center gap-2">
+
+                  <div className="pointer-events-auto ml-auto flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setReelPaused((p) => !p)}
-                      aria-label={reelPaused ? 'Auto-cycle studio showcase' : 'Pause studio showcase'}
-                      className="btn-ghost h-9 w-9 p-0 text-[14px]"
+                      onClick={toggleMute}
+                      aria-label={isMuted ? 'Unmute studio audio' : 'Mute studio audio'}
+                      title={isMuted ? 'Unmute sound' : 'Mute sound'}
+                      className="focus-ring w-9 h-9 rounded-full bg-white/85 text-[#111318] hover:bg-white dark:bg-[#161718]/85 dark:text-white dark:hover:bg-[#232528] backdrop-blur-md grid place-items-center transition-colors"
+                    >
+                      {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={togglePlayPause}
+                      aria-label={reelPaused ? 'Play studio showreel' : 'Pause studio showreel'}
+                      className="focus-ring w-9 h-9 rounded-full bg-white/85 text-[#111318] hover:bg-white dark:bg-[#161718]/85 dark:text-white dark:hover:bg-[#232528] backdrop-blur-md grid place-items-center transition-colors"
                     >
                       {reelPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                     </button>
+
                     <button
                       type="button"
-                      onClick={() => setReelOpen(false)}
-                      className="btn-ghost h-9 px-4 text-[14px]"
+                      onClick={() => {
+                        videoRef.current?.pause();
+                        setReelPaused(false);
+                        setReelOpen(false);
+                      }}
+                      className="focus-ring h-9 px-3.5 rounded-full bg-white/85 text-[#111318] hover:bg-white dark:bg-[#161718]/85 dark:text-white dark:hover:bg-[#232528] backdrop-blur-md text-[13px] font-medium inline-flex items-center gap-1.5 transition-colors"
                     >
-                      Close showcase
+                      <X className="w-3.5 h-3.5" />
+                      <span>Close showcase</span>
                     </button>
                   </div>
                 </div>
 
-                <motion.div
-                  key={SERVICES_DATA[activeSlide].id}
-                  initial={{ opacity: 0.75, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: FLOW_EASE }}
-                  className="my-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-10 items-center py-4"
-                >
-                  <div className="min-w-0">
-                    <p className="inline-flex items-center gap-2 text-[14px] text-[#2b5cd9] dark:text-[#989aff] font-medium">
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 rounded-full ag-dot-live"
-                        style={{ backgroundColor: SERVICES_DATA[activeSlide].accentColor || '#989aff' }}
+                {/* Bottom Minimal Clickable Progress Scrubber */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-center gap-3">
+                  <div
+                    role="slider"
+                    tabIndex={0}
+                    aria-label="Studio showreel timeline"
+                    aria-valuemin={0}
+                    aria-valuemax={Math.round(videoDuration)}
+                    aria-valuenow={Math.round(videoTime)}
+                    onClick={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const ratio = (e.clientX - rect.left) / Math.max(1, rect.width);
+                      seekTo(ratio * (videoDuration || 15));
+                    }}
+                    className="pointer-events-auto flex-1 py-2 cursor-pointer group/scrub"
+                  >
+                    <div className="h-1 group-hover/scrub:h-1.5 transition-[height] rounded-full bg-[#111318]/15 dark:bg-white/20 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#1a73e8] dark:bg-[#4285f4]"
+                        style={{
+                          width: `${Math.min(100, (videoTime / Math.max(1, videoDuration)) * 100).toFixed(2)}%`,
+                        }}
                       />
-                      <span>{SERVICES_DATA[activeSlide].badge}</span>
-                    </p>
-                    <h3 className="mt-2 font-display text-[#111318] dark:text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em] inline-flex items-center gap-2 flex-wrap">
-                      <span>{SERVICES_DATA[activeSlide].title}</span>
-                      <span aria-hidden="true" className="ag-caret" />
-                    </h3>
-                    <p className="mt-3 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">
-                      {SERVICES_DATA[activeSlide].summary}
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {SERVICES_DATA[activeSlide].techStack.slice(0, 4).map((t) => (
-                        <span
-                          key={t}
-                          className="px-3.5 py-1.5 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]"
-                        >
-                          {t}
-                        </span>
-                      ))}
                     </div>
                   </div>
-
-                  <div className="hidden sm:block max-w-[270px] mx-auto w-full">
-                    <ServiceVisual id={SERVICES_DATA[activeSlide].id} />
-                  </div>
-                </motion.div>
+                  <span className="shrink-0 px-3 py-1 rounded-full bg-white/85 text-[#111318]/80 dark:bg-[#161718]/85 dark:text-white/80 backdrop-blur-md text-[12px] font-medium tabular-nums">
+                    {Math.min(Math.round(videoTime), Math.round(videoDuration))}s / {Math.round(videoDuration)}s
+                  </span>
+                </div>
               </div>
             )}
           </div>
