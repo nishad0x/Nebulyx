@@ -1078,7 +1078,7 @@ function FannedProjectCard({
   const theme = CARD_THEMES[project.id] || { cardColor: '#161718', pillAccent: '#e8f858' };
 
   const xStep = spreadMode === 'mobile' ? 46 : spreadMode === 'tablet' ? 200 : 206;
-  const yDrop = spreadMode === 'mobile' ? absOff * 18 : absOff === 1 ? 24 : absOff === 2 ? 64 : 84;
+  const yDrop = spreadMode === 'mobile' ? absOff * 16 : absOff === 1 ? 18 : absOff === 2 ? 48 : 68;
   const rot = spreadMode === 'mobile' ? rawOffset * 5.2 : rawOffset * 5.6;
   const rotY = spreadMode === 'mobile' ? 0 : rawOffset * -6.5;
   const scale = isCenter ? 1.04 : absOff === 1 ? 0.94 : absOff === 2 ? 0.87 : 0.8;
@@ -1370,7 +1370,7 @@ export function Studio({ onBookService }) {
             swipeStartX.current = null;
             if (Math.abs(dx) >= 44) stepCard(dx < 0 ? 1 : -1);
           }}
-          className="focus-ring relative mt-6 sm:mt-8 h-[390px] sm:h-[420px] flex items-center justify-center overflow-hidden rounded-[32px]"
+          className="focus-ring relative mt-6 sm:mt-8 h-[420px] sm:h-[460px] lg:h-[490px] flex items-center justify-center overflow-x-clip overflow-y-visible rounded-[32px]"
         >
           {/* Flanking Animated Vector Props matching reference illustration depth */}
           <motion.div

@@ -29,7 +29,7 @@ export default function SiteNav({ activeId, onBook }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-[#f7f8fb]/85 dark:bg-black/80 backdrop-blur-xl transition-colors duration-200">
-      <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 min-w-0">
+      <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 min-w-0">
         <a
           href="#overview"
           aria-label="Nebulyx home"
