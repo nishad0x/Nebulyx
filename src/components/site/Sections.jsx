@@ -326,14 +326,9 @@ export function About() {
         </motion.div>
 
         <motion.div {...REVEAL_PROPS} className="mt-10 sm:mt-12">
-          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-[#ebeff5] dark:bg-black overflow-hidden transition-colors duration-300">
+          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-[#eef2f8] dark:bg-[#0c0d10] overflow-hidden transition-colors duration-300">
             {!reelOpen ? (
               <>
-                <img
-                  src="/nebulyx-glass-effect.jpg"
-                  alt="Nebulyx frosted glass architecture studio visual"
-                  className="pointer-events-none hidden dark:block absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-screen"
-                />
                 <NebulyxParticleLogo />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-3">
                   <button
@@ -351,7 +346,7 @@ export function About() {
 
                   <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
                     <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
-                    <span>Hover to scatter · Click to explore</span>
+                    <span>Interactive studio core · Click to explore</span>
                   </span>
                 </div>
               </>
@@ -593,7 +588,7 @@ export function Process() {
                   type="button"
                   onClick={() => setActiveStep(i)}
                   onMouseEnter={() => setActiveStep(i)}
-                  className={`relative focus-ring w-full text-left px-6 py-5 rounded-2xl transition-transform duration-200 hover:translate-x-1 ${
+                  className={`relative isolate focus-ring w-full text-left px-6 py-5 rounded-2xl transition-transform duration-200 hover:translate-x-1 ${
                     active ? 'translate-x-1' : 'hover:bg-white/70 dark:hover:bg-[#0e0f11]'
                   }`}
                 >
@@ -601,11 +596,11 @@ export function Process() {
                     <motion.span
                       layoutId="process-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-white dark:bg-[#161718] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-white dark:bg-[#161718] z-0 pointer-events-none"
                       aria-hidden="true"
                     />
                   )}
-                  <div className="flex items-center justify-between gap-4">
+                  <div className="relative z-10 flex items-center justify-between gap-4">
                     <span
                       className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
                         active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
@@ -615,7 +610,7 @@ export function Process() {
                     </span>
                     <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
                   </div>
-                  <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
+                  <p className="relative z-10 mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                 </button>
               );
             })}
@@ -793,7 +788,7 @@ export function Work() {
                 <div
                   key={service.id}
                   onMouseEnter={() => setSelectedIdx(idx)}
-                  className={`relative rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
+                  className={`relative isolate rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
                     active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
@@ -801,14 +796,14 @@ export function Work() {
                     <motion.span
                       layoutId="workflow-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] z-0 pointer-events-none"
                       aria-hidden="true"
                     />
                   )}
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
-                    className="focus-ring text-left flex-1 min-w-0"
+                    className="relative z-10 focus-ring text-left flex-1 min-w-0"
                   >
                     <p
                       className={`font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
@@ -826,7 +821,7 @@ export function Work() {
 
                   <a
                     href={serviceHref(service)}
-                    className={`focus-ring shrink-0 rounded-full h-10 px-4 text-[14px] font-medium inline-flex items-center transition-colors ${
+                    className={`relative z-10 focus-ring shrink-0 rounded-full h-10 px-4 text-[14px] font-medium inline-flex items-center transition-colors ${
                       active
                         ? 'bg-[#111318] text-white hover:bg-[#252a36] dark:bg-white dark:text-black dark:hover:bg-[#e8eaed]'
                         : 'bg-[#e3e8f0] text-[#111318]/85 hover:text-[#111318] dark:bg-[#26282a] dark:text-white/85 dark:hover:text-white'
@@ -1744,7 +1739,7 @@ export function Testimonials() {
                   type="button"
                   onClick={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
                   onMouseEnter={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
-                  className={`relative focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
+                  className={`relative isolate focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
                     active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
@@ -1752,11 +1747,11 @@ export function Testimonials() {
                     <motion.span
                       layoutId="review-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] z-0 pointer-events-none"
                       aria-hidden="true"
                     />
                   )}
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="relative z-10 flex items-center gap-3.5 min-w-0">
                     <MinimalAvatar {...review.avatar} size={44} />
                     <div className="min-w-0">
                       <p className={`text-[16px] font-medium truncate ${active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/70 dark:text-white/70'}`}>
@@ -1766,7 +1761,7 @@ export function Testimonials() {
                     </div>
                   </div>
                   <ArrowRight
-                    className={`w-4 h-4 shrink-0 transition-all duration-200 ${
+                    className={`relative z-10 w-4 h-4 shrink-0 transition-all duration-200 ${
                       active ? 'text-[#111318] dark:text-white translate-x-0.5' : 'text-[#111318]/30 dark:text-white/30'
                     }`}
                   />

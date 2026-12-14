@@ -1,32 +1,21 @@
 import React, { useEffect, useRef } from 'react';
 
-// Interactive dot-particle sculpture of the authentic Nebulyx mark (/nebulyx-logo-transparent.png)
-// Inspired by the glowing rainbow dot-particle showcase on antigravity.google
-const DARK_STOPS = [
-  [251, 188, 4],   // Gold
-  [234, 67, 53],   // Coral
-  [186, 139, 252], // Violet
-  [66, 133, 244],  // Google Blue
-];
+// Minimal optical Studio Core centerpiece:
+// Layered harmonic wave ribbons + precision concentric dial + synchronized system nodes
+// surrounding the crisp Nebulyx emblem — designed symmetrically for Dark & Light modes.
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
 
-const LIGHT_STOPS = [
-  [227, 116, 0],   // Rich Gold Amber
-  [217, 48, 37],   // Deep Coral Red
-  [109, 74, 255],  // Deep Indigo Violet
-  [26, 115, 232],  // Google Cobalt Blue
-];
-
-function sampleSpectrum(t, stops) {
-  const clamped = Math.max(0, Math.min(1, t));
-  const scaled = clamped * (stops.length - 1);
-  const idx = Math.floor(scaled);
-  const next = Math.min(stops.length - 1, idx + 1);
-  const f = scaled - idx;
-  return [
-    Math.round(stops[idx][0] + (stops[next][0] - stops[idx][0]) * f),
-    Math.round(stops[idx][1] + (stops[next][1] - stops[idx][1]) * f),
-    Math.round(stops[idx][2] + (stops[next][2] - stops[idx][2]) * f),
-  ];
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
 }
 
 export default function NebulyxParticleLogo() {
@@ -45,71 +34,45 @@ export default function NebulyxParticleLogo() {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let particles = [];
-    const ambient = [];
-    const pointer = { x: -9999, y: -9999, active: false };
 
-    let seed = 8107;
-    const rand = () => {
-      seed = (seed * 16807) % 2147483647;
-      return (seed - 1) / 2147483646;
-    };
+    const pointer = { x: 0, y: 0, active: false };
+    const smooth = { x: 0, y: 0, strength: 0 };
 
-    for (let i = 0; i < 95; i++) {
-      ambient.push({
-        nx: rand(),
-        ny: rand(),
-        size: 1 + rand() * 1.4,
-        phase: rand() * Math.PI * 2,
-        speed: 0.25 + rand() * 0.4,
-        alpha: 0.14 + rand() * 0.25,
-        cIdx: Math.floor(rand() * DARK_STOPS.length),
-      });
-    }
+    // Pre-tint Nebulyx emblem cleanly for light & dark mode sharpness
+    let logoImg = null;
+    let lightLogoCanvas = null;
+    let darkLogoCanvas = null;
 
-    const buildParticles = (img) => {
-      const offW = 140;
-      const offH = 140;
-      const off = document.createElement('canvas');
-      off.width = offW;
-      off.height = offH;
-      const octx = off.getContext('2d');
+    const buildTintedLogos = (img) => {
+      const size = 192;
       const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
-      const drawH = offH * 0.84;
+      const drawH = size * 0.82;
       const drawW = drawH * aspect;
-      octx.drawImage(img, (offW - drawW) / 2, (offH - drawH) / 2, drawW, drawH);
+      const dx = (size - drawW) * 0.5;
+      const dy = (size - drawH) * 0.5;
 
-      const data = octx.getImageData(0, 0, offW, offH).data;
-      const nextParticles = [];
-      const step = 3;
+      const makeTinted = (fillColor) => {
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        octx.drawImage(img, dx, dy, drawW, drawH);
+        octx.globalCompositeOperation = 'source-in';
+        octx.fillStyle = fillColor;
+        octx.fillRect(0, 0, size, size);
+        return off;
+      };
 
-      for (let y = 0; y < offH; y += step) {
-        for (let x = 0; x < offW; x += step) {
-          const alpha = data[(y * offW + x) * 4 + 3];
-          if (alpha > 110) {
-            const nx = (x - offW * 0.5) / offW;
-            const ny = (y - offH * 0.5) / offH;
-            nextParticles.push({
-              nx,
-              ny,
-              dx: 0,
-              dy: 0,
-              vx: 0,
-              vy: 0,
-              r: 1.55 + rand() * 1.15,
-              phase: rand() * Math.PI * 2,
-              gradPos: (x / offW) * 0.55 + (y / offH) * 0.45,
-            });
-          }
-        }
-      }
-      particles = nextParticles;
+      lightLogoCanvas = makeTinted('#111318');
+      darkLogoCanvas = makeTinted('#ffffff');
     };
 
     const img = new Image();
     img.src = '/nebulyx-logo-transparent.png';
     img.onload = () => {
-      if (!cancelled) buildParticles(img);
+      if (cancelled) return;
+      logoImg = img;
+      buildTintedLogos(img);
     };
 
     const resize = () => {
@@ -126,10 +89,15 @@ export default function NebulyxParticleLogo() {
 
     const onMove = (e) => {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
+      const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+      pointer.x = Math.max(-1, Math.min(1, nx));
+      pointer.y = Math.max(-1, Math.min(1, ny));
       pointer.active =
-        pointer.x >= 0 && pointer.x <= rect.width && pointer.y >= 0 && pointer.y <= rect.height;
+        e.clientX >= rect.left &&
+        e.clientX <= rect.right &&
+        e.clientY >= rect.top &&
+        e.clientY <= rect.bottom;
     };
     const onLeave = () => {
       pointer.active = false;
@@ -137,68 +105,159 @@ export default function NebulyxParticleLogo() {
     canvas.addEventListener('mousemove', onMove, { passive: true });
     canvas.addEventListener('mouseleave', onLeave);
 
-    let t = 0;
+    const WAVES = [
+      { freq: 0.0052, speed: 0.85, amp: 20, phase: 0.0, dark: 'rgba(152, 154, 255, 0.22)', light: 'rgba(37, 99, 235, 0.20)' },
+      { freq: 0.0074, speed: -0.62, amp: 14, phase: 2.1, dark: 'rgba(66, 133, 244, 0.20)', light: 'rgba(79, 70, 229, 0.16)' },
+      { freq: 0.0041, speed: 0.45, amp: 24, phase: 4.2, dark: 'rgba(255, 255, 255, 0.09)', light: 'rgba(17, 19, 24, 0.07)' },
+    ];
+
+    const ORBIT_NODES = [
+      { ring: 0, speed: 0.48, angle0: 0.3, dark: [255, 255, 255], light: [17, 19, 24] },
+      { ring: 0, speed: 0.48, angle0: 0.3 + Math.PI, dark: [152, 154, 255], light: [79, 70, 229] },
+      { ring: 1, speed: -0.34, angle0: 1.4, dark: [66, 133, 244], light: [26, 115, 232] },
+      { ring: 2, speed: 0.22, angle0: 4.0, dark: [111, 209, 154], light: [13, 148, 136] },
+    ];
+
+    let t = 1.8;
+
     const render = (dt) => {
       if (!reduceMotion) t += dt;
       ctx.clearRect(0, 0, width, height);
-      const stops = isLight ? LIGHT_STOPS : DARK_STOPS;
 
-      // Ambient drifting stardust
-      for (let i = 0; i < ambient.length; i++) {
-        const a = ambient[i];
-        const ax = (a.nx + Math.sin(t * a.speed + a.phase) * 0.02) * width;
-        const ay = (a.ny + Math.cos(t * a.speed * 0.8 + a.phase) * 0.02) * height;
-        const c = stops[a.cIdx];
-        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(a.alpha * (isLight ? 1.25 : 1)).toFixed(3)})`;
+      if (pointer.active && !reduceMotion) {
+        smooth.x = lerp(smooth.x, pointer.x, 0.08);
+        smooth.y = lerp(smooth.y, pointer.y, 0.08);
+        smooth.strength = lerp(smooth.strength, 1, 0.08);
+      } else {
+        smooth.x = lerp(smooth.x, 0, 0.05);
+        smooth.y = lerp(smooth.y, 0, 0.05);
+        smooth.strength = lerp(smooth.strength, 0, 0.05);
+      }
+
+      const cx = width * 0.5 + smooth.x * 10;
+      const cy = height * 0.46 + smooth.y * 8;
+      const minDim = Math.min(width, height);
+
+      // 1. Subtle horizontal harmonic wave ribbons (dissolve softly at card edges)
+      const waveSegs = 80;
+      for (let w = 0; w < WAVES.length; w++) {
+        const wave = WAVES[w];
+        ctx.strokeStyle = isLight ? wave.light : wave.dark;
+        ctx.lineWidth = w === 0 ? 1.5 : 1.1;
         ctx.beginPath();
-        ctx.arc(ax, ay, a.size, 0, Math.PI * 2);
+        for (let s = 0; s <= waveSegs; s++) {
+          const u = s / waveSegs;
+          const x = u * width;
+          const env = Math.sin(u * Math.PI); // feather to zero at left & right bounds
+          const ptrLift = smooth.y * 14 * Math.exp(-Math.pow((u - (0.5 + smooth.x * 0.4)) * 3.2, 2));
+          const y =
+            cy +
+            Math.sin(x * wave.freq + t * wave.speed + wave.phase) * wave.amp * env +
+            ptrLift * env;
+          if (s === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // 2. Three calibrated optical precision rings (kept well inside card boundaries)
+      const radii = [minDim * 0.19, minDim * 0.28, minDim * 0.37];
+      for (let i = 0; i < radii.length; i++) {
+        const rad = radii[i];
+        ctx.strokeStyle = isLight
+          ? `rgba(17, 19, 24, ${(0.09 - i * 0.018).toFixed(3)})`
+          : `rgba(255, 255, 255, ${(0.11 - i * 0.022).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Rotating hairline dial segments on middle & outer ring
+        if (i > 0) {
+          const arcRot = t * (i === 1 ? -0.18 : 0.12) + i * 1.1;
+          ctx.strokeStyle = isLight
+            ? `rgba(26, 115, 232, ${(0.28 - i * 0.05).toFixed(2)})`
+            : `rgba(152, 154, 255, ${(0.34 - i * 0.06).toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, arcRot, arcRot + 0.55);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, arcRot + Math.PI, arcRot + Math.PI + 0.4);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Synchronized orbital satellite nodes with sleek fading trails
+      for (let i = 0; i < ORBIT_NODES.length; i++) {
+        const n = ORBIT_NODES[i];
+        const rad = radii[n.ring];
+        const angle = n.angle0 + t * n.speed;
+        const [r, g, b] = isLight ? n.light : n.dark;
+
+        // Trailing fade tail
+        const trailLen = 0.42;
+        const trailSteps = 10;
+        const dir = n.speed >= 0 ? -1 : 1;
+        for (let s = 0; s < trailSteps; s++) {
+          const u0 = s / trailSteps;
+          const u1 = (s + 1) / trailSteps;
+          const a0 = angle + dir * trailLen * (1 - u0);
+          const a1 = angle + dir * trailLen * (1 - u1);
+          const alpha = Math.pow(u1, 1.8) * 0.45;
+          ctx.strokeStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, a0, a1, dir > 0);
+          ctx.stroke();
+        }
+
+        // Crisp carrier bead
+        const nx = cx + Math.cos(angle) * rad;
+        const ny = cy + Math.sin(angle) * rad;
+        ctx.fillStyle = `rgba(${r},${g},${b},${isLight ? 0.12 : 0.2})`;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 7.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      const cx = width * 0.56;
-      const cy = height * 0.5;
-      const scale = Math.min(width, height) * 0.92;
+      // 4. Breathing Centerpiece Squircle Medallion + Crisp Nebulyx Emblem
+      const breathe = reduceMotion ? 1 : 1 + Math.sin(t * 1.5) * 0.022;
+      const tileSize = Math.max(54, Math.min(98, minDim * 0.21)) * breathe;
+      const half = tileSize * 0.5;
+      const cornerR = tileSize * 0.28;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        const floatX = reduceMotion ? 0 : Math.sin(t * 1.4 + p.phase) * 2.2;
-        const floatY = reduceMotion ? 0 : Math.cos(t * 1.15 + p.phase) * 2.2;
+      // Quiet translucent halo beneath core tile
+      ctx.fillStyle = isLight ? 'rgba(26, 115, 232, 0.06)' : 'rgba(152, 154, 255, 0.08)';
+      drawRoundedRectPath(ctx, cx - half - 9, cy - half - 9, tileSize + 18, tileSize + 18, cornerR + 7);
+      ctx.fill();
 
-        const homeX = cx + p.nx * scale + floatX;
-        const homeY = cy + p.ny * scale + floatY;
+      // Core tonal squircle tile
+      ctx.fillStyle = isLight ? '#ffffff' : '#16171a';
+      drawRoundedRectPath(ctx, cx - half, cy - half, tileSize, tileSize, cornerR);
+      ctx.fill();
 
-        if (pointer.active && !reduceMotion) {
-          const px = homeX + p.dx;
-          const py = homeY + p.dy;
-          const pdx = px - pointer.x;
-          const pdy = py - pointer.y;
-          const dist = Math.hypot(pdx, pdy);
-          if (dist < 110 && dist > 0.5) {
-            const force = (1 - dist / 110) * 18;
-            p.vx += (pdx / dist) * force * dt * 16;
-            p.vy += (pdy / dist) * force * dt * 16;
-          }
-        }
+      // Subtle inner precision hairline
+      ctx.strokeStyle = isLight ? 'rgba(17, 19, 24, 0.09)' : 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 1;
+      drawRoundedRectPath(ctx, cx - half + 0.5, cy - half + 0.5, tileSize - 1, tileSize - 1, cornerR);
+      ctx.stroke();
 
-        // Spring recover + damping
-        p.vx += -p.dx * 14 * dt;
-        p.vy += -p.dy * 14 * dt;
-        p.vx *= Math.pow(0.06, dt);
-        p.vy *= Math.pow(0.06, dt);
-        p.dx += p.vx * dt * 14;
-        p.dy += p.vy * dt * 14;
-
-        const drawX = homeX + p.dx;
-        const drawY = homeY + p.dy;
-
-        const shift = (p.gradPos + (reduceMotion ? 0 : Math.sin(t * 0.55) * 0.12)) % 1;
-        const [r, g, b] = sampleSpectrum(shift, stops);
-        const pulse = reduceMotion ? 0.85 : 0.72 + 0.28 * Math.sin(t * 2 + p.phase);
-
-        ctx.fillStyle = `rgba(${r},${g},${b},${pulse.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, p.r, 0, Math.PI * 2);
-        ctx.fill();
+      // Draw razor-sharp pre-tinted Nebulyx emblem
+      const markCanvas = isLight ? lightLogoCanvas : darkLogoCanvas;
+      if (markCanvas) {
+        const markSize = tileSize * 0.62;
+        ctx.drawImage(markCanvas, cx - markSize * 0.5, cy - markSize * 0.5, markSize, markSize);
+      } else if (logoImg) {
+        const markSize = tileSize * 0.62;
+        ctx.drawImage(logoImg, cx - markSize * 0.5, cy - markSize * 0.5, markSize, markSize);
       }
     };
 
@@ -236,7 +295,7 @@ export default function NebulyxParticleLogo() {
   return (
     <canvas
       ref={canvasRef}
-      aria-label="Nebulyx glowing particle emblem showcase"
+      aria-label="Nebulyx connected studio systems showcase"
       className="w-full h-full block cursor-crosshair"
     />
   );
