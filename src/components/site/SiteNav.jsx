@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, VolumeX, X } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { NebulyxLogo } from './Brand';
 import ThemeToggle from './ThemeToggle';
+import { isAmbientPlaying, playStudioTick, subscribeAmbientAudio, toggleAmbientAudio } from '../../utils/studioSound';
 
 // Centered Google Flow pill navigation ordered top-to-bottom + dedicated About Us route
 const NAV_LINKS = [
@@ -12,10 +14,53 @@ const NAV_LINKS = [
   { label: 'About Us', href: '/about/', id: 'about' },
 ];
 
+function AmbientSoundToggle() {
+  const [playing, setPlaying] = useState(() => isAmbientPlaying());
+
+  useEffect(() => subscribeAmbientAudio(setPlaying), []);
+
+  return (
+    <button
+      type="button"
+      onClick={() => toggleAmbientAudio()}
+      aria-label={playing ? 'Mute studio ambient score' : 'Play studio ambient score'}
+      aria-pressed={playing}
+      title={playing ? 'Mute ambient score' : 'Play ambient score'}
+      data-sound-toggle
+      className="focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:bg-[#dfe5ef] hover:text-[#111318] dark:bg-[#161718] dark:text-white/80 dark:hover:bg-[#232528] dark:hover:text-white grid place-items-center transition-colors shrink-0"
+    >
+      {playing ? (
+        <span aria-hidden="true" className="inline-flex items-end gap-[2.5px] h-3.5">
+          {[0, 1, 2].map((bar) => (
+            <motion.span
+              key={bar}
+              animate={{ scaleY: [0.35, 1, 0.45, 0.9, 0.35] }}
+              transition={{
+                duration: 1.15 + bar * 0.18,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: bar * 0.15,
+              }}
+              className="w-[2.5px] h-3.5 origin-bottom rounded-full bg-[#1a73e8] dark:bg-[#989aff]"
+            />
+          ))}
+        </span>
+      ) : (
+        <VolumeX className="w-4 h-4" />
+      )}
+    </button>
+  );
+}
+
 export default function SiteNav({ activeId, onBook }) {
   const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
   const currentId = activeId || 'overview';
-  const navClick = () => setOpen(false);
+  const navClick = () => {
+    setOpen(false);
+    if (isAmbientPlaying()) playStudioTick(940, 0.025);
+  };
 
   // Map intermediate sections cleanly to their parent pill
   const resolvedActiveId =
@@ -62,8 +107,9 @@ export default function SiteNav({ activeId, onBook }) {
           })}
         </nav>
 
-        {/* Right: Minimal Theme Switcher + Primary Action CTA */}
+        {/* Right: Minimal Sound & Theme Switchers + Primary Action CTA */}
         <div className="flex justify-self-end items-center gap-2 shrink-0">
+          <AmbientSoundToggle />
           <ThemeToggle />
 
           <button
@@ -123,6 +169,13 @@ export default function SiteNav({ activeId, onBook }) {
           </div>
         </div>
       )}
+
+      {/* Subtle architectural scroll progress line */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="pointer-events-none h-[2px] w-full origin-left bg-[#1a73e8] dark:bg-[#989aff] opacity-75"
+      />
     </header>
   );
 }

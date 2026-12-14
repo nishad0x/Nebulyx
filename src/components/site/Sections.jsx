@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,10 +35,31 @@ import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
 import { useTheme } from '../../utils/theme';
-import { playStudioTick } from '../../utils/studioSound';
+import { duckAmbientForVideo, playHoverCue, playStudioTick } from '../../utils/studioSound';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
+
+/**
+ * Architectural split-mask headline reveal (descender-safe padding).
+ */
+export function MaskHeadline({ children, className = '', delay = 0 }) {
+  return (
+    <h2 className={className}>
+      <span className="inline-block overflow-hidden align-top pb-[0.08em] -mb-[0.08em]">
+        <motion.span
+          className="inline-block"
+          initial={{ y: '100%', opacity: 0.15 }}
+          whileInView={{ y: '0%', opacity: 1 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.62, delay, ease: FLOW_EASE }}
+        >
+          {children}
+        </motion.span>
+      </span>
+    </h2>
+  );
+}
 
 /**
  * Minimal 3-stroke curved spark drawing motif inspired by clip reveal accents.
@@ -253,9 +282,14 @@ export function Welcome({ onBook }) {
       <AntigravityBackdrop paused={motionPaused} />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h1 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]">
+        <motion.h1
+          initial={{ opacity: 1, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55, ease: FLOW_EASE }}
+          className="font-display font-medium text-[#111318] dark:text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]"
+        >
           Nebulyx
-        </h1>
+        </motion.h1>
 
         <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal">
           Your launch studio for fast websites, AI automations, social growth and AI search visibility.
@@ -305,17 +339,25 @@ export function Welcome({ onBook }) {
 }
 
 const SHOWREEL_CHAPTERS = [
-  { id: 'websites', label: 'Websites', seek: 2.25 },
-  { id: 'automations', label: 'Automations', seek: 4.85 },
-  { id: 'social', label: 'Social', seek: 7.45 },
-  { id: 'ai-search', label: 'AI Search', seek: 10.05 },
-  { id: 'stores', label: 'Stores', seek: 12.65 },
+  { id: 'websites', label: 'Websites', seek: 2.85 },
+  { id: 'automations', label: 'Automations', seek: 5.55 },
+  { id: 'social', label: 'Social', seek: 8.15 },
+  { id: 'ai-search', label: 'AI Search', seek: 10.85 },
+  { id: 'stores', label: 'Stores', seek: 13.05 },
 ];
 
 export function About() {
   const { theme } = useTheme();
+  const showcaseRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: showcaseRef,
+    offset: ['start end', 'center center'],
+  });
+  const showcaseScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
+  const showcaseY = useTransform(scrollYProgress, [0, 1], [24, 0]);
   const [reelOpen, setReelOpen] = useState(false);
   const [reelPaused, setReelPaused] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [videoTime, setVideoTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(15);
@@ -324,6 +366,11 @@ export function About() {
 
   const videoSrc = theme === 'light' ? '/studio-preview-light.mp4' : '/studio-preview-dark.mp4';
   const posterSrc = theme === 'light' ? '/studio-poster-light.png' : '/studio-poster-dark.png';
+
+  useEffect(() => {
+    duckAmbientForVideo(reelOpen && !reelPaused && !isMuted);
+    return () => duckAmbientForVideo(false);
+  }, [reelOpen, reelPaused, isMuted]);
 
   const startReelPlayback = () => {
     const v = videoRef.current;
@@ -344,6 +391,7 @@ export function About() {
     const v = videoRef.current;
     if (!reelOpen || !v) return;
     pendingSeekRef.current = v.currentTime || videoTime;
+    setVideoReady(false);
   }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -390,18 +438,18 @@ export function About() {
   }, -1);
 
   return (
-    <section id="showcase" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
+    <section ref={showcaseRef} id="showcase" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Unlock your best launch work
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Five vendors mean five handovers. Nebulyx puts design, code, AI automations and growth inside one focused studio.
           </p>
         </motion.div>
 
-        <motion.div {...REVEAL_PROPS} className="mt-10 sm:mt-12">
+        <motion.div style={{ scale: showcaseScale, y: showcaseY }} className="mt-10 sm:mt-12 will-change-transform">
           <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-[#eef2f8] dark:bg-[#0c0d10] overflow-hidden transition-colors duration-300">
             {!reelOpen ? (
               <>
@@ -412,6 +460,7 @@ export function About() {
                     onClick={() => {
                       playStudioTick(880);
                       setReelPaused(false);
+                      setVideoReady(false);
                       setVideoTime(0);
                       setReelOpen(true);
                     }}
@@ -430,15 +479,22 @@ export function About() {
               </>
             ) : (
               <div className="relative h-full w-full bg-[#f2f5fb] dark:bg-[#090a0e]">
+                {!videoReady && (
+                  <img
+                    src={posterSrc}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
                 <video
                   ref={videoRef}
                   src={videoSrc}
-                  poster={posterSrc}
                   playsInline
                   loop
                   preload="auto"
                   onClick={togglePlayPause}
-                  onLoadedData={(e) => {
+                  onLoadedMetadata={(e) => {
                     const v = e.currentTarget;
                     if (Number.isFinite(v.duration) && v.duration > 0) {
                       setVideoDuration(v.duration);
@@ -447,15 +503,24 @@ export function About() {
                       v.currentTime = pendingSeekRef.current;
                       pendingSeekRef.current = null;
                     }
-                    if (!reelPaused) startReelPlayback();
+                  }}
+                  onCanPlay={() => setVideoReady(true)}
+                  onSeeked={() => setVideoReady(true)}
+                  onLoadedData={(e) => {
+                    const v = e.currentTarget;
+                    if (Number.isFinite(v.duration) && v.duration > 0) {
+                      setVideoDuration(v.duration);
+                    }
+                    setVideoReady(true);
+                    if (!reelPaused && v.paused) startReelPlayback();
                   }}
                   onTimeUpdate={(e) => setVideoTime(e.currentTarget.currentTime)}
                   aria-label="Nebulyx studio systems animated showreel"
-                  className="w-full h-full object-cover cursor-pointer"
+                  className="relative z-0 w-full h-full object-cover cursor-pointer"
                 />
 
                 {/* Top Minimal Floating Studio Controls */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 p-3 sm:p-5 flex items-center justify-between gap-3">
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-20 p-3 sm:p-5 flex items-center justify-between gap-3">
                   <div className="pointer-events-auto hidden md:flex flex-wrap items-center gap-1 rounded-full bg-white/85 dark:bg-[#161718]/85 backdrop-blur-md p-1">
                     {SHOWREEL_CHAPTERS.map((ch, idx) => {
                       const active = activeChapterIdx === idx;
@@ -512,7 +577,7 @@ export function About() {
                 </div>
 
                 {/* Bottom Minimal Clickable Progress Scrubber */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-center gap-3">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 flex items-center gap-3">
                   <div
                     role="slider"
                     tabIndex={0}
@@ -572,10 +637,10 @@ export function Services({ onBookService }) {
 
       <div className="relative z-10 max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Five launch disciplines
             <SparkAccent color="#4285f4" />
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Built to stand alone or ship together inside one fixed-scope sprint.
           </p>
@@ -609,15 +674,51 @@ export function Services({ onBookService }) {
 }
 
 function DisciplineCard({ service, onHover, onBook }) {
+  const cardRef = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const spotX = useMotionValue(-160);
+  const spotY = useMotionValue(-160);
+  const smoothX = useSpring(spotX, { stiffness: 220, damping: 28 });
+  const smoothY = useSpring(spotY, { stiffness: 220, damping: 28 });
+
+  const handlePointerMove = (e) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    spotX.set(e.clientX - rect.left - 112);
+    spotY.set(e.clientY - rect.top - 112);
+  };
+
   return (
     <motion.article
+      ref={cardRef}
       {...REVEAL_PROPS}
       whileHover={{ y: -6, transition: { type: 'spring', stiffness: 300, damping: 24 } }}
-      onMouseEnter={onHover}
+      onPointerMove={handlePointerMove}
+      onMouseEnter={() => {
+        setHovered(true);
+        onHover?.();
+        playHoverCue(920);
+      }}
+      onMouseLeave={() => setHovered(false)}
       onFocus={onHover}
-      className="flow-surface min-w-0 p-6 sm:p-8 flex flex-col justify-between group"
+      className="flow-surface relative overflow-hidden min-w-0 p-6 sm:p-8 flex flex-col justify-between group"
     >
-      <div>
+      {/* Interactive Mouse-Reveal Optical Spotlight (Flat solid + Gaussian blur, zero CSS gradients) */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: smoothX,
+          y: smoothY,
+          backgroundColor: service.accentColor || '#4285f4',
+          filter: 'blur(52px)',
+        }}
+        animate={{ opacity: hovered ? 0.13 : 0 }}
+        transition={{ duration: 0.28, ease: 'easeOut' }}
+        className="pointer-events-none absolute top-0 left-0 w-56 h-56 rounded-full z-0 will-change-transform"
+      />
+
+      <div className="relative z-10">
         <div className="flex items-center justify-between gap-2 mb-5">
           <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
             <span
@@ -642,7 +743,7 @@ function DisciplineCard({ service, onHover, onBook }) {
         </p>
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center gap-3">
+      <div className="relative z-10 mt-7 flex flex-wrap items-center gap-3">
         <button type="button" onClick={onBook} className="btn-primary h-10 px-5 text-[14px]">
           Scope this sprint
         </button>
@@ -674,9 +775,9 @@ export function Process() {
     <section id="process" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             How a launch ships
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Four predictable stages with written scope and weekly working builds from call to handover.
           </p>
@@ -823,9 +924,9 @@ export function Work() {
     <section id="tools" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Workflows tailored to your stack
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-2xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             From React storefronts and n8n automations to structured Schema.org for AI assistants, everything works together cleanly.
           </p>
@@ -1397,9 +1498,9 @@ export function Studio({ onBookService }) {
       <div className="max-w-[1200px] mx-auto">
         {/* Section Heading + Floating Cursor Collaboration Badges */}
         <motion.div {...REVEAL_PROPS} className="relative max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Selected Work
-          </h2>
+          </MaskHeadline>
 
           <p className="mt-4 mx-auto max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Live client sites and open-source AI & transit platforms built by Nebulyx.
@@ -1698,10 +1799,10 @@ export function Testimonials() {
     <section ref={sectionRef} id="reviews" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Trusted by launching teams
             <SparkAccent color="#6fd19a" />
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Demo client feedback highlighting web performance, automated workflows, and sprint ownership.
           </p>
@@ -1889,9 +1990,9 @@ export function Contact({ onBook }) {
     <footer className="relative py-16 sm:py-20 px-5 sm:px-8 bg-[#f7f8fb] dark:bg-black overflow-x-clip transition-colors duration-300">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center pb-16 sm:pb-20">
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Tell us what you want to build
-          </h2>
+          </MaskHeadline>
           <p className="mt-4 mx-auto max-w-lg text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             You get a written scope, fixed timeline and full account ownership after a short scoping call.
           </p>

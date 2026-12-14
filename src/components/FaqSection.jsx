@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { FAQS } from '../data/faqs';
 import { CONTACT } from '../data/contact';
-import { SparkAccent } from './site/Sections';
+import { MaskHeadline, SparkAccent } from './site/Sections';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 
@@ -20,10 +20,10 @@ export default function FaqSection() {
           transition={{ duration: 0.5, ease: FLOW_EASE }}
           className="lg:sticky lg:top-24"
         >
-          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Questions?
             <SparkAccent color="#4285f4" />
-          </h2>
+          </MaskHeadline>
 
           <p className="mt-4 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75 max-w-sm">
             Clear answers on sprint timing, pricing structure, and full repository ownership before anything begins.
