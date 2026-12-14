@@ -6,6 +6,7 @@ import { CONTACT } from '../../data/contact';
 import { SocialIconRow } from './SocialLinks';
 import MinimalAvatar from './MinimalAvatar';
 import ServiceVisual from './ServiceVisual';
+import ThemeToggle from './ThemeToggle';
 import { servicePath } from './ServicePage';
 import { IO_SCRIPT, delay, BgShape, Check, StepIcon } from './labs';
 
@@ -130,25 +131,26 @@ export default function AboutPage({ onBook }) {
       <header data-header data-surface="dark" className="sp-header">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-[68px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
           <a href="/" aria-label="Nebulyx home" className="focus-ring justify-self-start"><NebulyxLogo /></a>
-          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-0.5 rounded-full bg-[#161718] p-1 text-[14px]">
-            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Services</a>
-            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Process</a>
-            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Work</a>
-            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>FAQ</a>
-            <a href={ABOUT_PATH} aria-current="page" className={`${navLink} px-3.5 py-1.5 rounded-full bg-white/[0.14] text-white`}>About Us</a>
+          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-0.5 rounded-full bg-[#ebeff5] dark:bg-[#161718] p-1 text-[14px] transition-colors">
+            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Services</a>
+            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Process</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>FAQ</a>
+            <a href={ABOUT_PATH} aria-current="page" className={`${navLink} px-3.5 py-1.5 rounded-full bg-white text-[#111318] dark:bg-white/[0.14] dark:text-white`}>About Us</a>
           </nav>
-          <div className="flex justify-self-end items-center gap-2.5">
+          <div className="flex justify-self-end items-center gap-2">
+            <ThemeToggle />
             <a href="/?book=" onClick={handleBookClick} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
             <details className="md:hidden relative">
-              <summary className="list-none cursor-pointer focus-ring px-3.5 py-2 rounded-full bg-[#161718] text-[14px] text-white font-medium select-none">
+              <summary className="list-none cursor-pointer focus-ring px-3.5 py-2 rounded-full bg-[#ebeff5] dark:bg-[#161718] text-[14px] text-[#111318] dark:text-white font-medium select-none">
                 Menu
               </summary>
-              <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-[#161718] p-2 flex flex-col gap-1 z-50">
-                <a href="/#services" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Services</a>
-                <a href="/#process" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Process</a>
-                <a href="/#work" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Work</a>
-                <a href="/#faq" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">FAQ</a>
-                <a href="/" className="px-3.5 py-2 rounded-xl text-[14px] text-white/80 hover:bg-white/[0.06] hover:text-white">Home</a>
+              <div className="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#161718] p-2 flex flex-col gap-1 z-50 shadow-[0_18px_48px_rgba(17,19,24,0.12)] dark:shadow-none">
+                <a href="/#services" className="px-3.5 py-2 rounded-xl text-[14px] text-[#111318]/80 hover:bg-[#ebeff5] hover:text-[#111318] dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white">Services</a>
+                <a href="/#process" className="px-3.5 py-2 rounded-xl text-[14px] text-[#111318]/80 hover:bg-[#ebeff5] hover:text-[#111318] dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white">Process</a>
+                <a href="/#work" className="px-3.5 py-2 rounded-xl text-[14px] text-[#111318]/80 hover:bg-[#ebeff5] hover:text-[#111318] dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white">Work</a>
+                <a href="/#faq" className="px-3.5 py-2 rounded-xl text-[14px] text-[#111318]/80 hover:bg-[#ebeff5] hover:text-[#111318] dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white">FAQ</a>
+                <a href="/" className="px-3.5 py-2 rounded-xl text-[14px] text-[#111318]/80 hover:bg-[#ebeff5] hover:text-[#111318] dark:text-white/80 dark:hover:bg-white/[0.06] dark:hover:text-white">Home</a>
               </div>
             </details>
           </div>
@@ -160,14 +162,14 @@ export default function AboutPage({ onBook }) {
         <BgShape color="rgba(66,133,244,0.16)" style={{ '--s': '480px', left: '8%', top: '60px' }} d="0.2s" />
         <BgShape color="rgba(186,139,252,0.12)" style={{ '--s': '440px', right: '-40px', top: '40px' }} d="0.35s" />
         <section className="relative mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 sm:pt-24 pb-24 text-center">
-          <nav aria-label="Breadcrumb" className="text-[14px] text-white/55">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-[#111318]/55 dark:text-white/55">
             <ol className="flex flex-wrap justify-center gap-2">
-              <li><a href="/" className="focus-ring hover:text-white">Home</a> /</li>
-              <li aria-current="page" className="text-white/85">About Us</li>
+              <li><a href="/" className="focus-ring hover:text-[#111318] dark:hover:text-white">Home</a> /</li>
+              <li aria-current="page" className="text-[#111318]/85 dark:text-white/85">About Us</li>
             </ol>
           </nav>
-          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1.02] tracking-[-0.03em]">About Us</h1>
-          <p className="mt-6 mx-auto max-w-2xl text-[18px] leading-relaxed text-white/75">
+          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1.02] tracking-[-0.03em]">About Us</h1>
+          <p className="mt-6 mx-auto max-w-2xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Nebulyx is a founder-led studio based in {CONTACT.location}. We saw how fragmented launches slow teams down, so we combined web engineering, AI automation and growth inside one focused team.
           </p>
         </section>
@@ -179,10 +181,10 @@ export default function AboutPage({ onBook }) {
           <div className="mx-auto max-w-[1200px] grid lg:grid-cols-[0.9fr_1.1fr] gap-8 sm:gap-12 items-start">
             <div data-io>
               <h2 className={h2}>How Nebulyx started</h2>
-              <p className="mt-5 text-[18px] leading-relaxed text-white/80">
+              <p className="mt-5 text-[18px] leading-relaxed text-[#111318]/80 dark:text-white/80">
                 Before Nebulyx, we kept seeing the same real-world bottlenecks across early startups and scaling teams: brilliant products slowed down by five disconnected vendors, generic websites that failed to explain what the company built, and operational staff losing hours daily to manual copy-paste workflows.
               </p>
-              <p className="mt-4 text-[16px] leading-relaxed text-white/70">
+              <p className="mt-4 text-[16px] leading-relaxed text-[#111318]/70 dark:text-white/70">
                 So Sonu, S Hariharan and Nishad teamed up to run launches differently (demo story): one technical engineering partner, one client-relationship partner, and one operations lead working together in transparent fixed sprints — leaving every founder with software they fully own.
               </p>
             </div>
@@ -203,7 +205,7 @@ export default function AboutPage({ onBook }) {
                     />
                     <h3 className={`font-display text-[20px] font-medium ${ink}`}>{step.phase}</h3>
                   </div>
-                  <p className="mt-2.5 text-[16px] leading-relaxed text-white/75">{step.text}</p>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                 </div>
               ))}
             </div>
@@ -215,7 +217,7 @@ export default function AboutPage({ onBook }) {
           <div className="mx-auto max-w-[1200px]">
             <div className="max-w-2xl mx-auto text-center" data-io>
               <h2 className={h2}>Meet the founders</h2>
-              <p className="mt-4 text-[18px] leading-relaxed text-white/75">
+              <p className="mt-4 text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
                 One founder and two co-founders leading engineering, client partnerships and studio operations.
               </p>
             </div>
@@ -225,16 +227,16 @@ export default function AboutPage({ onBook }) {
                 <li key={f.name} className={`founder-card sp-card overflow-hidden flex flex-col ${f.tone}`} data-io style={delay(i, 0.1)}>
                   <div className="founder-band relative h-32">
                     <span aria-hidden="true" className="founder-aurora-clip"><span className="founder-aurora" /></span>
-                    <span className="absolute right-6 top-5 px-3 py-1 rounded-full bg-black/35 text-[14px] text-white/90">{f.role}</span>
+                    <span className="absolute right-6 top-5 px-3 py-1 rounded-full bg-white/85 text-[#111318] dark:bg-black/35 dark:text-white/90 text-[14px]">{f.role}</span>
                     <span className="founder-badge-wrap absolute left-7 -bottom-10">
                       <MinimalAvatar {...f.avatar} size={74} />
                     </span>
                   </div>
                   <div className="px-7 pt-14 pb-8 flex flex-col flex-1">
                     <p className={`font-display text-[24px] font-medium leading-tight ${ink}`}>{f.name}</p>
-                    <p className="mt-1 text-[14px] font-medium text-[#989aff]">{f.role} ({f.department})</p>
-                    <p className="mt-1 text-[14px] text-white/55">{f.meta}{f.alias ? ` · ${f.alias}` : ''}</p>
-                    <p className="mt-4 text-[16px] leading-relaxed text-white/75">{f.bio}</p>
+                    <p className="mt-1 text-[14px] font-medium text-[#2b5cd9] dark:text-[#989aff]">{f.role} ({f.department})</p>
+                    <p className="mt-1 text-[14px] text-[#111318]/55 dark:text-white/55">{f.meta}{f.alias ? ` · ${f.alias}` : ''}</p>
+                    <p className="mt-4 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{f.bio}</p>
 
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {f.leads.map((l) => (
@@ -242,7 +244,7 @@ export default function AboutPage({ onBook }) {
                       ))}
                     </ul>
 
-                    <p className="mt-4 text-[14px] text-white/60">{f.emailDemo}</p>
+                    <p className="mt-4 text-[14px] text-[#111318]/60 dark:text-white/60">{f.emailDemo}</p>
 
                     <div className="mt-auto pt-6 flex items-end justify-between gap-4">
                       {f.link ? <a href={f.link.href} className={`whitespace-nowrap text-[14px] ${link}`}>{f.link.label}</a> : <span />}
@@ -264,7 +266,7 @@ export default function AboutPage({ onBook }) {
               {PRINCIPLES.map(([title, text], i) => (
                 <li key={title} data-io style={delay(i, 0.06)}>
                   <p className={`flex items-start gap-3 font-display text-[20px] leading-snug ${ink}`}><Check /><span>{title}</span></p>
-                  <p className="mt-2.5 text-[16px] leading-relaxed text-white/75">{text}</p>
+                  <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{text}</p>
                 </li>
               ))}
             </ul>
@@ -282,8 +284,8 @@ export default function AboutPage({ onBook }) {
                   <li key={step.key} data-io style={delay(i, 0.14)}>
                     <StepIcon step={step} />
                     <p className={`mt-6 font-display text-[24px] font-medium ${ink}`}>{step.key}</p>
-                    <p className="mt-1 text-[16px] text-white/85">{step.line}</p>
-                    <p className="mt-2 text-[16px] leading-relaxed text-white/65">{step.text}</p>
+                    <p className="mt-1 text-[16px] text-[#111318]/85 dark:text-white/85">{step.line}</p>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/65 dark:text-white/65">{step.text}</p>
                   </li>
                 ))}
               </ol>
@@ -303,7 +305,7 @@ export default function AboutPage({ onBook }) {
                 <a key={s.id} href={servicePath(SERVICE_PAGES[s.id].slug)} className="sp-card focus-ring flex flex-col p-5" data-io style={delay(i, 0.08)}>
                   <div className="sp-mini"><ServiceVisual id={s.id} /></div>
                   <span className={`mt-5 block font-display text-[24px] leading-tight ${ink}`}>{s.title}</span>
-                  <span className="mt-2 block text-[16px] leading-snug text-white/75">{s.tagline}</span>
+                  <span className="mt-2 block text-[16px] leading-snug text-[#111318]/75 dark:text-white/75">{s.tagline}</span>
                 </a>
               ))}
             </div>
@@ -316,13 +318,13 @@ export default function AboutPage({ onBook }) {
             <div className="grid sm:grid-cols-2 gap-6">
               {STUDIO_DETAILS.map((item) => (
                 <div key={item.label}>
-                  <p className="text-[14px] text-[#989aff] font-medium">{item.label}</p>
+                  <p className="text-[14px] text-[#2b5cd9] dark:text-[#989aff] font-medium">{item.label}</p>
                   <p className={`mt-1 text-[16px] ${ink}`}>{item.value}</p>
                 </div>
               ))}
             </div>
             <div className="lg:text-right flex flex-col lg:items-end gap-4">
-              <p className="text-[16px] text-white/80">Connect with Nebulyx</p>
+              <p className="text-[16px] text-[#111318]/80 dark:text-white/80">Connect with Nebulyx</p>
               <SocialIconRow />
               <a href="/?book=" onClick={handleBookClick} className="sp-btn h-11 px-6 text-[14px]">Book a scoping call</a>
             </div>
@@ -332,7 +334,7 @@ export default function AboutPage({ onBook }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
           <a href="/privacy.html" className={footLink}>Privacy</a>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NebulyxLogo } from './Brand';
+import ThemeToggle from './ThemeToggle';
 
 // Centered Google Flow pill navigation ordered top-to-bottom + dedicated About Us route
 const NAV_LINKS = [
@@ -27,7 +28,7 @@ export default function SiteNav({ activeId, onBook }) {
       : currentId;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 bg-black/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 bg-[#f7f8fb]/85 dark:bg-black/80 backdrop-blur-xl transition-colors duration-200">
       <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 min-w-0">
         <a
           href="#overview"
@@ -40,7 +41,7 @@ export default function SiteNav({ activeId, onBook }) {
         {/* Centered Google Flow Downflow Pill Navigation */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex justify-self-center items-center gap-0.5 rounded-full bg-[#161718] p-1"
+          className="hidden lg:flex justify-self-center items-center gap-0.5 rounded-full bg-[#ebeff5] dark:bg-[#161718] p-1 transition-colors duration-200"
         >
           {NAV_LINKS.map((item) => {
             const isActive = Boolean(item.id && resolvedActiveId === item.id);
@@ -51,8 +52,8 @@ export default function SiteNav({ activeId, onBook }) {
                 aria-current={isActive ? 'location' : undefined}
                 className={`focus-ring px-4 py-1.5 rounded-full text-[14px] font-medium whitespace-nowrap transition-all duration-200 ${
                   isActive
-                    ? 'bg-white/[0.14] text-white'
-                    : 'text-white/70 hover:text-white hover:bg-white/[0.06]'
+                    ? 'bg-white text-[#111318] dark:bg-white/[0.14] dark:text-white'
+                    : 'text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]'
                 }`}
               >
                 {item.label}
@@ -61,8 +62,10 @@ export default function SiteNav({ activeId, onBook }) {
           })}
         </nav>
 
-        {/* Right: Primary Action CTA (Social icons placed in footer) */}
-        <div className="flex justify-self-end items-center gap-2.5 shrink-0">
+        {/* Right: Minimal Theme Switcher + Primary Action CTA */}
+        <div className="flex justify-self-end items-center gap-2 shrink-0">
+          <ThemeToggle />
+
           <button
             type="button"
             onClick={onBook}
@@ -77,7 +80,7 @@ export default function SiteNav({ activeId, onBook }) {
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={open}
             aria-controls="mobile-flow-nav"
-            className="lg:hidden focus-ring w-9 h-9 rounded-full bg-[#161718] grid place-items-center text-white hover:bg-[#232528]"
+            className="lg:hidden focus-ring w-9 h-9 rounded-full bg-[#ebeff5] dark:bg-[#161718] grid place-items-center text-[#111318] dark:text-white hover:bg-[#dfe5ef] dark:hover:bg-[#232528] transition-colors"
           >
             {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -88,7 +91,7 @@ export default function SiteNav({ activeId, onBook }) {
       {open && (
         <div
           id="mobile-flow-nav"
-          className="lg:hidden mx-4 mb-3 rounded-[24px] bg-[#161718] p-4"
+          className="lg:hidden mx-4 mb-3 rounded-[24px] bg-white dark:bg-[#161718] p-4 shadow-[0_18px_48px_rgba(17,19,24,0.12)] dark:shadow-none"
         >
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_LINKS.map((item) => (
@@ -98,8 +101,8 @@ export default function SiteNav({ activeId, onBook }) {
                 onClick={navClick}
                 className={`px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-colors ${
                   item.id && resolvedActiveId === item.id
-                    ? 'bg-white/[0.12] text-white'
-                    : 'text-white/75 hover:bg-white/[0.06] hover:text-white'
+                    ? 'bg-[#ebeff5] text-[#111318] dark:bg-white/[0.12] dark:text-white'
+                    : 'text-[#111318]/75 hover:bg-[#ebeff5]/70 hover:text-[#111318] dark:text-white/75 dark:hover:bg-white/[0.06] dark:hover:text-white'
                 }`}
               >
                 {item.label}

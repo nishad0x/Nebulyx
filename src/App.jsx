@@ -199,7 +199,7 @@ export default function App() {
         return <ArticlePage slug={route.slug} />;
       default:
         return (
-          <div className="relative min-h-screen bg-black text-white font-sans antialiased overflow-x-clip">
+          <div className="relative min-h-screen bg-[#f7f8fb] text-[#111318] dark:bg-black dark:text-white font-sans antialiased overflow-x-clip">
             {/* Google Flow Ambient Optical Circles (Flat Fills + Gaussian Blur, Zero Gradients) */}
             <div aria-hidden="true" className="flow-aura-layer">
               <div

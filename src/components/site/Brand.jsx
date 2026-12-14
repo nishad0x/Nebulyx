@@ -19,7 +19,7 @@ export function NebulyxLogo({ size = 28, className = '' }) {
   return (
     <span className={`group inline-flex items-center gap-2.5 ${className}`}>
       <NebulyxMark size={size} />
-      <span className="font-display font-semibold tracking-[0.1em] text-[15px] sm:text-[16px] text-white">NEBULYX</span>
+      <span className="font-display font-semibold tracking-[0.1em] text-[15px] sm:text-[16px] text-[#111318] dark:text-white">NEBULYX</span>
     </span>
   );
 }

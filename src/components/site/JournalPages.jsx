@@ -6,6 +6,7 @@ import { CONTACT } from '../../data/contact';
 import { SocialIconRow } from './SocialLinks';
 import { ARTICLES, AUTHOR, JOURNAL_PATH, articlePath, minutesFor } from '../../data/journal';
 import ServiceVisual from './ServiceVisual';
+import ThemeToggle from './ThemeToggle';
 import { servicePath } from './ServicePage';
 import { IO_SCRIPT, delay, BgShape, Check } from './labs';
 
@@ -30,14 +31,15 @@ export function Shell({ current, crumbs, title, lead, children }) {
       <header data-header data-surface="dark" className="sp-header">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4">
           <a href="/" aria-label="Nebulyx home" className="focus-ring justify-self-start"><NebulyxLogo /></a>
-          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-1 rounded-full bg-[#161718] p-1 text-[14px]">
-            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Services</a>
-            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Process</a>
-            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Work</a>
-            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>FAQ</a>
-            <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>About Us</a>
+          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-1 rounded-full bg-[#ebeff5] dark:bg-[#161718] p-1 text-[14px] transition-colors">
+            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Services</a>
+            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Process</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>FAQ</a>
+            <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>About Us</a>
           </nav>
-          <div className="flex justify-self-end items-center gap-2.5">
+          <div className="flex justify-self-end items-center gap-2">
+            <ThemeToggle />
             <a href="/?book=" className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
           </div>
         </div>
@@ -48,16 +50,16 @@ export function Shell({ current, crumbs, title, lead, children }) {
         <BgShape color="rgba(66,133,244,0.14)" style={{ '--s': '360px', left: '6%', top: '60px' }} d="0.2s" />
         <BgShape color="rgba(186,139,252,0.12)" style={{ '--s': '360px', right: '-40px', top: '40px' }} d="0.35s" />
         <section className="relative mx-auto max-w-[900px] px-5 sm:px-8 pt-14 sm:pt-20 pb-20 sm:pb-24 text-center">
-          <nav aria-label="Breadcrumb" className="text-[13px] text-white/50">
+          <nav aria-label="Breadcrumb" className="text-[13px] text-[#111318]/55 dark:text-white/50">
             <ol className="flex flex-wrap justify-center gap-2">
               {crumbs.map(([label, href], i) => (
-                <li key={label} aria-current={i === crumbs.length - 1 ? 'page' : undefined} className={i === crumbs.length - 1 ? 'text-white/80' : ''}>
-                  {href ? <><a href={href} className="focus-ring hover:text-white">{label}</a> /</> : label}
+                <li key={label} aria-current={i === crumbs.length - 1 ? 'page' : undefined} className={i === crumbs.length - 1 ? 'text-[#111318]/85 dark:text-white/80' : ''}>
+                  {href ? <><a href={href} className="focus-ring hover:text-[#111318] dark:hover:text-white">{label}</a> /</> : label}
                 </li>
               ))}
             </ol>
           </nav>
-          <h1 className="mt-6 font-display font-medium text-white text-[clamp(2.2rem,5.2vw,4.2rem)] leading-[1.04] tracking-[-0.03em]">{title}</h1>
+          <h1 className="mt-6 font-display font-medium text-[#111318] dark:text-white text-[clamp(2.2rem,5.2vw,4.2rem)] leading-[1.04] tracking-[-0.03em]">{title}</h1>
           {lead}
         </section>
       </div>
@@ -66,7 +68,7 @@ export function Shell({ current, crumbs, title, lead, children }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href="/about/" className={footLink}>About Us</a>
           <a href="/privacy.html" className={footLink}>Privacy</a>
@@ -79,10 +81,10 @@ export function Shell({ current, crumbs, title, lead, children }) {
 }
 
 function Byline({ article, light = false }) {
-  const tone = light ? 'text-white/70' : muted;
+  const tone = light ? 'text-[#111318]/70 dark:text-white/70' : muted;
   return (
     <p className={`text-[14px] ${tone}`}>
-      By <span className={light ? 'text-white' : ink}>{AUTHOR.name}</span> · <time dateTime={article.date}>{formatDate(article.date)}</time> · {minutesFor(article)} min read
+      By <span className={light ? 'text-[#111318] dark:text-white' : ink}>{AUTHOR.name}</span> · <time dateTime={article.date}>{formatDate(article.date)}</time> · {minutesFor(article)} min read
     </p>
   );
 }
@@ -93,7 +95,7 @@ export function JournalIndex() {
       current="journal"
       crumbs={[['Home', '/'], ['Journal', null]]}
       title="Journal"
-      lead={<p className="mt-6 mx-auto max-w-2xl text-[19px] leading-relaxed text-white/75">Plain answers to the questions founders ask about websites, AI automation, AI search and online stores. Written by {AUTHOR.name}.</p>}
+      lead={<p className="mt-6 mx-auto max-w-2xl text-[19px] leading-relaxed text-[#111318]/75 dark:text-white/75">Plain answers to the questions founders ask about websites, AI automation, AI search and online stores. Written by {AUTHOR.name}.</p>}
     >
       <section className="px-5 sm:px-8 py-16 sm:py-24">
         <ul className="mx-auto max-w-[1100px] grid md:grid-cols-2 gap-5">

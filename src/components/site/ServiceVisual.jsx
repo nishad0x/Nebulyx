@@ -18,7 +18,7 @@ function Mark({ x, y, s }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <rect x="6" y="6" width="60" height="84" rx="18" fill="#ffffff" />
-      <rect x="22" y="24" width="28" height="48" rx="14" fill="#161718" />
+      <rect x="22" y="24" width="28" height="48" rx="14" fill="var(--sv-deep)" />
     </g>
   );
 }

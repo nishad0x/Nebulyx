@@ -5,6 +5,7 @@ import { SERVICE_PAGES, PROCESS_STEPS } from '../../data/servicePages';
 import { CONTACT } from '../../data/contact';
 import { SocialIconRow } from './SocialLinks';
 import ServiceVisual from './ServiceVisual';
+import ThemeToggle from './ThemeToggle';
 import { IO_SCRIPT, delay, Drift, BgShape, Check, Statement, StepIcon } from './labs';
 
 const ink = 'text-[color:var(--sp-ink)]';
@@ -49,14 +50,15 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
           <a href="/" aria-label="Nebulyx home" className="focus-ring justify-self-start">
             <NebulyxLogo />
           </a>
-          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-1 rounded-full bg-[#161718] p-1 text-[14px]">
-            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Services</a>
-            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Process</a>
-            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>Work</a>
-            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>FAQ</a>
-            <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full text-white/70 hover:text-white hover:bg-white/[0.06]`}>About Us</a>
+          <nav aria-label="Main" className="hidden md:flex justify-self-center items-center gap-1 rounded-full bg-[#ebeff5] dark:bg-[#161718] p-1 text-[14px] transition-colors">
+            <a href="/#services" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Services</a>
+            <a href="/#process" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Process</a>
+            <a href="/#work" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>Work</a>
+            <a href="/#faq" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>FAQ</a>
+            <a href="/about/" className={`${navLink} px-3.5 py-1.5 rounded-full text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]`}>About Us</a>
           </nav>
-          <div className="flex justify-self-end items-center gap-2.5">
+          <div className="flex justify-self-end items-center gap-2">
+            <ThemeToggle />
             <a href={bookHref(service)} onClick={handleBookClick} className="sp-btn sp-btn-light h-10 px-5 text-[14px]">Book a call</a>
           </div>
         </div>
@@ -67,25 +69,25 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
         <BgShape color="rgba(66,133,244,0.18)" style={{ '--s': '450px', left: '10%', top: '60px' }} d="0.2s" />
         <BgShape color="rgba(186,139,252,0.14)" style={{ '--s': '420px', right: '-40px', top: '40px' }} d="0.35s" />
         <section className="relative mx-auto max-w-[1200px] px-5 sm:px-8 pt-16 sm:pt-24 text-center">
-          <nav aria-label="Breadcrumb" className="relative text-[13px] text-white/50">
+          <nav aria-label="Breadcrumb" className="relative text-[13px] text-[#111318]/55 dark:text-white/50">
             <ol className="flex flex-wrap justify-center gap-2">
-              <li><a href="/" className="focus-ring hover:text-white">Home</a> /</li>
-              <li><a href="/#services" className="focus-ring hover:text-white">Services</a> /</li>
-              <li aria-current="page" className="text-white/80">{service.shortTitle}</li>
+              <li><a href="/" className="focus-ring hover:text-[#111318] dark:hover:text-white">Home</a> /</li>
+              <li><a href="/#services" className="focus-ring hover:text-[#111318] dark:hover:text-white">Services</a> /</li>
+              <li aria-current="page" className="text-[#111318]/85 dark:text-white/80">{service.shortTitle}</li>
             </ol>
           </nav>
-          <h1 className="relative mt-6 mx-auto max-w-4xl font-display font-medium text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1] tracking-[-0.03em]">{page.h1}</h1>
-          <p className="relative mt-6 mx-auto max-w-xl text-[19px] leading-relaxed text-white/75">{service.tagline}.</p>
+          <h1 className="relative mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1] tracking-[-0.03em]">{page.h1}</h1>
+          <p className="relative mt-6 mx-auto max-w-xl text-[19px] leading-relaxed text-[#111318]/75 dark:text-white/75">{service.tagline}.</p>
           <div className="relative mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
             <a href={bookHref(service)} className="sp-btn sp-btn-light h-12 px-6 text-[15px]">Book a scoping call</a>
-            <a href={`mailto:${CONTACT.email}`} className="focus-ring text-[15px] text-white/70 underline decoration-white/30 underline-offset-4 hover:text-white">{CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} className="focus-ring text-[15px] text-[#111318]/70 dark:text-white/70 underline decoration-[#111318]/30 dark:decoration-white/30 underline-offset-4 hover:text-[#111318] dark:hover:text-white">{CONTACT.email}</a>
           </div>
 
           {/* Clean Google Flow Deliverable Specs Pill Bar */}
           <div className="relative mt-12 flex flex-wrap justify-center items-center gap-2.5 max-w-2xl mx-auto" data-io>
             {service.deliverables.slice(0, 4).map((d) => (
-              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.05] border border-white/[0.1] backdrop-blur-md text-[13px] text-white/85 font-medium transition-colors hover:border-white/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#989aff]" />
+              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#111318]/85 dark:bg-white/[0.05] dark:text-white/85 border border-[#111318]/[0.08] dark:border-white/[0.1] backdrop-blur-md text-[13px] font-medium transition-colors hover:border-[#111318]/20 dark:hover:border-white/25">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] dark:bg-[#989aff]" />
                 {d}
               </span>
             ))}
@@ -253,7 +255,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
           <a href="/about/" className={footLink}>About Us</a>

@@ -31,7 +31,7 @@ const muted = 'text-[color:var(--sp-muted)]';
 const line = 'border-[color:var(--sp-line)]';
 const kicker = `font-mono text-[12px] tracking-[0.18em] uppercase ${muted}`;
 const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.05] tracking-[-0.025em]`;
-const field = 'mt-2 w-full h-12 px-4 rounded-2xl border border-white/[0.14] bg-black/60 text-[15px] text-white placeholder:text-white/35 outline-none focus:border-[#989aff] transition-colors';
+const field = 'mt-2 w-full h-12 px-4 rounded-2xl border border-[#111318]/[0.14] bg-[#f7f8fb] text-[#111318] placeholder:text-[#111318]/40 dark:border-white/[0.14] dark:bg-black/60 dark:text-white dark:placeholder:text-white/35 text-[15px] outline-none focus:border-[#1a73e8] dark:focus:border-[#989aff] transition-colors';
 const label = `block text-[14px] font-medium ${ink}`;
 
 const FORM_SCRIPT = `(function(){function init(){var f=document.getElementById('aicheck');if(!f)return;var s=document.getElementById('aicheck-status'),b=f.querySelector('button[type=submit]');
@@ -72,11 +72,11 @@ export default function AiCheckPage() {
       title="What does ChatGPT say about your business?"
       lead={(
         <>
-          <p className="mt-6 mx-auto max-w-2xl text-[19px] leading-relaxed text-white/75">Buyers now ask AI assistants for recommendations. Get a free check of what ChatGPT, Perplexity, Gemini and Claude say about you, and what to fix first.</p>
+          <p className="mt-6 mx-auto max-w-2xl text-[19px] leading-relaxed text-[#111318]/75 dark:text-white/75">Buyers now ask AI assistants for recommendations. Get a free check of what ChatGPT, Perplexity, Gemini and Claude say about you, and what to fix first.</p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <a href="#check" className="sp-btn sp-btn-light h-12 px-6 text-[15px]">Get my free check</a>
           </div>
-          <p className="mt-4 text-[14px] text-white/55">Free · No obligation · Report by email in two working days</p>
+          <p className="mt-4 text-[14px] text-[#111318]/55 dark:text-white/55">Free · No obligation · Report by email in two working days</p>
         </>
       )}
     >

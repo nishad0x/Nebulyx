@@ -53,7 +53,7 @@ export function SocialIconRow({ className = '', itemClass = '' }) {
           rel="noopener noreferrer"
           aria-label={`Nebulyx on ${s.label}`}
           title={s.label}
-          className={`focus-ring inline-flex items-center justify-center rounded-full bg-[#161718] text-white/75 hover:text-white hover:bg-[#26282a] hover:-translate-y-0.5 hover:scale-105 transition-all duration-200 ${itemClass || 'w-9 h-9'}`}
+          className={`focus-ring inline-flex items-center justify-center rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] hover:bg-[#dfe5ef] dark:bg-[#161718] dark:text-white/75 dark:hover:text-white dark:hover:bg-[#26282a] hover:-translate-y-0.5 hover:scale-105 transition-all duration-200 ${itemClass || 'w-9 h-9'}`}
         >
           <SocialIcon id={s.id} className="w-4 h-4" />
         </a>

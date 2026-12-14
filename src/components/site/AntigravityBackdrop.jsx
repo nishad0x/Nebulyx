@@ -1,12 +1,20 @@
 import React, { useEffect, useRef } from 'react';
 
 // Google Antigravity (antigravity.google) inspired radial/orbital particle flow canvas
-const SPECTRUM = [
+const DARK_SPECTRUM = [
   [66, 133, 244],   // Google Blue
   [152, 154, 255],  // Flow Iris
   [186, 139, 252],  // Soft Violet
   [251, 188, 4],    // Google Warm Gold
   [234, 67, 53],    // Google Coral Red
+];
+
+const LIGHT_SPECTRUM = [
+  [26, 115, 232],   // Saturated Cobalt Blue
+  [79, 86, 224],    // Deep Flow Iris
+  [124, 77, 255],   // Royal Violet
+  [227, 116, 0],    // Rich Amber Gold
+  [217, 48, 37],    // Crisp Coral Crimson
 ];
 
 function lerp(a, b, t) {
@@ -25,6 +33,7 @@ export default function AntigravityBackdrop({ paused = false }) {
     if (!ctx) return undefined;
 
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let isLight = document.documentElement.classList.contains('light');
     let raf = 0;
     let width = 0;
     let height = 0;
@@ -52,7 +61,7 @@ export default function AntigravityBackdrop({ paused = false }) {
         orbitSpeed: (0.045 + rand() * 0.06) * (rand() > 0.15 ? 1 : -0.6),
         len: 4.5 + rand() * 6.5,
         thick: 1.4 + rand() * 1.15,
-        colorIdx: Math.floor(rand() * SPECTRUM.length),
+        colorIdx: Math.floor(rand() * DARK_SPECTRUM.length),
         baseAlpha: 0.16 + rand() * 0.36,
         ox: 0,
         oy: 0,
@@ -142,13 +151,13 @@ export default function AntigravityBackdrop({ paused = false }) {
           }
         }
 
-        // Clean calm readable oval around "Nebulyx" display title
-        const titleDx = (px - cx) / Math.max(160, width * 0.19);
-        const titleDy = (py - cy) / Math.max(115, height * 0.16);
+        // Clean calm readable oval around "Nebulyx" display title & links
+        const titleDx = (px - cx) / Math.max(175, width * 0.24);
+        const titleDy = (py - cy) / Math.max(165, height * 0.23);
         const titleDist = Math.hypot(titleDx, titleDy);
         let centerFade = 1;
         if (titleDist < 1) {
-          centerFade = Math.max(0.06, Math.pow(titleDist, 2.5));
+          centerFade = Math.max(0.03, Math.pow(titleDist, 3.0));
         }
 
         // Edge feather
@@ -161,14 +170,22 @@ export default function AntigravityBackdrop({ paused = false }) {
         const waveBoost = Math.max(0, 1 - wdist / 0.34);
 
         // Angle-based Google spectrum tint blend
-        const col = SPECTRUM[p.colorIdx];
+        const palette = isLight ? LIGHT_SPECTRUM : DARK_SPECTRUM;
+        const col = palette[p.colorIdx];
         const hueCycle = (curAngle + timeSec * 0.4) % (Math.PI * 2);
         const warmMix = 0.5 + 0.5 * Math.sin(hueCycle);
-        const r = Math.round(lerp(col[0], lerp(66, 251, warmMix), waveBoost * 0.45));
-        const g = Math.round(lerp(col[1], lerp(133, 188, warmMix), waveBoost * 0.45));
-        const b = Math.round(lerp(col[2], lerp(244, 53, warmMix), waveBoost * 0.45));
+        const targetBlue = isLight ? 26 : 66;
+        const targetGold = isLight ? 227 : 251;
+        const targetGreen = isLight ? 115 : 133;
+        const targetGoldG = isLight ? 116 : 188;
+        const targetBlueB = isLight ? 232 : 244;
+        const targetWarmB = isLight ? 37 : 53;
+        const r = Math.round(lerp(col[0], lerp(targetBlue, targetGold, warmMix), waveBoost * 0.45));
+        const g = Math.round(lerp(col[1], lerp(targetGreen, targetGoldG, warmMix), waveBoost * 0.45));
+        const b = Math.round(lerp(col[2], lerp(targetBlueB, targetWarmB, warmMix), waveBoost * 0.45));
 
-        const alpha = (p.baseAlpha + waveBoost * 0.62) * centerFade * edgeFade;
+        const alphaScale = isLight ? 0.92 : 1;
+        const alpha = (p.baseAlpha * (isLight ? 1.15 : 1) + waveBoost * (isLight ? 0.48 : 0.62)) * centerFade * edgeFade * alphaScale;
         if (alpha <= 0.02) continue;
 
         const halfLen = (p.len + waveBoost * 5.2) * 0.5;
@@ -185,6 +202,17 @@ export default function AntigravityBackdrop({ paused = false }) {
       }
     };
 
+    const syncTheme = () => {
+      const nextLight = document.documentElement.classList.contains('light');
+      if (nextLight !== isLight) {
+        isLight = nextLight;
+        if (reduceMotion) drawFrame(t);
+      }
+    };
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('nebulyx-theme-change', syncTheme);
+
     drawFrame(t);
 
     if (!reduceMotion) {
@@ -194,7 +222,18 @@ export default function AntigravityBackdrop({ paused = false }) {
         last = now;
         if (!pausedRef.current) {
           t += dt;
-          drawFrame(t);
+          const syncTheme = () => {
+      const nextLight = document.documentElement.classList.contains('light');
+      if (nextLight !== isLight) {
+        isLight = nextLight;
+        if (reduceMotion) drawFrame(t);
+      }
+    };
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('nebulyx-theme-change', syncTheme);
+
+    drawFrame(t);
         }
         raf = requestAnimationFrame(tick);
       };
@@ -203,6 +242,8 @@ export default function AntigravityBackdrop({ paused = false }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      obs.disconnect();
+      window.removeEventListener('nebulyx-theme-change', syncTheme);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);

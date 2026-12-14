@@ -18,7 +18,7 @@ const noop = () => {};
 
 function StaticHome() {
   return (
-    <div className="relative text-white antialiased">
+    <div className="relative text-[#111318] dark:text-white antialiased">
       <SiteNav chapter={0} onBook={noop} />
       <main>
         <Welcome onBook={noop} />

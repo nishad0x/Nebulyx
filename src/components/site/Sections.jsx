@@ -243,17 +243,17 @@ export function Welcome({ onBook }) {
   return (
     <section
       id="overview"
-      className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-x-clip bg-black"
+      className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-x-clip bg-[#f7f8fb] dark:bg-black transition-colors duration-300"
     >
       {/* Animated Antigravity.google Vector-Field Particle Swarm */}
       <AntigravityBackdrop paused={motionPaused} />
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h1 className="font-display font-medium text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]">
+        <h1 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]">
           Nebulyx
         </h1>
 
-        <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-white/85 font-normal">
+        <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal">
           Your launch studio for fast websites, AI automations, social growth and AI search visibility.
         </p>
 
@@ -266,12 +266,12 @@ export function Welcome({ onBook }) {
           </a>
         </div>
 
-        <p className="mt-6 text-[14px] text-white/60 leading-relaxed">
-          <a href="/ai-visibility-check/" className="underline underline-offset-4 hover:text-white transition-colors">
+        <p className="mt-6 text-[14px] text-[#111318]/65 dark:text-white/60 leading-relaxed">
+          <a href="/ai-visibility-check/" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
             Free AI visibility check
           </a>
           {' · '}
-          <a href="#faq" className="underline underline-offset-4 hover:text-white transition-colors">
+          <a href="#faq" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
             See FAQ
           </a>
         </p>
@@ -281,7 +281,7 @@ export function Welcome({ onBook }) {
           aria-label="Scroll to overview"
           animate={motionPaused ? { y: 0 } : { y: [0, 5, 0] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-          className="focus-ring mt-6 inline-flex items-center justify-center w-10 h-10 rounded-full text-white/55 hover:text-white transition-colors"
+          className="focus-ring mt-6 inline-flex items-center justify-center w-10 h-10 rounded-full text-[#111318]/55 hover:text-[#111318] dark:text-white/55 dark:hover:text-white transition-colors"
         >
           <ChevronDown className="w-5 h-5" />
         </motion.a>
@@ -292,7 +292,7 @@ export function Welcome({ onBook }) {
         onClick={() => setMotionPaused((p) => !p)}
         aria-label={motionPaused ? 'Resume particle animation' : 'Pause particle animation'}
         title={motionPaused ? 'Resume animation' : 'Pause animation'}
-        className="focus-ring hidden sm:inline-flex items-center justify-center absolute right-6 bottom-6 z-20 w-9 h-9 rounded-full bg-[#161718] text-white/70 hover:text-white hover:bg-[#232528] transition-colors"
+        className="focus-ring hidden sm:inline-flex items-center justify-center absolute right-6 bottom-6 z-20 w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] hover:bg-[#dfe5ef] dark:bg-[#161718] dark:text-white/70 dark:hover:text-white dark:hover:bg-[#232528] transition-colors"
       >
         {motionPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
       </button>
@@ -317,22 +317,22 @@ export function About() {
     <section id="showcase" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Unlock your best launch work
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Five vendors mean five handovers. Nebulyx puts design, code, AI automations and growth inside one focused studio.
           </p>
         </motion.div>
 
         <motion.div {...REVEAL_PROPS} className="mt-10 sm:mt-12">
-          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-black overflow-hidden">
+          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-[#ebeff5] dark:bg-black overflow-hidden transition-colors duration-300">
             {!reelOpen ? (
               <>
                 <img
                   src="/nebulyx-glass-effect.jpg"
                   alt="Nebulyx frosted glass architecture studio visual"
-                  className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-screen"
+                  className="pointer-events-none hidden dark:block absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-screen"
                 />
                 <NebulyxParticleLogo />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-3">
@@ -345,12 +345,12 @@ export function About() {
                     aria-label="Preview Nebulyx studio systems"
                     className="pointer-events-auto btn-primary h-12 px-6 text-[16px] gap-2.5 transition-transform hover:scale-[1.02] active:scale-[0.98]"
                   >
-                    <Play className="w-4 h-4 fill-black shrink-0" />
+                    <Play className="w-4 h-4 fill-current shrink-0" />
                     <span>Preview studio systems</span>
                   </button>
 
-                  <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#141517]/85 text-[14px] text-white/85">
-                    <Sparkles className="w-4 h-4 text-[#989aff] shrink-0" />
+                  <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
+                    <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
                     <span>Hover to scatter · Click to explore</span>
                   </span>
                 </div>
@@ -359,7 +359,7 @@ export function About() {
               <div
                 onMouseEnter={() => setReelPaused(true)}
                 onMouseLeave={() => setReelPaused(false)}
-                className="h-full w-full p-5 sm:p-10 flex flex-col justify-between bg-[#141517]"
+                className="h-full w-full p-5 sm:p-10 flex flex-col justify-between bg-white dark:bg-[#141517]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
@@ -370,8 +370,8 @@ export function About() {
                         onClick={() => setActiveSlide(idx)}
                         className={`focus-ring px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
                           activeSlide === idx
-                            ? 'bg-white text-black'
-                            : 'bg-[#1E1F20] text-white/75 hover:text-white'
+                            ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
+                            : 'bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white'
                         }`}
                       >
                         {item.shortTitle}
@@ -405,7 +405,7 @@ export function About() {
                   className="my-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-6 sm:gap-10 items-center py-4"
                 >
                   <div className="min-w-0">
-                    <p className="inline-flex items-center gap-2 text-[14px] text-[#989aff] font-medium">
+                    <p className="inline-flex items-center gap-2 text-[14px] text-[#2b5cd9] dark:text-[#989aff] font-medium">
                       <span
                         aria-hidden="true"
                         className="w-2 h-2 rounded-full ag-dot-live"
@@ -413,18 +413,18 @@ export function About() {
                       />
                       <span>{SERVICES_DATA[activeSlide].badge}</span>
                     </p>
-                    <h3 className="mt-2 font-display text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em] inline-flex items-center gap-2 flex-wrap">
+                    <h3 className="mt-2 font-display text-[#111318] dark:text-white text-[24px] font-medium leading-[1.15] tracking-[-0.02em] inline-flex items-center gap-2 flex-wrap">
                       <span>{SERVICES_DATA[activeSlide].title}</span>
                       <span aria-hidden="true" className="ag-caret" />
                     </h3>
-                    <p className="mt-3 text-[16px] leading-relaxed text-white/75">
+                    <p className="mt-3 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">
                       {SERVICES_DATA[activeSlide].summary}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2">
                       {SERVICES_DATA[activeSlide].techStack.slice(0, 4).map((t) => (
                         <span
                           key={t}
-                          className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] text-[14px] text-white/85"
+                          className="px-3.5 py-1.5 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]"
                         >
                           {t}
                         </span>
@@ -458,7 +458,7 @@ export function Services({ onBookService }) {
         className="pointer-events-none absolute inset-x-0 top-10 h-[460px] flex items-center justify-center overflow-hidden"
       >
         <div
-          className="w-[70vw] max-w-[760px] h-[320px] rounded-full transition-colors duration-700 opacity-20"
+          className="w-[70vw] max-w-[760px] h-[320px] rounded-full transition-colors duration-700 opacity-[0.11] dark:opacity-20"
           style={{
             backgroundColor: activeAccent,
             filter: 'blur(110px)',
@@ -468,11 +468,11 @@ export function Services({ onBookService }) {
 
       <div className="relative z-10 max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Five launch disciplines
             <SparkAccent color="#4285f4" />
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Built to stand alone or ship together inside one fixed-scope sprint.
           </p>
         </motion.div>
@@ -515,7 +515,7 @@ function DisciplineCard({ service, onHover, onBook }) {
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-5">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
             <span
               aria-hidden="true"
               className="w-2 h-2 rounded-full ag-dot-live shrink-0"
@@ -523,17 +523,17 @@ function DisciplineCard({ service, onHover, onBook }) {
             />
             <span>{service.badge}</span>
           </span>
-          <span className="hidden xl:inline text-[14px] text-white/55">Fixed scope</span>
+          <span className="hidden xl:inline text-[14px] text-[#111318]/55 dark:text-white/55">Fixed scope</span>
         </div>
 
         <div className="w-full max-w-[240px] mx-auto transition-transform duration-500 ease-out group-hover:-translate-y-1">
           <ServiceVisual id={service.id} />
         </div>
 
-        <h3 className="mt-6 font-display text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
+        <h3 className="mt-6 font-display text-[#111318] dark:text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
           {service.title}
         </h3>
-        <p className="mt-2.5 text-[16px] leading-relaxed text-white/75">
+        <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">
           {service.tagline}. {service.summary}
         </p>
       </div>
@@ -570,10 +570,10 @@ export function Process() {
     <section id="process" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             How a launch ships
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Four predictable stages with written scope and weekly working builds from call to handover.
           </p>
         </motion.div>
@@ -594,61 +594,61 @@ export function Process() {
                   onClick={() => setActiveStep(i)}
                   onMouseEnter={() => setActiveStep(i)}
                   className={`relative focus-ring w-full text-left px-6 py-5 rounded-2xl transition-transform duration-200 hover:translate-x-1 ${
-                    active ? 'translate-x-1' : 'hover:bg-[#0e0f11]'
+                    active ? 'translate-x-1' : 'hover:bg-white/70 dark:hover:bg-[#0e0f11]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="process-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#161718] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-white dark:bg-[#161718] -z-10"
                       aria-hidden="true"
                     />
                   )}
                   <div className="flex items-center justify-between gap-4">
                     <span
                       className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
-                        active ? 'text-white' : 'text-white/55'
+                        active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
                       }`}
                     >
                       {step.key}
                     </span>
-                    <span className="text-[14px] text-white/55">{step.line}</span>
+                    <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
                   </div>
-                  <p className="mt-2 text-[16px] leading-relaxed text-white/75">{step.text}</p>
+                  <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                 </button>
               );
             })}
           </div>
 
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 space-y-5">
+          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-white">
+              <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
                   aria-hidden="true"
                   className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
                   style={{ backgroundColor: spec.accent }}
                 />
                 <span>{current.key}</span>
-                <span className="px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/80 font-normal">
+                <span className="px-3 py-1 rounded-full bg-[#ebeff5] text-[#111318]/80 dark:bg-[#1E1F20] dark:text-white/80 text-[14px] font-normal">
                   {spec.badge}
                 </span>
               </span>
 
               <div className="flex items-center gap-2">
-                <span className="text-[14px] text-white/55">Stage {activeStep + 1} of 4</span>
+                <span className="text-[14px] text-[#111318]/55 dark:text-white/55">Stage {activeStep + 1} of 4</span>
                 <button
                   type="button"
                   onClick={() => setAutoPaused((p) => !p)}
                   aria-label={autoPaused ? 'Resume stage animation' : 'Pause stage animation'}
-                  className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                  className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                 >
                   {autoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 </button>
               </div>
             </div>
 
-            <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
+            <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#ebeff5] dark:bg-[#1E1F20] overflow-hidden">
               <motion.div
                 key={`progress-${activeStep}-${autoPaused || hovered ? 'paused' : 'live'}`}
                 initial={{ scaleX: autoPaused || hovered ? 1 : 0 }}
@@ -669,7 +669,7 @@ export function Process() {
                   initial={{ opacity: 0.65, x: -6 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.08, ease: FLOW_EASE }}
-                  className="rounded-2xl bg-[#1E1F20] px-5 py-4 flex items-center gap-3 text-[16px] text-white/90"
+                  className="rounded-2xl bg-[#f4f6fa] text-[#111318]/90 dark:bg-[#1E1F20] dark:text-white/90 px-5 py-4 flex items-center gap-3 text-[16px]"
                 >
                   <Check className="w-4 h-4 shrink-0" style={{ color: spec.accent }} />
                   <span>{lineText}</span>
@@ -682,9 +682,9 @@ export function Process() {
               initial={{ opacity: 0.7, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: FLOW_EASE }}
-              className="rounded-2xl bg-black/60 px-5 py-4 space-y-2"
+              className="rounded-2xl bg-[#ebeff5] dark:bg-black/60 px-5 py-4 space-y-2"
             >
-              <div className="flex items-center gap-2 text-[14px] text-white font-medium">
+              <div className="flex items-center gap-2 text-[14px] text-[#111318] dark:text-white font-medium">
                 <span
                   aria-hidden="true"
                   className="w-2 h-2 rounded-full shrink-0"
@@ -693,7 +693,7 @@ export function Process() {
                 <span>{spec.command}</span>
                 <span aria-hidden="true" className="ag-caret" />
               </div>
-              <p className="text-[16px] text-white/80 leading-relaxed">{spec.prompt}</p>
+              <p className="text-[16px] text-[#111318]/80 dark:text-white/80 leading-relaxed">{spec.prompt}</p>
             </motion.div>
           </div>
         </motion.div>
@@ -719,10 +719,10 @@ export function Work() {
     <section id="tools" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Workflows tailored to your stack
           </h2>
-          <p className="mt-4 mx-auto max-w-2xl text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-2xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             From React storefronts and n8n automations to structured Schema.org for AI assistants, everything works together cleanly.
           </p>
         </motion.div>
@@ -733,9 +733,9 @@ export function Work() {
           onMouseLeave={() => setHovered(false)}
           className="mt-12 grid lg:grid-cols-[1.05fr_0.95fr] gap-5 items-stretch"
         >
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
+          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-[16px] font-medium text-white">
+              <span className="inline-flex items-center gap-2 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
                   aria-hidden="true"
                   className="w-2 h-2 rounded-full ag-dot-live shrink-0"
@@ -743,7 +743,7 @@ export function Work() {
                 />
                 <span>{current.title}</span>
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+              <span className="px-3.5 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
                 {current.badge}
               </span>
             </div>
@@ -769,16 +769,16 @@ export function Work() {
                 {current.techStack.map((tool) => (
                   <span
                     key={tool}
-                    className="px-3.5 py-1.5 rounded-full bg-[#1E1F20] text-[14px] text-white/85"
+                    className="px-3.5 py-1.5 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]"
                   >
                     {tool}
                   </span>
                 ))}
               </motion.div>
-              <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-[14px] text-white/75">
+              <ul className="mt-5 grid sm:grid-cols-2 gap-3 text-[14px] text-[#111318]/75 dark:text-white/75">
                 {current.deliverables.slice(0, 4).map((d) => (
                   <li key={d} className="flex items-start gap-2">
-                    <Check className="w-4 h-4 text-[#989aff] mt-0.5 shrink-0" />
+                    <Check className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] mt-0.5 shrink-0" />
                     <span>{d}</span>
                   </li>
                 ))}
@@ -786,7 +786,7 @@ export function Work() {
             </div>
           </div>
 
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {SERVICES_DATA.map((service, idx) => {
               const active = selectedIdx === idx;
               return (
@@ -794,14 +794,14 @@ export function Work() {
                   key={service.id}
                   onMouseEnter={() => setSelectedIdx(idx)}
                   className={`relative rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
-                    active ? 'translate-x-1' : 'hover:bg-[#191b1d]'
+                    active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="workflow-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#1E1F20] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] -z-10"
                       aria-hidden="true"
                     />
                   )}
@@ -812,12 +812,14 @@ export function Work() {
                   >
                     <p
                       className={`font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
-                        active ? 'text-white' : 'text-white/55 hover:text-white/80'
+                        active
+                          ? 'text-[#111318] dark:text-white'
+                          : 'text-[#111318]/55 hover:text-[#111318]/85 dark:text-white/55 dark:hover:text-white/80'
                       }`}
                     >
                       {service.title}
                     </p>
-                    <p className="mt-1 text-[14px] leading-snug text-white/65">
+                    <p className="mt-1 text-[14px] leading-snug text-[#111318]/65 dark:text-white/65">
                       {service.tagline}
                     </p>
                   </button>
@@ -826,8 +828,8 @@ export function Work() {
                     href={serviceHref(service)}
                     className={`focus-ring shrink-0 rounded-full h-10 px-4 text-[14px] font-medium inline-flex items-center transition-colors ${
                       active
-                        ? 'bg-white text-black hover:bg-[#e8eaed]'
-                        : 'bg-[#26282a] text-white/85 hover:text-white'
+                        ? 'bg-[#111318] text-white hover:bg-[#252a36] dark:bg-white dark:text-black dark:hover:bg-[#e8eaed]'
+                        : 'bg-[#e3e8f0] text-[#111318]/85 hover:text-[#111318] dark:bg-[#26282a] dark:text-white/85 dark:hover:text-white'
                     }`}
                   >
                     Explore
@@ -881,7 +883,7 @@ function CaseStudyModal({ project, onClose, onBook }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: FLOW_EASE }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#111318]/35 dark:bg-black/80 backdrop-blur-md"
           onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
           <motion.div
@@ -894,33 +896,33 @@ function CaseStudyModal({ project, onClose, onBook }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-[#161718] p-6 sm:p-8"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-white dark:bg-[#161718] p-6 sm:p-8 shadow-[0_28px_80px_rgba(17,19,24,0.18)] dark:shadow-none"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close case study"
-              className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+              className="focus-ring absolute top-5 right-5 w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
 
             <div className="flex flex-wrap items-center gap-2 pr-12">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
                 {project.repoUrl && !project.liveUrl ? (
-                  <GitBranch className="w-3.5 h-3.5 text-[#989aff]" />
+                  <GitBranch className="w-3.5 h-3.5 text-[#2b5cd9] dark:text-[#989aff]" />
                 ) : (
-                  <Globe className="w-3.5 h-3.5 text-[#6fd19a]" />
+                  <Globe className="w-3.5 h-3.5 text-[#1d7a45] dark:text-[#6fd19a]" />
                 )}
                 <span>{project.kind}</span>
               </span>
-              <span className="text-[14px] text-[#989aff] font-medium">{project.category}</span>
+              <span className="text-[14px] text-[#2b5cd9] dark:text-[#989aff] font-medium">{project.category}</span>
             </div>
 
-            <h3 id="case-study-title" className="mt-3 font-display text-white text-[24px] font-medium tracking-[-0.02em]">
+            <h3 id="case-study-title" className="mt-3 font-display text-[#111318] dark:text-white text-[24px] font-medium tracking-[-0.02em]">
               {project.name}
             </h3>
-            <p className="mt-1 text-[16px] text-white/75">{project.summary}</p>
+            <p className="mt-1 text-[16px] text-[#111318]/75 dark:text-white/75">{project.summary}</p>
 
             {project.gallery?.length > 1 && (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -931,8 +933,8 @@ function CaseStudyModal({ project, onClose, onBook }) {
                     onClick={() => setGalleryIdx(idx)}
                     className={`focus-ring px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
                       galleryIdx === idx
-                        ? 'bg-white text-black'
-                        : 'bg-[#1E1F20] text-white/75 hover:text-white'
+                        ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
+                        : 'bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white'
                     }`}
                   >
                     {item.label}
@@ -960,19 +962,19 @@ function CaseStudyModal({ project, onClose, onBook }) {
             {project.stack?.length > 0 && (
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <span key={tech} className="px-3 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+                  <span key={tech} className="px-3 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
                     {tech}
                   </span>
                 ))}
               </div>
             )}
 
-            <p className="mt-5 text-[16px] leading-relaxed text-white/80">{project.details}</p>
+            <p className="mt-5 text-[16px] leading-relaxed text-[#111318]/80 dark:text-white/80">{project.details}</p>
 
-            <ul className="mt-4 space-y-2 text-[16px] text-white/85">
+            <ul className="mt-4 space-y-2 text-[16px] text-[#111318]/85 dark:text-white/85">
               {project.deliverables.map((d) => (
                 <li key={d} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="text-[#989aff] mt-0.5">—</span>
+                  <span aria-hidden="true" className="text-[#2b5cd9] dark:text-[#989aff] mt-0.5">—</span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -1192,7 +1194,8 @@ function FannedProjectCard({
               <img
                 src={project.image}
                 alt={`${project.name} website screenshot`}
-                decoding="async"
+                loading="eager"
+                decoding="sync"
                 draggable={false}
                 className={`w-full h-full object-cover object-top transition-transform duration-700 ease-out ${
                   isCenter ? 'group-hover/card:scale-[1.04]' : 'scale-100'
@@ -1290,11 +1293,11 @@ export function Studio({ onBookService }) {
       <div className="max-w-[1200px] mx-auto">
         {/* Section Heading + Floating Cursor Collaboration Badges */}
         <motion.div {...REVEAL_PROPS} className="relative max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]">
             Selected Work
           </h2>
 
-          <p className="mt-4 mx-auto max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-xl text-[16px] sm:text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Live client sites and open-source AI & transit platforms built by Nebulyx.
           </p>
 
@@ -1308,8 +1311,8 @@ export function Studio({ onBookService }) {
                   onClick={() => setActiveIdx(idx)}
                   className={`focus-ring inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[14px] font-medium transition-colors ${
                     selected
-                      ? 'bg-white text-black'
-                      : 'bg-[#161718] text-white/75 hover:text-white hover:bg-[#1E1F20]'
+                      ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
+                      : 'bg-white text-[#111318]/75 hover:text-[#111318] hover:bg-[#ebeff5] dark:bg-[#161718] dark:text-white/75 dark:hover:text-white dark:hover:bg-[#1E1F20]'
                   }`}
                 >
                   <span
@@ -1381,7 +1384,7 @@ export function Studio({ onBookService }) {
             transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
             className="hidden lg:flex items-center gap-1.5 absolute left-10 top-10 z-20 pointer-events-none select-none"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#1E1F20] grid place-items-center text-[#989aff]">
+            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#1E1F20] grid place-items-center text-[#2b5cd9] dark:text-[#989aff]">
               <svg viewBox="0 0 28 28" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h4l9-5v14l-9-5H5z" fill="#4285f4" stroke="none" />
                 <path d="M5 12h4l9-5v14l-9-5H5z" />
@@ -1401,7 +1404,7 @@ export function Studio({ onBookService }) {
               <span className="h-1.5 w-6 rounded-full bg-white/80" />
               <span className="h-2.5 w-full rounded bg-[#141517]" />
             </div>
-            <svg viewBox="0 0 18 18" className="w-4 h-4 text-white -ml-2 mt-6" fill="currentColor">
+            <svg viewBox="0 0 18 18" className="w-4 h-4 text-[#111318] dark:text-white -ml-2 mt-6" fill="currentColor">
               <path d="M2 2l13 5.5-5.5 1.8-1.8 5.5z" />
             </svg>
           </motion.div>
@@ -1428,12 +1431,12 @@ export function Studio({ onBookService }) {
 
         {/* Interactive Deck Navigation Dock & Smooth Progress Indicator */}
         <div className="mt-6 flex flex-col items-center gap-4 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#161718] p-1.5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#161718] p-1.5">
             <button
               type="button"
               onClick={() => stepCard(-1)}
               aria-label="Previous project"
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
+              className="focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/80 dark:hover:text-white grid place-items-center transition-transform active:scale-95"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -1452,7 +1455,9 @@ export function Studio({ onBookService }) {
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`Focus ${project.name}`}
                     className={`focus-ring relative h-2.5 rounded-full overflow-hidden transition-[width,background-color] duration-300 ${
-                      selected ? 'w-9 bg-[#26282a]' : 'w-2.5 bg-white/25 hover:bg-white/45'
+                      selected
+                        ? 'w-9 bg-[#dfe5ef] dark:bg-[#26282a]'
+                        : 'w-2.5 bg-[#111318]/20 hover:bg-[#111318]/40 dark:bg-white/25 dark:hover:bg-white/45'
                     }`}
                   >
                     {selected && (
@@ -1474,7 +1479,7 @@ export function Studio({ onBookService }) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Play project showcase carousel' : 'Pause project showcase carousel'}
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
+              className="focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/80 dark:hover:text-white grid place-items-center transition-transform active:scale-95"
             >
               {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
@@ -1483,7 +1488,7 @@ export function Studio({ onBookService }) {
               type="button"
               onClick={() => stepCard(1)}
               aria-label="Next project"
-              className="focus-ring w-9 h-9 rounded-full bg-[#1E1F20] grid place-items-center text-white/80 hover:text-white transition-transform active:scale-95"
+              className="focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/80 dark:hover:text-white grid place-items-center transition-transform active:scale-95"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -1498,13 +1503,13 @@ export function Studio({ onBookService }) {
               transition={{ duration: 0.24, ease: FLOW_EASE }}
               className="space-y-3 max-w-xl"
             >
-              <p className="text-[16px] text-white/80">
-                <span className="text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.
+              <p className="text-[16px] text-[#111318]/75 dark:text-white/80">
+                <span className="text-[#111318] dark:text-white font-medium">{activeProject.name}</span> — {activeProject.summary}.
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {activeProject.stack?.map((tag) => (
-                  <span key={tag} className="px-3 py-1 rounded-full bg-[#161718] text-[14px] text-white/75">
+                  <span key={tag} className="px-3 py-1 rounded-full bg-white text-[#111318]/75 dark:bg-[#161718] dark:text-white/75 text-[14px]">
                     {tag}
                   </span>
                 ))}
@@ -1514,7 +1519,7 @@ export function Studio({ onBookService }) {
                 <button
                   type="button"
                   onClick={() => setActiveCase(activeProject)}
-                  className="focus-ring inline-flex items-center gap-1.5 text-[#989aff] hover:text-white underline underline-offset-4 transition-colors"
+                  className="focus-ring inline-flex items-center gap-1.5 text-[#2b5cd9] hover:text-[#111318] dark:text-[#989aff] dark:hover:text-white underline underline-offset-4 transition-colors"
                 >
                   <span>Inspect case details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1524,7 +1529,7 @@ export function Studio({ onBookService }) {
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#6fd19a] transition-colors"
+                    className="focus-ring inline-flex items-center gap-1.5 text-[#111318] hover:text-[#1d7a45] dark:text-white dark:hover:text-[#6fd19a] transition-colors"
                   >
                     <span>Live site</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -1535,7 +1540,7 @@ export function Studio({ onBookService }) {
                     href={activeProject.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring inline-flex items-center gap-1.5 text-white hover:text-[#989aff] transition-colors"
+                    className="focus-ring inline-flex items-center gap-1.5 text-[#111318] hover:text-[#2b5cd9] dark:text-white dark:hover:text-[#989aff] transition-colors"
                   >
                     <GitBranch className="w-3.5 h-3.5" />
                     <span>View GitHub repo</span>
@@ -1589,11 +1594,11 @@ export function Testimonials() {
     <section ref={sectionRef} id="reviews" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Trusted by launching teams
             <SparkAccent color="#6fd19a" />
           </h2>
-          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Demo client feedback highlighting web performance, automated workflows, and sprint ownership.
           </p>
 
@@ -1610,7 +1615,9 @@ export function Testimonials() {
                   animate={inView ? { y: [0, bIdx % 2 === 0 ? -3 : 3, 0] } : { y: 0 }}
                   transition={{ duration: 3.4 + bIdx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
                   className={`focus-ring inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full transition-transform active:scale-95 ${
-                    isSelected ? 'bg-[#1E1F20] text-white' : 'bg-[#141517] text-white/75 hover:text-white'
+                    isSelected
+                      ? 'bg-[#ebeff5] text-[#111318] dark:bg-[#1E1F20] dark:text-white'
+                      : 'bg-white text-[#111318]/75 hover:text-[#111318] dark:bg-[#141517] dark:text-white/75 dark:hover:text-white'
                   }`}
                 >
                   <MinimalAvatar {...rev.avatar} size={28} />
@@ -1633,7 +1640,7 @@ export function Testimonials() {
           className="mt-10 sm:mt-12 grid lg:grid-cols-[1.15fr_0.85fr] gap-5 items-stretch"
         >
           {/* Left Animated Spotlight Review Card with Minimal Directional Arrow Controls */}
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
+          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2.5">
@@ -1642,7 +1649,7 @@ export function Testimonials() {
                     className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
                     style={{ backgroundColor: current.accent }}
                   />
-                  <span className="px-3.5 py-1 rounded-full bg-[#1E1F20] text-[14px] text-white/85">
+                  <span className="px-3.5 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
                     {current.service}
                   </span>
                   <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
@@ -1661,7 +1668,7 @@ export function Testimonials() {
                     type="button"
                     onClick={() => selectReview(activeIdx - 1, -1)}
                     aria-label="Previous review"
-                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </button>
@@ -1669,7 +1676,7 @@ export function Testimonials() {
                     type="button"
                     onClick={() => setPaused((p) => !p)}
                     aria-label={paused ? 'Resume reviews carousel' : 'Pause reviews carousel'}
-                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
                     {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                   </button>
@@ -1677,14 +1684,14 @@ export function Testimonials() {
                     type="button"
                     onClick={() => selectReview(activeIdx + 1, 1)}
                     aria-label="Next review"
-                    className="focus-ring w-8 h-8 rounded-full bg-[#1E1F20] grid place-items-center text-white/75 hover:text-white transition-colors"
+                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
-              <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#1E1F20] overflow-hidden">
+              <div aria-hidden="true" className="h-1 w-full rounded-full bg-[#ebeff5] dark:bg-[#1E1F20] overflow-hidden">
                 <motion.div
                   key={`review-bar-${current.id}-${paused || hovered || !inView ? 'paused' : 'live'}`}
                   initial={{ scaleX: paused || hovered || !inView ? 1 : 0 }}
@@ -1706,7 +1713,7 @@ export function Testimonials() {
                 className="my-auto"
               >
                 <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
-                <p className="font-display text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
+                <p className="font-display text-[#111318] dark:text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
                   “{current.quote}”
                 </p>
               </motion.blockquote>
@@ -1721,14 +1728,14 @@ export function Testimonials() {
             >
               <MinimalAvatar {...current.avatar} size={52} />
               <div className="min-w-0">
-                <p className="text-[16px] font-medium text-white">{current.name}</p>
-                <p className="text-[14px] text-white/65">{current.role}</p>
+                <p className="text-[16px] font-medium text-[#111318] dark:text-white">{current.name}</p>
+                <p className="text-[14px] text-[#111318]/65 dark:text-white/65">{current.role}</p>
               </div>
             </motion.div>
           </div>
 
           {/* Right Reviewer Selector Rail */}
-          <div className="min-w-0 rounded-[28px] bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {DEMO_REVIEWS.map((review, idx) => {
               const active = idx === activeIdx;
               return (
@@ -1738,29 +1745,29 @@ export function Testimonials() {
                   onClick={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
                   onMouseEnter={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
                   className={`relative focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
-                    active ? 'translate-x-1' : 'hover:bg-[#191b1d]'
+                    active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="review-active-pill"
                       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#1E1F20] -z-10"
+                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] -z-10"
                       aria-hidden="true"
                     />
                   )}
                   <div className="flex items-center gap-3.5 min-w-0">
                     <MinimalAvatar {...review.avatar} size={44} />
                     <div className="min-w-0">
-                      <p className={`text-[16px] font-medium truncate ${active ? 'text-white' : 'text-white/70'}`}>
+                      <p className={`text-[16px] font-medium truncate ${active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/70 dark:text-white/70'}`}>
                         {review.name}
                       </p>
-                      <p className="text-[14px] text-white/55 truncate">{review.service}</p>
+                      <p className="text-[14px] text-[#111318]/55 dark:text-white/55 truncate">{review.service}</p>
                     </div>
                   </div>
                   <ArrowRight
                     className={`w-4 h-4 shrink-0 transition-all duration-200 ${
-                      active ? 'text-white translate-x-0.5' : 'text-white/30'
+                      active ? 'text-[#111318] dark:text-white translate-x-0.5' : 'text-[#111318]/30 dark:text-white/30'
                     }`}
                   />
                 </button>
@@ -1775,13 +1782,13 @@ export function Testimonials() {
 
 export function Contact({ onBook }) {
   return (
-    <footer className="relative py-16 sm:py-20 px-5 sm:px-8 bg-black overflow-x-clip">
+    <footer className="relative py-16 sm:py-20 px-5 sm:px-8 bg-[#f7f8fb] dark:bg-black overflow-x-clip transition-colors duration-300">
       <div className="max-w-[1200px] mx-auto">
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center pb-16 sm:pb-20">
-          <h2 className="font-display font-medium text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
+          <h2 className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Tell us what you want to build
           </h2>
-          <p className="mt-4 mx-auto max-w-lg text-[18px] leading-relaxed text-white/75">
+          <p className="mt-4 mx-auto max-w-lg text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             You get a written scope, fixed timeline and full account ownership after a short scoping call.
           </p>
 
@@ -1795,23 +1802,23 @@ export function Contact({ onBook }) {
           </div>
         </motion.div>
 
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-white/60">
+        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[14px] text-[#111318]/65 dark:text-white/60">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="text-white/90 font-medium">© 2026 Nebulyx</span>
+            <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
             <span>{CONTACT.location}</span>
             <a
               href={`mailto:${CONTACT.email}`}
-              className="focus-ring hover:text-white transition-colors"
+              className="focus-ring hover:text-[#111318] dark:hover:text-white transition-colors"
             >
               {CONTACT.email}
             </a>
-            <a href="/about/" className="focus-ring hover:text-white transition-colors">
+            <a href="/about/" className="focus-ring hover:text-[#111318] dark:hover:text-white transition-colors">
               About Us
             </a>
-            <a href="/privacy.html" className="focus-ring hover:text-white transition-colors">
+            <a href="/privacy.html" className="focus-ring hover:text-[#111318] dark:hover:text-white transition-colors">
               Privacy Policy
             </a>
-            <a href="/terms.html" className="focus-ring hover:text-white transition-colors">
+            <a href="/terms.html" className="focus-ring hover:text-[#111318] dark:hover:text-white transition-colors">
               Terms of Service
             </a>
           </div>
@@ -1839,10 +1846,9 @@ export function Contact({ onBook }) {
                 whileHover={{
                   y: -14,
                   rotate: idx % 2 === 0 ? -6 : 6,
-                  color: '#ffffff',
                   transition: { type: 'spring', stiffness: 360, damping: 18 },
                 }}
-                className="inline-block text-white/20 cursor-default transition-colors duration-200"
+                className="inline-block text-[#111318]/15 hover:text-[#111318] dark:text-white/20 dark:hover:text-white cursor-default transition-colors duration-200"
               >
                 {char}
               </motion.span>

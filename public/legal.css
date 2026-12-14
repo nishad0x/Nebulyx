@@ -7,6 +7,16 @@
   --accent: #8fa2ff;
 }
 
+html.light {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --ink: #111318;
+  --muted: rgba(17, 19, 24, 0.76);
+  --faint: rgba(17, 19, 24, 0.56);
+  --line: rgba(17, 19, 24, 0.14);
+  --accent: #1a73e8;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -16,7 +26,7 @@ body {
   margin: 0;
 }
 
-a { color: var(--ink); text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 4px; }
+a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 4px; }
 a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 

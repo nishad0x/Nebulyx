@@ -2,23 +2,30 @@ import React, { useEffect, useRef } from 'react';
 
 // Interactive dot-particle sculpture of the authentic Nebulyx mark (/nebulyx-logo-transparent.png)
 // Inspired by the glowing rainbow dot-particle showcase on antigravity.google
-const SPECTRUM_STOPS = [
+const DARK_STOPS = [
   [251, 188, 4],   // Gold
   [234, 67, 53],   // Coral
   [186, 139, 252], // Violet
   [66, 133, 244],  // Google Blue
 ];
 
-function sampleSpectrum(t) {
+const LIGHT_STOPS = [
+  [227, 116, 0],   // Rich Gold Amber
+  [217, 48, 37],   // Deep Coral Red
+  [109, 74, 255],  // Deep Indigo Violet
+  [26, 115, 232],  // Google Cobalt Blue
+];
+
+function sampleSpectrum(t, stops) {
   const clamped = Math.max(0, Math.min(1, t));
-  const scaled = clamped * (SPECTRUM_STOPS.length - 1);
+  const scaled = clamped * (stops.length - 1);
   const idx = Math.floor(scaled);
-  const next = Math.min(SPECTRUM_STOPS.length - 1, idx + 1);
+  const next = Math.min(stops.length - 1, idx + 1);
   const f = scaled - idx;
   return [
-    Math.round(SPECTRUM_STOPS[idx][0] + (SPECTRUM_STOPS[next][0] - SPECTRUM_STOPS[idx][0]) * f),
-    Math.round(SPECTRUM_STOPS[idx][1] + (SPECTRUM_STOPS[next][1] - SPECTRUM_STOPS[idx][1]) * f),
-    Math.round(SPECTRUM_STOPS[idx][2] + (SPECTRUM_STOPS[next][2] - SPECTRUM_STOPS[idx][2]) * f),
+    Math.round(stops[idx][0] + (stops[next][0] - stops[idx][0]) * f),
+    Math.round(stops[idx][1] + (stops[next][1] - stops[idx][1]) * f),
+    Math.round(stops[idx][2] + (stops[next][2] - stops[idx][2]) * f),
   ];
 }
 
@@ -32,6 +39,7 @@ export default function NebulyxParticleLogo() {
     if (!ctx) return undefined;
 
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let isLight = document.documentElement.classList.contains('light');
     let cancelled = false;
     let raf = 0;
     let width = 0;
@@ -55,7 +63,7 @@ export default function NebulyxParticleLogo() {
         phase: rand() * Math.PI * 2,
         speed: 0.25 + rand() * 0.4,
         alpha: 0.14 + rand() * 0.25,
-        cIdx: Math.floor(rand() * SPECTRUM_STOPS.length),
+        cIdx: Math.floor(rand() * DARK_STOPS.length),
       });
     }
 
@@ -133,14 +141,15 @@ export default function NebulyxParticleLogo() {
     const render = (dt) => {
       if (!reduceMotion) t += dt;
       ctx.clearRect(0, 0, width, height);
+      const stops = isLight ? LIGHT_STOPS : DARK_STOPS;
 
       // Ambient drifting stardust
       for (let i = 0; i < ambient.length; i++) {
         const a = ambient[i];
         const ax = (a.nx + Math.sin(t * a.speed + a.phase) * 0.02) * width;
         const ay = (a.ny + Math.cos(t * a.speed * 0.8 + a.phase) * 0.02) * height;
-        const c = SPECTRUM_STOPS[a.cIdx];
-        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.alpha})`;
+        const c = stops[a.cIdx];
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${(a.alpha * (isLight ? 1.25 : 1)).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(ax, ay, a.size, 0, Math.PI * 2);
         ctx.fill();
@@ -183,7 +192,7 @@ export default function NebulyxParticleLogo() {
         const drawY = homeY + p.dy;
 
         const shift = (p.gradPos + (reduceMotion ? 0 : Math.sin(t * 0.55) * 0.12)) % 1;
-        const [r, g, b] = sampleSpectrum(shift);
+        const [r, g, b] = sampleSpectrum(shift, stops);
         const pulse = reduceMotion ? 0.85 : 0.72 + 0.28 * Math.sin(t * 2 + p.phase);
 
         ctx.fillStyle = `rgba(${r},${g},${b},${pulse.toFixed(3)})`;
@@ -192,6 +201,17 @@ export default function NebulyxParticleLogo() {
         ctx.fill();
       }
     };
+
+    const syncTheme = () => {
+      const nextLight = document.documentElement.classList.contains('light');
+      if (nextLight !== isLight) {
+        isLight = nextLight;
+        if (reduceMotion) render(0);
+      }
+    };
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('nebulyx-theme-change', syncTheme);
 
     let last = performance.now();
     const tick = (now) => {
@@ -205,6 +225,8 @@ export default function NebulyxParticleLogo() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      obs.disconnect();
+      window.removeEventListener('nebulyx-theme-change', syncTheme);
       window.removeEventListener('resize', resize);
       canvas.removeEventListener('mousemove', onMove);
       canvas.removeEventListener('mouseleave', onLeave);
