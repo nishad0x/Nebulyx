@@ -4,6 +4,7 @@ import {
   motion,
   useInView,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -39,6 +40,30 @@ import { duckAmbientForVideo, playHoverCue, playStudioTick } from '../../utils/s
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
+
+/**
+ * Scroll-linked vertical & scale parallax container for multi-plane depth across the site.
+ */
+export function ParallaxPlane({ children, range = [-20, 20], scaleRange = null, className = '' }) {
+  const ref = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : range);
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    reduced || !scaleRange ? [1, 1, 1] : scaleRange
+  );
+
+  return (
+    <motion.div ref={ref} style={{ y, scale }} className={`will-change-transform ${className}`}>
+      {children}
+    </motion.div>
+  );
+}
 
 /**
  * Architectural split-mask headline reveal (descender-safe padding).
@@ -270,49 +295,124 @@ const CAPABILITY_VISUAL_SPECS = [
   },
 ];
 
+const HERO_PILLARS = [
+  { label: 'Web Architecture', color: '#4285f4' },
+  { label: 'AI Automations', color: '#989aff' },
+  { label: 'Social Growth', color: '#ba8bfc' },
+  { label: 'AI Search (AEO)', color: '#6fd19a' },
+];
+
 export function Welcome({ onBook }) {
   const [motionPaused, setMotionPaused] = useState(false);
+  const heroRef = useRef(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Multi-plane scroll exit parallax separating background field from foreground typography
+  const backdropY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 88]);
+  const backdropScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.07]);
+  const titleY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -52]);
+  const titleScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 0.96]);
+  const ctaY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -26]);
+  const stageOpacity = useTransform(scrollYProgress, [0, 0.84, 1], reduced ? [1, 1, 1] : [1, 1, 0.2]);
+
+  // Cursor-oriented micro-depth spring tracking mouse across the hero viewport
+  const rawPtrX = useMotionValue(0);
+  const rawPtrY = useMotionValue(0);
+  const ptrTitleX = useSpring(useTransform(rawPtrX, [-1, 1], [-6, 6]), { stiffness: 130, damping: 24 });
+  const ptrTitleY = useSpring(useTransform(rawPtrY, [-1, 1], [-4, 4]), { stiffness: 130, damping: 24 });
+  const ptrCtaX = useSpring(useTransform(rawPtrX, [-1, 1], [-9, 9]), { stiffness: 145, damping: 24 });
+  const ptrCtaY = useSpring(useTransform(rawPtrY, [-1, 1], [-6, 6]), { stiffness: 145, damping: 24 });
+
+  const handleHeroPointerMove = (e) => {
+    if (reduced || motionPaused) return;
+    const rect = heroRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    rawPtrX.set(((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2);
+    rawPtrY.set(((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2);
+  };
+
+  const resetHeroPointer = () => {
+    rawPtrX.set(0);
+    rawPtrY.set(0);
+  };
 
   return (
     <section
+      ref={heroRef}
       id="overview"
-      className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-x-clip bg-[#f7f8fb] dark:bg-black transition-colors duration-300"
+      onMouseMove={handleHeroPointerMove}
+      onMouseLeave={resetHeroPointer}
+      className="relative min-h-[92vh] flex flex-col items-center justify-center pt-24 pb-12 px-5 sm:px-8 overflow-hidden bg-[#f7f8fb] dark:bg-black transition-colors duration-300"
     >
-      {/* Animated Antigravity.google Vector-Field Particle Swarm */}
-      <AntigravityBackdrop paused={motionPaused} />
+      {/* Deeper Parallax Plane: Cursor-Oriented Magnetic Orbital Swarm */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: backdropY, scale: backdropScale }}
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+      >
+        <AntigravityBackdrop paused={motionPaused} />
+      </motion.div>
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <motion.h1
-          initial={{ opacity: 1, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, ease: FLOW_EASE }}
-          className="font-display font-medium text-[#111318] dark:text-white text-[clamp(3.25rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em]"
+      <motion.div style={{ opacity: stageOpacity }} className="relative z-10 max-w-4xl mx-auto text-center">
+        <motion.div style={reduced ? undefined : { x: ptrTitleX, y: ptrTitleY }} className="will-change-transform">
+          <motion.h1
+            style={{ y: titleY, scale: titleScale }}
+            initial={{ opacity: 1, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.58, ease: FLOW_EASE }}
+            className="font-display font-medium text-[#111318] dark:text-white text-[clamp(3.25rem,8vw,6.25rem)] leading-[0.98] tracking-[-0.04em]"
+          >
+            Nebulyx
+          </motion.h1>
+
+          <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal">
+            Your launch studio for fast websites, AI automations, social growth and AI search visibility.
+          </p>
+        </motion.div>
+
+        <motion.div
+          style={reduced ? { y: ctaY } : { x: ptrCtaX, y: ptrCtaY }}
+          className="will-change-transform"
         >
-          Nebulyx
-        </motion.h1>
+          <motion.div style={{ y: ctaY }}>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button type="button" onClick={onBook} className="btn-primary h-12 px-7 text-[16px]">
+                Book a scoping call
+              </button>
+              <a href="#work" className="btn-ghost h-12 px-6 text-[16px]">
+                Explore our work
+              </a>
+            </div>
 
-        <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal">
-          Your launch studio for fast websites, AI automations, social growth and AI search visibility.
-        </p>
+            <p className="mt-6 text-[14px] text-[#111318]/65 dark:text-white/60 leading-relaxed">
+              <a href="/ai-visibility-check/" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
+                Free AI visibility check
+              </a>
+              {' · '}
+              <a href="#faq" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
+                See FAQ
+              </a>
+            </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button type="button" onClick={onBook} className="btn-primary h-12 px-7 text-[16px]">
-            Book a scoping call
-          </button>
-          <a href="#work" className="btn-ghost h-12 px-6 text-[16px]">
-            Explore our work
-          </a>
-        </div>
-
-        <p className="mt-6 text-[14px] text-[#111318]/65 dark:text-white/60 leading-relaxed">
-          <a href="/ai-visibility-check/" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
-            Free AI visibility check
-          </a>
-          {' · '}
-          <a href="#faq" className="underline underline-offset-4 hover:text-[#111318] dark:hover:text-white transition-colors">
-            See FAQ
-          </a>
-        </p>
+            {/* Minimal Studio Capability Telemetry Strip (Zero boxed outlines) */}
+            <div className="mt-7 hidden sm:flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-[#111318]/55 dark:text-white/55">
+              {HERO_PILLARS.map((pillar) => (
+                <span key={pillar.label} className="inline-flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full ag-dot-live shrink-0"
+                    style={{ backgroundColor: pillar.color }}
+                  />
+                  <span>{pillar.label}</span>
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
 
         <motion.a
           href="#showcase"
@@ -323,7 +423,7 @@ export function Welcome({ onBook }) {
         >
           <ChevronDown className="w-5 h-5" />
         </motion.a>
-      </div>
+      </motion.div>
 
       <button
         type="button"
@@ -473,7 +573,7 @@ export function About() {
 
                   <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
                     <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
-                    <span>Interactive studio core · Click for reel & sound</span>
+                    <span>Hover to scatter · Click for reel & sound</span>
                   </span>
                 </div>
               </>
@@ -622,7 +722,8 @@ export function Services({ onBookService }) {
 
   return (
     <section id="services" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
-      <div
+      <ParallaxPlane
+        range={[-30, 30]}
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-10 h-[460px] flex items-center justify-center overflow-hidden"
       >
@@ -633,38 +734,46 @@ export function Services({ onBookService }) {
             filter: 'blur(110px)',
           }}
         />
-      </div>
+      </ParallaxPlane>
 
       <div className="relative z-10 max-w-[1200px] mx-auto">
-        <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
-            Five launch disciplines
-            <SparkAccent color="#4285f4" />
-          </MaskHeadline>
-          <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
-            Built to stand alone or ship together inside one fixed-scope sprint.
-          </p>
-        </motion.div>
+        <ParallaxPlane range={[-10, 10]}>
+          <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
+            <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
+              Five launch disciplines
+              <SparkAccent color="#4285f4" />
+            </MaskHeadline>
+            <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
+              Built to stand alone or ship together inside one fixed-scope sprint.
+            </p>
+          </motion.div>
+        </ParallaxPlane>
 
         <div className="mt-12 space-y-5">
           <div className="grid lg:grid-cols-2 gap-5">
             {topRow.map((service, i) => (
-              <DisciplineCard
-                key={service.id}
-                service={service}
-                onHover={() => setActiveIdx(i)}
-                onBook={() => onBookService?.(service.title)}
-              />
+              <ParallaxPlane key={service.id} range={i === 0 ? [12, -12] : [26, -26]} className="h-full flex">
+                <DisciplineCard
+                  service={service}
+                  onHover={() => setActiveIdx(i)}
+                  onBook={() => onBookService?.(service.title)}
+                />
+              </ParallaxPlane>
             ))}
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {bottomRow.map((service, i) => (
-              <DisciplineCard
+              <ParallaxPlane
                 key={service.id}
-                service={service}
-                onHover={() => setActiveIdx(i + 2)}
-                onBook={() => onBookService?.(service.title)}
-              />
+                range={i === 0 ? [-14, 14] : i === 1 ? [14, -14] : [26, -26]}
+                className="h-full flex"
+              >
+                <DisciplineCard
+                  service={service}
+                  onHover={() => setActiveIdx(i + 2)}
+                  onBook={() => onBookService?.(service.title)}
+                />
+              </ParallaxPlane>
             ))}
           </div>
         </div>
@@ -789,44 +898,39 @@ export function Process() {
           onMouseLeave={() => setHovered(false)}
           className="mt-12 grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-start"
         >
-          <div className="min-w-0 space-y-2">
-            {PROCESS_STEPS.map((step, i) => {
-              const active = activeStep === i;
-              return (
-                <button
-                  key={step.key}
-                  type="button"
-                  onClick={() => setActiveStep(i)}
-                  onMouseEnter={() => setActiveStep(i)}
-                  className={`relative isolate focus-ring w-full text-left px-6 py-5 rounded-2xl transition-transform duration-200 hover:translate-x-1 ${
-                    active ? 'translate-x-1' : 'hover:bg-white/70 dark:hover:bg-[#0e0f11]'
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="process-active-pill"
-                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-white dark:bg-[#161718] z-0 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center justify-between gap-4">
-                    <span
-                      className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
-                        active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
-                      }`}
-                    >
-                      {step.key}
-                    </span>
-                    <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
-                  </div>
-                  <p className="relative z-10 mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
-                </button>
-              );
-            })}
-          </div>
+          <ParallaxPlane range={[8, -8]} className="min-w-0">
+            <div className="min-w-0 space-y-2">
+              {PROCESS_STEPS.map((step, i) => {
+                const active = activeStep === i;
+                return (
+                  <button
+                    key={step.key}
+                    type="button"
+                    onClick={() => setActiveStep(i)}
+                    onMouseEnter={() => setActiveStep(i)}
+                    className={`relative focus-ring w-full text-left px-6 py-5 rounded-2xl transition-[transform,background-color] duration-200 hover:translate-x-1 ${
+                      active ? 'bg-white dark:bg-[#161718] translate-x-1' : 'hover:bg-white/70 dark:hover:bg-[#0e0f11]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <span
+                        className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
+                          active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
+                        }`}
+                      >
+                        {step.key}
+                      </span>
+                      <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
+                    </div>
+                    <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </ParallaxPlane>
 
-          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
+          <ParallaxPlane range={[20, -20]} className="min-w-0">
+            <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
@@ -900,7 +1004,8 @@ export function Process() {
               </div>
               <p className="text-[16px] text-[#111318]/80 dark:text-white/80 leading-relaxed">{spec.prompt}</p>
             </motion.div>
-          </div>
+            </div>
+          </ParallaxPlane>
         </motion.div>
       </div>
     </section>
@@ -938,7 +1043,8 @@ export function Work() {
           onMouseLeave={() => setHovered(false)}
           className="mt-12 grid lg:grid-cols-[1.05fr_0.95fr] gap-5 items-stretch"
         >
-          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
+          <ParallaxPlane range={[20, -20]} className="min-w-0 flex">
+            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
@@ -990,30 +1096,24 @@ export function Work() {
               </ul>
             </div>
           </div>
+          </ParallaxPlane>
 
-          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+          <ParallaxPlane range={[10, -10]} className="min-w-0 flex">
+            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {SERVICES_DATA.map((service, idx) => {
               const active = selectedIdx === idx;
               return (
                 <div
                   key={service.id}
                   onMouseEnter={() => setSelectedIdx(idx)}
-                  className={`relative isolate rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
-                    active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
+                  className={`relative rounded-2xl p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-4 transition-[transform,background-color] duration-200 ${
+                    active ? 'bg-[#ebeff5] dark:bg-[#1E1F20] translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="workflow-active-pill"
-                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] z-0 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
-                    className="relative z-10 focus-ring text-left flex-1 min-w-0"
+                    className="focus-ring text-left flex-1 min-w-0"
                   >
                     <p
                       className={`font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
@@ -1031,7 +1131,7 @@ export function Work() {
 
                   <a
                     href={serviceHref(service)}
-                    className={`relative z-10 focus-ring shrink-0 rounded-full h-10 px-4 text-[14px] font-medium inline-flex items-center transition-colors ${
+                    className={`focus-ring shrink-0 rounded-full h-10 px-4 text-[14px] font-medium inline-flex items-center transition-colors ${
                       active
                         ? 'bg-[#111318] text-white hover:bg-[#252a36] dark:bg-white dark:text-black dark:hover:bg-[#e8eaed]'
                         : 'bg-[#e3e8f0] text-[#111318]/85 hover:text-[#111318] dark:bg-[#26282a] dark:text-white/85 dark:hover:text-white'
@@ -1043,6 +1143,7 @@ export function Work() {
               );
             })}
           </div>
+          </ParallaxPlane>
         </motion.div>
       </div>
     </section>
@@ -1562,7 +1663,8 @@ export function Studio({ onBookService }) {
           </motion.div>
         </motion.div>
 
-        {/* Interactive 3D Fanned Card Deck Stage (drag/swipe, keyboard, click, 3D hover tilt) */}
+          {/* Interactive 3D Fanned Card Deck Stage (drag/swipe, keyboard, click, 3D hover tilt) */}
+          <ParallaxPlane range={[26, -24]} scaleRange={[0.96, 1.02, 0.99]}>
         <div
           tabIndex={0}
           role="region"
@@ -1633,6 +1735,7 @@ export function Studio({ onBookService }) {
             })}
           </div>
         </div>
+          </ParallaxPlane>
 
         {/* Interactive Deck Navigation Dock & Smooth Progress Indicator */}
         <div className="mt-6 flex flex-col items-center gap-4 text-center">
@@ -1845,7 +1948,8 @@ export function Testimonials() {
           className="mt-10 sm:mt-12 grid lg:grid-cols-[1.15fr_0.85fr] gap-5 items-stretch"
         >
           {/* Left Animated Spotlight Review Card with Minimal Directional Arrow Controls */}
-          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
+          <ParallaxPlane range={[20, -20]} className="min-w-0 flex">
+            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2.5">
@@ -1938,9 +2042,11 @@ export function Testimonials() {
               </div>
             </motion.div>
           </div>
+          </ParallaxPlane>
 
           {/* Right Reviewer Selector Rail */}
-          <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+          <ParallaxPlane range={[8, -8]} className="min-w-0 flex">
+            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {DEMO_REVIEWS.map((review, idx) => {
               const active = idx === activeIdx;
               return (
@@ -1949,19 +2055,11 @@ export function Testimonials() {
                   type="button"
                   onClick={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
                   onMouseEnter={() => selectReview(idx, idx >= activeIdx ? 1 : -1)}
-                  className={`relative isolate focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-transform duration-200 ${
-                    active ? 'translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
+                  className={`relative focus-ring w-full text-left rounded-2xl p-4 flex items-center justify-between gap-4 transition-[transform,background-color] duration-200 ${
+                    active ? 'bg-[#ebeff5] dark:bg-[#1E1F20] translate-x-1' : 'hover:bg-[#f4f6fa] dark:hover:bg-[#191b1d]'
                   }`}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="review-active-pill"
-                      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                      className="absolute inset-0 rounded-2xl bg-[#ebeff5] dark:bg-[#1E1F20] z-0 pointer-events-none"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <MinimalAvatar {...review.avatar} size={44} />
                     <div className="min-w-0">
                       <p className={`text-[16px] font-medium truncate ${active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/70 dark:text-white/70'}`}>
@@ -1971,7 +2069,7 @@ export function Testimonials() {
                     </div>
                   </div>
                   <ArrowRight
-                    className={`relative z-10 w-4 h-4 shrink-0 transition-all duration-200 ${
+                    className={`w-4 h-4 shrink-0 transition-all duration-200 ${
                       active ? 'text-[#111318] dark:text-white translate-x-0.5' : 'text-[#111318]/30 dark:text-white/30'
                     }`}
                   />
@@ -1979,6 +2077,7 @@ export function Testimonials() {
               );
             })}
           </div>
+          </ParallaxPlane>
         </motion.div>
       </div>
     </section>
@@ -2031,7 +2130,8 @@ export function Contact({ onBook }) {
           <SocialIconRow />
         </div>
 
-        {/* Antigravity kinetic wordmark inspired by antigravity.google footer */}
+        {/* Antigravity kinetic wordmark with scroll-driven panoramic rise */}
+        <ParallaxPlane range={[34, 0]} scaleRange={[0.93, 1, 1]}>
         <div
           aria-hidden="true"
           className="mt-14 pt-6 flex items-center justify-center overflow-hidden select-none"
@@ -2060,6 +2160,7 @@ export function Contact({ onBook }) {
             ))}
           </div>
         </div>
+        </ParallaxPlane>
       </div>
     </footer>
   );

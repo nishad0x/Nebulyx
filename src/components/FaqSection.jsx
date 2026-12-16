@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { FAQS } from '../data/faqs';
 import { CONTACT } from '../data/contact';
-import { MaskHeadline, SparkAccent } from './site/Sections';
+import { MaskHeadline, ParallaxPlane, SparkAccent } from './site/Sections';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 
@@ -13,12 +13,12 @@ export default function FaqSection() {
   return (
     <section id="faq" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[0.82fr_1.18fr] gap-10 lg:gap-12 items-start">
+        <ParallaxPlane range={[-10, 10]} className="lg:sticky lg:top-24">
         <motion.div
           initial={{ y: 12 }}
           whileInView={{ y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: FLOW_EASE }}
-          className="lg:sticky lg:top-24"
         >
           <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Questions?
@@ -48,7 +48,9 @@ export default function FaqSection() {
             </a>
           </div>
         </motion.div>
+        </ParallaxPlane>
 
+        <ParallaxPlane range={[22, -22]} className="min-w-0">
         <div className="space-y-3 min-w-0">
           {FAQS.map((item, idx) => {
             const isOpen = openIndex === idx;
@@ -105,6 +107,7 @@ export default function FaqSection() {
             );
           })}
         </div>
+        </ParallaxPlane>
       </div>
     </section>
   );

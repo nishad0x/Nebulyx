@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import SiteNav from './components/site/SiteNav';
 import { Welcome, About, Services, Process, Work, Studio, Testimonials, Contact } from './components/site/Sections';
 import FaqSection from './components/FaqSection';
@@ -12,6 +12,63 @@ import { SERVICE_PAGES } from './data/servicePages';
 import { ARTICLES } from './data/journal';
 
 const SECTION_IDS = ['overview', 'showcase', 'services', 'process', 'tools', 'work', 'reviews', 'faq'];
+
+function GlobalParallaxAura() {
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const y1 = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -160]);
+  const y2 = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [40, -260]);
+  const y3 = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [90, -190]);
+
+  return (
+    <div aria-hidden="true" className="flow-aura-layer">
+      <motion.div style={{ y: y1 }} className="absolute inset-0">
+        <div
+          className="flow-aura-blob"
+          style={{
+            width: '48vw',
+            height: '48vw',
+            maxWidth: 680,
+            maxHeight: 680,
+            top: '-10%',
+            left: '8%',
+            backgroundColor: '#4285f4',
+          }}
+        />
+      </motion.div>
+      <motion.div style={{ y: y2 }} className="absolute inset-0">
+        <div
+          className="flow-aura-blob"
+          style={{
+            width: '44vw',
+            height: '44vw',
+            maxWidth: 620,
+            maxHeight: 620,
+            top: '32%',
+            right: '-6%',
+            animationDelay: '-6s',
+            backgroundColor: '#989aff',
+          }}
+        />
+      </motion.div>
+      <motion.div style={{ y: y3 }} className="absolute inset-0">
+        <div
+          className="flow-aura-blob"
+          style={{
+            width: '42vw',
+            height: '42vw',
+            maxWidth: 600,
+            maxHeight: 600,
+            bottom: '6%',
+            left: '22%',
+            animationDelay: '-11s',
+            backgroundColor: '#5e97f6',
+          }}
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 function normalizePath(raw) {
   if (!raw || raw === '/index.html') return '/';
@@ -200,47 +257,8 @@ export default function App() {
       default:
         return (
           <div className="relative min-h-screen bg-[#f7f8fb] text-[#111318] dark:bg-black dark:text-white font-sans antialiased overflow-x-clip">
-            {/* Google Flow Ambient Optical Circles (Flat Fills + Gaussian Blur, Zero Gradients) */}
-            <div aria-hidden="true" className="flow-aura-layer">
-              <div
-                className="flow-aura-blob"
-                style={{
-                  width: '48vw',
-                  height: '48vw',
-                  maxWidth: 680,
-                  maxHeight: 680,
-                  top: '-10%',
-                  left: '8%',
-                  backgroundColor: '#4285f4',
-                }}
-              />
-              <div
-                className="flow-aura-blob"
-                style={{
-                  width: '44vw',
-                  height: '44vw',
-                  maxWidth: 620,
-                  maxHeight: 620,
-                  top: '32%',
-                  right: '-6%',
-                  animationDelay: '-6s',
-                  backgroundColor: '#989aff',
-                }}
-              />
-              <div
-                className="flow-aura-blob"
-                style={{
-                  width: '42vw',
-                  height: '42vw',
-                  maxWidth: 600,
-                  maxHeight: 600,
-                  bottom: '6%',
-                  left: '22%',
-                  animationDelay: '-11s',
-                  backgroundColor: '#5e97f6',
-                }}
-              />
-            </div>
+            {/* Google Flow Ambient Optical Circles with Multi-Plane Scroll Parallax */}
+            <GlobalParallaxAura />
 
             <SiteNav activeId={activeId} onBook={() => book()} />
 

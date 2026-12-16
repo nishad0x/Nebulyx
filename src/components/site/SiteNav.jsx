@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: 'About Us', href: '/about/', id: 'about' },
 ];
 
-function AmbientSoundToggle() {
+function AmbientSoundToggle({ className = '' }) {
   const [playing, setPlaying] = useState(() => isAmbientPlaying());
 
   useEffect(() => subscribeAmbientAudio(setPlaying), []);
@@ -27,7 +27,7 @@ function AmbientSoundToggle() {
       aria-pressed={playing}
       title={playing ? 'Mute ambient score' : 'Play ambient score'}
       data-sound-toggle
-      className="focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:bg-[#dfe5ef] hover:text-[#111318] dark:bg-[#161718] dark:text-white/80 dark:hover:bg-[#232528] dark:hover:text-white grid place-items-center transition-colors shrink-0"
+      className={`focus-ring w-9 h-9 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:bg-[#dfe5ef] hover:text-[#111318] dark:bg-[#161718] dark:text-white/80 dark:hover:bg-[#232528] dark:hover:text-white grid place-items-center transition-colors shrink-0 ${className}`}
     >
       {playing ? (
         <span aria-hidden="true" className="inline-flex items-end gap-[2.5px] h-3.5">
@@ -74,11 +74,11 @@ export default function SiteNav({ activeId, onBook }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-[#f7f8fb]/85 dark:bg-black/80 backdrop-blur-xl transition-colors duration-200">
-      <div className="mx-auto max-w-[1200px] h-[68px] px-5 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 min-w-0">
+      <div className="mx-auto max-w-[1200px] h-[68px] px-4 sm:px-8 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 min-w-0">
         <a
           href="#overview"
           aria-label="Nebulyx home"
-          className="focus-ring justify-self-start shrink-0 inline-flex items-center rounded-full py-1"
+          className="focus-ring justify-self-start min-w-0 shrink inline-flex items-center rounded-full py-1"
         >
           <NebulyxLogo />
         </a>
@@ -108,14 +108,14 @@ export default function SiteNav({ activeId, onBook }) {
         </nav>
 
         {/* Right: Minimal Sound & Theme Switchers + Primary Action CTA */}
-        <div className="flex justify-self-end items-center gap-2 shrink-0">
-          <AmbientSoundToggle />
+        <div className="flex justify-self-end items-center gap-1.5 sm:gap-2 shrink-0">
+          <AmbientSoundToggle className="hidden sm:grid" />
           <ThemeToggle />
 
           <button
             type="button"
             onClick={onBook}
-            className="btn-primary h-9 sm:h-10 px-4 sm:px-5 text-[14px] whitespace-nowrap"
+            className="btn-primary h-9 sm:h-10 px-3.5 sm:px-5 text-[13px] sm:text-[14px] whitespace-nowrap"
           >
             Book a call
           </button>
@@ -155,14 +155,15 @@ export default function SiteNav({ activeId, onBook }) {
               </a>
             ))}
           </div>
-          <div className="mt-3">
+          <div className="mt-3 flex items-center gap-2">
+            <AmbientSoundToggle className="shrink-0" />
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 onBook();
               }}
-              className="btn-primary h-10 w-full px-4 text-[14px]"
+              className="btn-primary h-10 flex-1 px-4 text-[14px]"
             >
               Book a scoping call
             </button>
