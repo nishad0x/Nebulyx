@@ -21,8 +21,6 @@ import {
   Play,
   Sparkles,
   Check,
-  Volume2,
-  VolumeX,
   X,
   Star,
   Quote,
@@ -36,7 +34,6 @@ import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
 import { useTheme } from '../../utils/theme';
-import { duckAmbientForVideo, playHoverCue, playStudioTick } from '../../utils/studioSound';
 
 const FLOW_EASE = [0.22, 1, 0.36, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
@@ -458,7 +455,6 @@ export function About() {
   const [reelOpen, setReelOpen] = useState(false);
   const [reelPaused, setReelPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [videoTime, setVideoTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(15);
   const videoRef = useRef(null);
@@ -467,22 +463,13 @@ export function About() {
   const videoSrc = theme === 'light' ? '/studio-preview-light.mp4' : '/studio-preview-dark.mp4';
   const posterSrc = theme === 'light' ? '/studio-poster-light.png' : '/studio-poster-dark.png';
 
-  useEffect(() => {
-    duckAmbientForVideo(reelOpen && !reelPaused && !isMuted);
-    return () => duckAmbientForVideo(false);
-  }, [reelOpen, reelPaused, isMuted]);
-
   const startReelPlayback = () => {
     const v = videoRef.current;
     if (!v) return;
-    v.muted = isMuted;
+    v.muted = true;
     const p = v.play();
     if (p && typeof p.catch === 'function') {
-      p.catch(() => {
-        v.muted = true;
-        setIsMuted(true);
-        v.play().catch(() => {});
-      });
+      p.catch(() => {});
     }
   };
 
@@ -494,16 +481,9 @@ export function About() {
     setVideoReady(false);
   }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!reelOpen || !v) return;
-    v.muted = isMuted;
-  }, [reelOpen, isMuted]);
-
   const togglePlayPause = () => {
     const v = videoRef.current;
     if (!v) return;
-    if (!isMuted) playStudioTick(920);
     if (v.paused) {
       setReelPaused(false);
       startReelPlayback();
@@ -513,17 +493,9 @@ export function About() {
     }
   };
 
-  const toggleMute = () => {
-    const nextMuted = !isMuted;
-    setIsMuted(nextMuted);
-    if (videoRef.current) videoRef.current.muted = nextMuted;
-    if (!nextMuted) playStudioTick(1040);
-  };
-
   const seekTo = (t) => {
     const v = videoRef.current;
     if (!v) return;
-    if (!isMuted) playStudioTick(980);
     const clamped = Math.max(0, Math.min(videoDuration || 15, t));
     v.currentTime = clamped;
     setVideoTime(clamped);
@@ -558,7 +530,6 @@ export function About() {
                   <button
                     type="button"
                     onClick={() => {
-                      playStudioTick(880);
                       setReelPaused(false);
                       setVideoReady(false);
                       setVideoTime(0);
@@ -573,7 +544,7 @@ export function About() {
 
                   <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
                     <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
-                    <span>Hover to scatter · Click for reel & sound</span>
+                    <span>Hover to scatter · Click to preview</span>
                   </span>
                 </div>
               </>
@@ -590,6 +561,7 @@ export function About() {
                 <video
                   ref={videoRef}
                   src={videoSrc}
+                  muted
                   playsInline
                   loop
                   preload="auto"
@@ -642,16 +614,6 @@ export function About() {
                   </div>
 
                   <div className="pointer-events-auto ml-auto flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      aria-label={isMuted ? 'Unmute studio audio' : 'Mute studio audio'}
-                      title={isMuted ? 'Unmute sound' : 'Mute sound'}
-                      className="focus-ring w-9 h-9 rounded-full bg-white/85 text-[#111318] hover:bg-white dark:bg-[#161718]/85 dark:text-white dark:hover:bg-[#232528] backdrop-blur-md grid place-items-center transition-colors"
-                    >
-                      {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                    </button>
-
                     <button
                       type="button"
                       onClick={togglePlayPause}
@@ -807,7 +769,6 @@ function DisciplineCard({ service, onHover, onBook }) {
       onMouseEnter={() => {
         setHovered(true);
         onHover?.();
-        playHoverCue(920);
       }}
       onMouseLeave={() => setHovered(false)}
       onFocus={onHover}

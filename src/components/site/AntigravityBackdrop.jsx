@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { isAmbientPlaying, subscribeAmbientAudio } from '../../utils/studioSound';
 
 // Cursor-oriented magnetic orbital swarm behind the Home Hero (Nebulyx):
 // 460+ chromatic gravity vectors with smooth pointer lensing, optical radial curl,
-// serene typography safety zone, and subtle ambient-audio reactivity across Dark & Light themes.
+// and serene typography safety zone across Dark & Light themes.
 const DARK_SPECTRUM = [
   [66, 133, 244],   // Cobalt Blue
   [152, 154, 255],  // Flow Iris
@@ -39,8 +38,6 @@ export default function AntigravityBackdrop({ paused = false }) {
 
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     let isLight = document.documentElement.classList.contains('light');
-    let audioActive = isAmbientPlaying();
-    let audioBoost = audioActive ? 1 : 0;
     let raf = 0;
     let width = 0;
     let height = 0;
@@ -101,10 +98,6 @@ export default function AntigravityBackdrop({ paused = false }) {
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mouseleave', onLeave);
 
-    const unsubAudio = subscribeAmbientAudio((playing) => {
-      audioActive = playing;
-    });
-
     let t = 2.1;
 
     const drawFrame = (timeSec) => {
@@ -117,8 +110,6 @@ export default function AntigravityBackdrop({ paused = false }) {
       } else {
         smoothPtr.strength = lerp(smoothPtr.strength, 0, 0.045);
       }
-
-      audioBoost = lerp(audioBoost, audioActive && !pausedRef.current ? 1 : 0, 0.05);
 
       const cx = width * 0.5;
       const cy = height * 0.5;
@@ -159,7 +150,7 @@ export default function AntigravityBackdrop({ paused = false }) {
       }
 
       // Rotating dual-crest chromatic swarm wave
-      const waveAngle = timeSec * (0.46 + audioBoost * 0.08);
+      const waveAngle = timeSec * 0.46;
       const waveX = 0.5 + Math.cos(waveAngle) * 0.28;
       const waveY = 0.5 + Math.sin(waveAngle * 0.85) * 0.22;
       const palette = isLight ? LIGHT_SPECTRUM : DARK_SPECTRUM;
@@ -168,7 +159,7 @@ export default function AntigravityBackdrop({ paused = false }) {
         const p = particles[i];
 
         const curAngle = p.angle + timeSec * p.orbitSpeed;
-        const breathe = Math.sin(timeSec * p.radialFreq + p.phase) * (0.032 + audioBoost * 0.01);
+        const breathe = Math.sin(timeSec * p.radialFreq + p.phase) * 0.032;
         const rx = (p.distNorm + breathe) * radiusScale * 0.92;
         const ry = (p.distNorm + breathe) * radiusScale * 0.70;
 
@@ -213,7 +204,7 @@ export default function AntigravityBackdrop({ paused = false }) {
         const edgeFade = Math.min(1, Math.max(0, Math.min(edgeX, edgeY)));
 
         const wdist = Math.hypot(px / Math.max(1, width) - waveX, py / Math.max(1, height) - waveY);
-        const waveBoost = Math.max(0, 1 - wdist / 0.35) + audioBoost * 0.12 + cursorGlow * 0.32;
+        const waveBoost = Math.max(0, 1 - wdist / 0.35) + cursorGlow * 0.32;
 
         const col = palette[p.colorIdx];
         const hueCycle = (curAngle + timeSec * 0.4) % (Math.PI * 2);
@@ -284,7 +275,6 @@ export default function AntigravityBackdrop({ paused = false }) {
     return () => {
       cancelAnimationFrame(raf);
       obs.disconnect();
-      unsubAudio();
       window.removeEventListener('nebulyx-theme-change', syncTheme);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
