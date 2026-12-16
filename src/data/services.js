@@ -25,7 +25,7 @@ export const SERVICES_DATA = [
       "Analytics so you can see what visitors do"
     ],
     gradient: "from-cyan-500/20 via-blue-500/10 to-transparent",
-    accentColor: "#06b6d4"
+    accentColor: "#0064e0"
   },
   {
     id: "platform-automation",
@@ -53,7 +53,7 @@ export const SERVICES_DATA = [
       "A simple dashboard showing what ran and what needs attention"
     ],
     gradient: "from-indigo-500/20 via-purple-500/10 to-transparent",
-    accentColor: "#6366f1"
+    accentColor: "#4285f4"
   },
   {
     id: "social-enhancement",
@@ -81,7 +81,7 @@ export const SERVICES_DATA = [
       "A short report every two weeks on what is working"
     ],
     gradient: "from-purple-500/20 via-pink-500/10 to-transparent",
-    accentColor: "#a855f7"
+    accentColor: "#989aff"
   },
   {
     id: "aeo-geo-marketing",

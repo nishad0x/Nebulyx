@@ -14,7 +14,10 @@
     --flow-blue: #4285f4;
     --flow-iris: #989aff;
     --flow-violet: #ba8bfc;
-    --flow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --flow-cobalt: #4285f4;
+    --flow-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+    --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
   }
 
   html {
@@ -37,6 +40,7 @@
     --flow-blue: #1a73e8;
     --flow-iris: #3b55e6;
     --flow-violet: #6d4aff;
+    --flow-cobalt: #0064e0;
   }
 
   body {
@@ -98,21 +102,41 @@ html.light ::selection {
   color: #000000;
   font-weight: 500;
   letter-spacing: -0.01em;
-  transition: transform 0.25s var(--flow-ease), background-color 0.2s ease;
+  transition: transform 0.22s var(--flow-ease), background-color 0.18s ease;
 }
 .btn-primary:hover {
   background-color: #e8eaed;
   transform: translateY(-1px);
 }
 .btn-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.975);
 }
 html.light .btn-primary {
-  background-color: #111318;
+  background-color: #000000;
   color: #ffffff;
 }
 html.light .btn-primary:hover {
-  background-color: #252a36;
+  background-color: #24272d;
+}
+
+.btn-buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: #0064e0;
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.22s var(--flow-ease), background-color 0.18s ease;
+}
+.btn-buy:hover {
+  background-color: #0457cb;
+  transform: translateY(-1px);
+}
+.btn-buy:active {
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-ghost {
@@ -194,18 +218,18 @@ html.light .flow-nav-glass {
 }
 
 .flow-surface {
-  background-color: #141517;
-  border-radius: 28px;
-  transition: background-color 0.3s ease, transform 0.38s var(--flow-ease);
+  background-color: #121316;
+  border-radius: 32px;
+  transition: background-color 0.26s ease, transform 0.36s var(--flow-ease);
 }
 .flow-surface:hover {
-  background-color: #191b1e;
+  background-color: #17191e;
 }
 html.light .flow-surface {
   background-color: #ffffff;
 }
 html.light .flow-surface:hover {
-  background-color: #f1f4fa;
+  background-color: #f1f4f7;
 }
 
 /* ---- Google Flow Chromatic Ambient Glow (Pure Flat Color + Optical Blur) ---- */
@@ -647,73 +671,66 @@ html.light .service-visual {
 .sv-d3 { animation-delay: 0.9s; }
 .sv-d4 { animation-delay: 1.35s; }
 .sv-d5 { animation-delay: 1.8s; }
-.sv-build { animation: svBuild 8s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-type { animation: svType 8s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-cursor { animation: svCursor 8s cubic-bezier(0.4, 0, 0.2, 1) infinite both; }
+.sv-build { animation: svBuild 8s var(--flow-ease) infinite both; }
+.sv-type { animation: svType 8s var(--flow-ease) infinite both; }
+.sv-cursor { animation: svCursor 8s var(--ease-in-out) infinite both; }
 .sv-ripple { animation: svRipple 8s ease-out infinite both; }
-.sv-ring { stroke-dasharray: 120 120; animation: svRing 8s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-phone { animation: svPhone 8s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-hub { animation: svHub 3.2s ease-in-out infinite alternate both; }
-.sv-float { animation: svFloat 4.4s ease-in-out infinite alternate both; }
+.sv-ring { stroke-dasharray: 120 120; animation: svRing 8s var(--flow-ease) infinite both; }
+.sv-phone { animation: svPhone 8s var(--flow-ease) infinite both; }
+.sv-hub { animation: svHub 3.2s var(--ease-soft) infinite alternate both; }
+.sv-float { animation: svFloat 4.8s var(--ease-soft) infinite alternate both; }
 .sv-progress { transform-origin: left center; animation: svProgress 4.4s linear infinite both; }
 .sv-rise { animation: svRise 3.6s ease-out infinite both; }
 .sv-blink { animation: svBlink 1.1s steps(2, start) infinite; }
-.sv-spark { animation: svSpark 6s cubic-bezier(0.2, 0, 0, 1) infinite; }
-.sv-slide { animation: svSlide 6s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-drop { animation: svDrop 6s cubic-bezier(0.34, 1.4, 0.64, 1) infinite both; }
+.sv-spark { animation: svSpark 6s var(--flow-ease) infinite; }
+.sv-slide { animation: svSlide 6s var(--flow-ease) infinite both; }
+.sv-drop { animation: svDrop 6s var(--flow-ease) infinite both; }
 @keyframes svBuild {
-  0% { opacity: 0; transform: translateY(calc(var(--sv-amp) * 22px)) scale(0.96); }
-  12%, 84% { opacity: 1; transform: none; }
-  95%, 100% { opacity: 0; transform: translateY(calc(var(--sv-amp) * -8px)); }
+  0%, 100% { opacity: 1; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(calc(var(--sv-amp) * -3px)) scale(1.008); }
 }
 @keyframes svType {
-  0% { opacity: 0; transform: scaleX(0); transform-origin: left center; }
-  12%, 84% { opacity: 1; transform: none; transform-origin: left center; }
-  95%, 100% { opacity: 0; transform-origin: left center; }
+  0%, 100% { opacity: 1; transform: scaleX(1); transform-origin: left center; }
+  45% { opacity: 0.72; transform: scaleX(0.92); transform-origin: left center; }
 }
 @keyframes svCursor {
-  0%, 28% { transform: translate(calc(var(--sv-amp) * 90px), calc(var(--sv-amp) * 70px)); opacity: 0; }
-  34% { opacity: 1; }
-  48%, 52% { transform: none; opacity: 1; }
-  55% { transform: scale(0.82); }
-  58%, 84% { transform: none; opacity: 1; }
-  95%, 100% { opacity: 0; }
+  0%, 100% { transform: translate(calc(var(--sv-amp) * 42px), calc(var(--sv-amp) * 32px)); opacity: 1; }
+  42%, 52% { transform: none; opacity: 1; }
+  56% { transform: scale(0.86); opacity: 1; }
+  62% { transform: none; opacity: 1; }
 }
 @keyframes svRipple {
-  0%, 54% { opacity: 0; transform: scale(0.2); }
-  56% { opacity: 0.55; }
-  72%, 100% { opacity: 0; transform: scale(1.6); }
+  0%, 52% { opacity: 0; transform: scale(0.35); }
+  58% { opacity: 0.55; }
+  85%, 100% { opacity: 0; transform: scale(1.55); }
 }
 @keyframes svRing {
-  0%, 20% { stroke-dashoffset: 120; }
-  60%, 88% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 0; opacity: 0; }
+  0%, 15% { stroke-dashoffset: 38; }
+  60%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 38; }
 }
 @keyframes svPhone {
-  0%, 30% { opacity: 0; transform: translate(calc(var(--sv-amp) * 40px), 0) rotate(6deg); }
-  44%, 86% { opacity: 1; transform: rotate(4deg); }
-  97%, 100% { opacity: 0; transform: translate(calc(var(--sv-amp) * 20px), 0) rotate(6deg); }
+  0%, 100% { opacity: 1; transform: translateY(0) rotate(3.5deg); }
+  50% { opacity: 1; transform: translateY(calc(var(--sv-amp) * -5px)) rotate(2deg); }
 }
-.sv-pulse-line { stroke-dasharray: 18 82; animation: svPulseLine 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite both; }
+.sv-pulse-line { stroke-dasharray: 18 82; animation: svPulseLine 2.8s var(--ease-in-out) infinite both; }
 .sv-ring-pulse { animation: svRingPulse 3.2s ease-out infinite both; }
-.sv-toast { animation: svToast 7s cubic-bezier(0.2, 0, 0, 1) infinite both; }
-.sv-badge { animation: svBadge 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite both; }
-.sv-like { animation: svLike 2.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite both; }
+.sv-toast { animation: svToast 4.4s var(--ease-soft) infinite alternate both; }
+.sv-badge { animation: svBadge 4.8s var(--ease-soft) infinite alternate both; }
+.sv-like { animation: svLike 2.2s var(--flow-ease) infinite both; }
 @keyframes svPulseLine { from { stroke-dashoffset: 100; } to { stroke-dashoffset: -100; } }
-@keyframes svRingPulse { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes svRingPulse { 0% { transform: scale(0.9); opacity: 0.65; } 100% { transform: scale(1.95); opacity: 0; } }
 @keyframes svToast {
-  0%, 22% { opacity: 0; transform: translateY(calc(var(--sv-amp) * 26px)) scale(0.94); }
-  32%, 86% { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; transform: translateY(calc(var(--sv-amp) * -10px)); }
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: translateY(calc(var(--sv-amp) * -4px)); }
 }
 @keyframes svBadge {
-  0%, 46% { opacity: 0; transform: scale(0.4); }
-  56%, 88% { opacity: 1; transform: none; }
-  98%, 100% { opacity: 0; transform: scale(0.9); }
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.03); }
 }
-@keyframes svLike { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.35); } 80% { transform: scale(0.95); } }
-@keyframes svHub { to { transform: scale(1.05); } }
-@keyframes svFloat { to { transform: translateY(calc(var(--sv-amp) * -12px)); } }
+@keyframes svLike { 0%, 60%, 100% { transform: none; } 70% { transform: scale(1.2); } 80% { transform: scale(0.96); } }
+@keyframes svHub { to { transform: scale(1.04); } }
+@keyframes svFloat { to { transform: translateY(calc(var(--sv-amp) * -8px)); } }
 @keyframes svProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes svRise {
   0% { opacity: 0; transform: translateY(10px); }
@@ -723,14 +740,12 @@ html.light .service-visual {
 @keyframes svBlink { to { visibility: hidden; } }
 @keyframes svSpark { to { transform: rotate(90deg); } }
 @keyframes svSlide {
-  0% { opacity: 0; transform: translate(-46px, 26px); }
-  16%, 84% { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; transform: translate(46px, -26px); }
+  0%, 100% { opacity: 1; transform: translate(0, 0); }
+  50% { opacity: 1; transform: translate(4px, -4px); }
 }
 @keyframes svDrop {
-  0% { opacity: 0; transform: translateY(calc(var(--sv-amp) * -60px)); }
-  18%, 84% { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; }
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(calc(var(--sv-amp) * -5px)); }
 }
 
 .faq-item summary { list-style: none; }
@@ -795,27 +810,27 @@ html.light .service-visual {
   animation: agDotPulse 2.4s ease-in-out infinite;
 }
 
-/* Crisp Antigravity cadence tuning & tactile hover zoom for all 5 ServiceVisual SVGs */
+/* Crisp Expo-Out hardware cadence & subtle zoom for ServiceVisual SVGs */
 .sv-svg {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: center;
 }
 
 .group:hover .sv-svg {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 
-.sv-build { animation-duration: 3.4s; }
-.sv-type { animation-duration: 2.8s; }
-.sv-cursor { animation-duration: 2.6s; }
-.sv-ripple { animation-duration: 2.4s; }
-.sv-ring { animation-duration: 3.2s; }
-.sv-phone { animation-duration: 3.4s; }
-.sv-pulse-line { animation-duration: 2.2s; }
-.sv-float { animation-duration: 3.2s; }
-.sv-badge { animation-duration: 2.8s; }
-.sv-slide { animation-duration: 3s; }
-.sv-drop { animation-duration: 2.8s; }
+.sv-build { animation-duration: 3.8s; }
+.sv-type { animation-duration: 3.2s; }
+.sv-cursor { animation-duration: 3.0s; }
+.sv-ripple { animation-duration: 2.8s; }
+.sv-ring { animation-duration: 3.6s; }
+.sv-phone { animation-duration: 3.8s; }
+.sv-pulse-line { animation-duration: 2.4s; }
+.sv-float { animation-duration: 3.6s; }
+.sv-badge { animation-duration: 3.2s; }
+.sv-slide { animation-duration: 3.4s; }
+.sv-drop { animation-duration: 3.2s; }
 
 @media (prefers-reduced-motion: reduce) {
   .ag-caret,

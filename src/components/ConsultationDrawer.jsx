@@ -5,7 +5,7 @@ import { SERVICES_DATA } from '../data/services';
 import { CONTACT } from '../data/contact';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
-const field = 'w-full px-4 py-3 bg-[#f7f8fb] dark:bg-black/60 border border-[#111318]/[0.14] dark:border-white/[0.14] rounded-2xl text-[15px] text-[#111318] dark:text-white placeholder:text-[#111318]/40 dark:placeholder:text-white/35 focus:outline-none focus:border-[#1a73e8] dark:focus:border-[#989aff] transition-colors';
+const field = 'w-full px-4 py-3 bg-[#f7f8fb] dark:bg-black/60 border border-[#111318]/[0.14] dark:border-white/[0.14] rounded-2xl text-[15px] text-[#111318] dark:text-white placeholder:text-[#111318]/40 dark:placeholder:text-white/35 focus:outline-none focus:border-[#0064e0] dark:focus:border-[#4285f4] transition-colors';
 const chip = (on) =>
   `focus-ring px-3.5 py-2.5 rounded-full text-[13px] font-medium border text-center transition-colors cursor-pointer ${
     on
@@ -93,7 +93,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
         role="dialog"
         aria-modal="true"
         aria-labelledby="consult-title"
-        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-[28px] bg-white/95 dark:bg-[#161718]/95 border border-[#111318]/[0.1] dark:border-white/[0.14] p-6 sm:p-8 shadow-[0_28px_80px_rgba(17,19,24,0.18)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+        className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-[32px] bg-white/95 dark:bg-[#141518]/95 border border-[#111318]/[0.1] dark:border-white/[0.12] p-6 sm:p-8 shadow-[0_28px_80px_rgba(17,19,24,0.18)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
       >
         <button
           type="button"
@@ -216,7 +216,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
                 <div role="alert" className="text-[14px] text-[#c5221f] dark:text-[#ff8a8a]">{error}</div>
               )}
 
-              <button type="submit" disabled={isSubmitting} className="btn-primary w-full justify-center h-12 text-[15px] disabled:opacity-60 disabled:cursor-wait">
+              <button type="submit" disabled={isSubmitting} className="btn-buy w-full justify-center h-12 text-[15px] disabled:opacity-60 disabled:cursor-wait">
                 {isSubmitting ? 'Sending…' : 'Send request'}
               </button>
 

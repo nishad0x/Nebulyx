@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { FAQS } from '../data/faqs';
 import { CONTACT } from '../data/contact';
-import { MaskHeadline, ParallaxPlane, SparkAccent } from './site/Sections';
+import { MaskHeadline, ParallaxPlane } from './site/Sections';
 
-const FLOW_EASE = [0.22, 1, 0.36, 1];
+const FLOW_EASE = [0.16, 1, 0.3, 1];
 
 export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -22,7 +22,6 @@ export default function FaqSection() {
         >
           <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Questions?
-            <SparkAccent color="#4285f4" />
           </MaskHeadline>
 
           <p className="mt-4 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75 max-w-sm">
@@ -58,10 +57,10 @@ export default function FaqSection() {
             return (
               <div
                 key={item.q}
-                className={`transition-colors duration-200 ${
+                className={`rounded-[24px] transition-colors duration-200 ${
                   isOpen
-                    ? 'rounded-[24px] bg-[#eef2f8] dark:bg-[#1c1d20]'
-                    : 'rounded-[28px] bg-white hover:bg-[#f1f4fa] dark:bg-[#141517] dark:hover:bg-[#191b1e]'
+                    ? 'bg-[#eef2f8] dark:bg-[#1c1d20]'
+                    : 'bg-white hover:bg-[#f1f4f7] dark:bg-[#141517] dark:hover:bg-[#191b1e]'
                 }`}
               >
                 <button

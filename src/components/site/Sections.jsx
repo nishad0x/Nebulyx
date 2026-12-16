@@ -35,7 +35,7 @@ import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
 import { useTheme } from '../../utils/theme';
 
-const FLOW_EASE = [0.22, 1, 0.36, 1];
+const FLOW_EASE = [0.16, 1, 0.3, 1];
 const serviceHref = (s) => `/services/${SERVICE_PAGES[s.id].slug}/`;
 
 /**
@@ -293,10 +293,10 @@ const CAPABILITY_VISUAL_SPECS = [
 ];
 
 const HERO_PILLARS = [
-  { label: 'Web Architecture', color: '#4285f4' },
-  { label: 'AI Automations', color: '#989aff' },
-  { label: 'Social Growth', color: '#ba8bfc' },
-  { label: 'AI Search (AEO)', color: '#6fd19a' },
+  { label: 'Web Architecture', color: '#0064e0', href: '#services' },
+  { label: 'AI Automations', color: '#4285f4', href: '#tools' },
+  { label: 'Social Growth', color: '#989aff', href: '#work' },
+  { label: 'AI Search (AEO)', color: '#10b981', href: '/ai-visibility-check/' },
 ];
 
 export function Welcome({ onBook }) {
@@ -395,19 +395,26 @@ export function Welcome({ onBook }) {
               </a>
             </p>
 
-            {/* Minimal Studio Capability Telemetry Strip (Zero boxed outlines) */}
-            <div className="mt-7 hidden sm:flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[14px] text-[#111318]/55 dark:text-white/55">
+            {/* Interactive Minimal Studio Discipline Pills */}
+            <nav
+              aria-label="Core disciplines"
+              className="mt-7 hidden sm:flex flex-wrap items-center justify-center gap-2 text-[14px]"
+            >
               {HERO_PILLARS.map((pillar) => (
-                <span key={pillar.label} className="inline-flex items-center gap-2">
+                <a
+                  key={pillar.label}
+                  href={pillar.href}
+                  className="focus-ring inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ebeff5]/80 hover:bg-[#dfe5ef] text-[#111318]/75 hover:text-[#111318] dark:bg-[#141517] dark:hover:bg-[#1f2126] dark:text-white/70 dark:hover:text-white transition-colors duration-200"
+                >
                   <span
                     aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full ag-dot-live shrink-0"
+                    className="w-1.5 h-1.5 rounded-full shrink-0"
                     style={{ backgroundColor: pillar.color }}
                   />
                   <span>{pillar.label}</span>
-                </span>
+                </a>
               ))}
-            </div>
+            </nav>
           </motion.div>
         </motion.div>
 
@@ -505,6 +512,23 @@ export function About() {
     }
   };
 
+  // Support Space/Escape keyboard controls while the studio showreel is open
+  useEffect(() => {
+    if (!reelOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        videoRef.current?.pause();
+        setReelPaused(false);
+        setReelOpen(false);
+      } else if (e.key === ' ' && e.target === document.body) {
+        e.preventDefault();
+        togglePlayPause();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [reelOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const activeChapterIdx = SHOWREEL_CHAPTERS.reduce((acc, ch, idx) => {
     return videoTime >= ch.seek - 0.1 ? idx : acc;
   }, -1);
@@ -522,9 +546,15 @@ export function About() {
         </motion.div>
 
         <motion.div style={{ scale: showcaseScale, y: showcaseY }} className="mt-10 sm:mt-12 will-change-transform">
-          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[28px] bg-[#eef2f8] dark:bg-[#0c0d10] overflow-hidden transition-colors duration-300">
+          <div className="relative aspect-[16/9] min-h-[260px] sm:min-h-[440px] rounded-[32px] bg-[#eef2f8] dark:bg-[#0c0d10] overflow-hidden transition-colors duration-300">
             {!reelOpen ? (
-              <>
+              <motion.div
+                key="particles"
+                initial={{ opacity: 0.72, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.34, ease: FLOW_EASE }}
+                className="relative w-full h-full"
+              >
                 <NebulyxParticleLogo />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-wrap items-center justify-between gap-3">
                   <button
@@ -536,20 +566,26 @@ export function About() {
                       setReelOpen(true);
                     }}
                     aria-label="Preview Nebulyx studio systems"
-                    className="pointer-events-auto btn-primary h-12 px-6 text-[16px] gap-2.5 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="pointer-events-auto btn-primary h-12 px-6 text-[16px] gap-2.5"
                   >
                     <Play className="w-4 h-4 fill-current shrink-0" />
                     <span>Preview studio systems</span>
                   </button>
 
-                  <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/85 dark:text-white/85 text-[14px]">
-                    <Sparkles className="w-4 h-4 text-[#2b5cd9] dark:text-[#989aff] shrink-0" />
+                  <span className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 text-[#111318]/85 dark:bg-[#141517]/90 dark:text-white/85 text-[14px]">
+                    <Sparkles className="w-4 h-4 text-[#0064e0] dark:text-[#4285f4] shrink-0" />
                     <span>Hover to scatter · Click to preview</span>
                   </span>
                 </div>
-              </>
+              </motion.div>
             ) : (
-              <div className="relative h-full w-full bg-[#f2f5fb] dark:bg-[#090a0e]">
+              <motion.div
+                key="reel"
+                initial={{ opacity: 0.72, scale: 0.99 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.34, ease: FLOW_EASE }}
+                className="relative h-full w-full bg-[#f4f6fb] dark:bg-[#07080c]"
+              >
                 {!videoReady && (
                   <img
                     src={posterSrc}
@@ -656,7 +692,7 @@ export function About() {
                   >
                     <div className="h-1 group-hover/scrub:h-1.5 transition-[height] rounded-full bg-[#111318]/15 dark:bg-white/20 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#1a73e8] dark:bg-[#4285f4]"
+                        className="h-full rounded-full bg-[#0064e0] dark:bg-[#4285f4]"
                         style={{
                           width: `${Math.min(100, (videoTime / Math.max(1, videoDuration)) * 100).toFixed(2)}%`,
                         }}
@@ -667,7 +703,7 @@ export function About() {
                     {Math.min(Math.round(videoTime), Math.round(videoDuration))}s / {Math.round(videoDuration)}s
                   </span>
                 </div>
-              </div>
+              </motion.div>
             )}
           </div>
         </motion.div>
@@ -703,7 +739,6 @@ export function Services({ onBookService }) {
           <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
             <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
               Five launch disciplines
-              <SparkAccent color="#4285f4" />
             </MaskHeadline>
             <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
               Built to stand alone or ship together inside one fixed-scope sprint.
@@ -801,7 +836,7 @@ function DisciplineCard({ service, onHover, onBook }) {
           <span className="hidden xl:inline text-[14px] text-[#111318]/55 dark:text-white/55">Fixed scope</span>
         </div>
 
-        <div className="w-full max-w-[240px] mx-auto transition-transform duration-500 ease-out group-hover:-translate-y-1">
+        <div className="w-full max-w-[260px] mx-auto transition-transform duration-500 ease-out group-hover:-translate-y-1">
           <ServiceVisual id={service.id} />
         </div>
 
@@ -891,7 +926,7 @@ export function Process() {
           </ParallaxPlane>
 
           <ParallaxPlane range={[20, -20]} className="min-w-0">
-            <div className="min-w-0 rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
+            <div className="min-w-0 rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
@@ -1005,7 +1040,7 @@ export function Work() {
           className="mt-12 grid lg:grid-cols-[1.05fr_0.95fr] gap-5 items-stretch"
         >
           <ParallaxPlane range={[20, -20]} className="min-w-0 flex">
-            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
+            <div className="min-w-0 w-full rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-[16px] font-medium text-[#111318] dark:text-white">
                 <span
@@ -1060,7 +1095,7 @@ export function Work() {
           </ParallaxPlane>
 
           <ParallaxPlane range={[10, -10]} className="min-w-0 flex">
-            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+            <div className="min-w-0 w-full rounded-[32px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {SERVICES_DATA.map((service, idx) => {
               const active = selectedIdx === idx;
               return (
@@ -1162,8 +1197,8 @@ function CaseStudyModal({ project, onClose, onBook }) {
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-white dark:bg-[#161718] p-6 sm:p-8 shadow-[0_28px_80px_rgba(17,19,24,0.18)] dark:shadow-none"
+            transition={{ duration: 0.3, ease: FLOW_EASE }}
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-8 shadow-[0_28px_80px_rgba(17,19,24,0.18)] dark:shadow-none"
           >
             <button
               type="button"
@@ -1210,14 +1245,13 @@ function CaseStudyModal({ project, onClose, onBook }) {
               </div>
             )}
 
-            <div className="mt-5 rounded-[20px] bg-[#0e0f12] overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#1E1F20] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-white/30" />
-                  <span className="w-2 h-2 rounded-full bg-white/30" />
-                  <span className="w-2 h-2 rounded-full bg-white/30" />
-                </div>
-                <span className="text-[14px] text-white/60">{project.url}</span>
+            <div className="mt-5 rounded-[20px] bg-[#0c0d11] overflow-hidden">
+              <div className="px-4 py-2.5 bg-[#18191e] flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-[13px] text-white/75">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#4285f4]" />
+                  <span>{project.category.split(' · ')[0]}</span>
+                </span>
+                <span className="text-[13px] text-white/60">{project.url}</span>
               </div>
               <img
                 src={activeImage}
@@ -1255,7 +1289,7 @@ function CaseStudyModal({ project, onClose, onBook }) {
                     onClose();
                     onBook?.(project.serviceTitle);
                   }}
-                  className="btn-primary h-11 px-6 text-[15px]"
+                  className="btn-buy h-11 px-6 text-[15px]"
                 >
                   Scope a similar build
                 </button>
@@ -1430,7 +1464,7 @@ function FannedProjectCard({
           rotateY: isCenter ? tiltY : 0,
           transformPerspective: 1100,
         }}
-        className="w-full h-full rounded-[28px] p-4 sm:p-5 flex flex-col justify-between group/card"
+        className="w-full h-full rounded-[32px] p-4 sm:p-5 flex flex-col justify-between group/card"
       >
         {/* Top Card Title & Domain */}
         <div
@@ -1446,14 +1480,10 @@ function FannedProjectCard({
         </div>
 
         {/* Card Framed Visual / Live Screenshot Window */}
-        <div className="relative rounded-[20px] bg-[#0e0f12] overflow-hidden mt-3 flex-1 flex flex-col">
-          <div className="px-3 py-2 bg-[#1E1F20] flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-white/30" />
-              <span className="w-2 h-2 rounded-full bg-white/30" />
-              <span className="w-2 h-2 rounded-full bg-white/30" />
-            </div>
-            <span className="text-[14px] text-white/60 truncate">{project.category.split(' · ')[0]}</span>
+        <div className="relative rounded-[20px] bg-[#0c0d11] overflow-hidden mt-3 flex-1 flex flex-col">
+          <div className="px-3.5 py-2 bg-[#16171b] flex items-center justify-between gap-2 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-white/45 shrink-0" />
+            <span className="text-[14px] text-white/70 truncate">{project.category.split(' · ')[0]}</span>
           </div>
 
           {project.image ? (
@@ -1558,7 +1588,7 @@ export function Studio({ onBookService }) {
   return (
     <section ref={sectionRef} id="work" className="relative py-12 sm:py-16 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
-        {/* Section Heading + Floating Cursor Collaboration Badges */}
+        {/* Clean Minimal Project Selector Header */}
         <motion.div {...REVEAL_PROPS} className="relative max-w-3xl mx-auto text-center">
           <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em]">
             Selected Work
@@ -1568,7 +1598,7 @@ export function Studio({ onBookService }) {
             Live client sites and open-source AI & transit platforms built by Nebulyx.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
             {SHOWCASE_PROJECTS.map((project, idx) => {
               const selected = idx === activeIdx;
               return (
@@ -1592,40 +1622,10 @@ export function Studio({ onBookService }) {
               );
             })}
           </div>
-
-          {/* Floating Cursor Badge — Left (desktop only, safely inside outer margins) */}
-          <motion.div
-            aria-hidden="true"
-            animate={inView ? { y: [0, -7, 0], x: [0, 4, 0] } : { y: 0, x: 0 }}
-            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
-            className="hidden lg:flex items-center gap-1.5 absolute -left-24 xl:-left-32 top-6 pointer-events-none select-none"
-          >
-            <span className="px-3.5 py-1.5 rounded-full bg-[#1c7c4d] text-white text-[14px] font-medium">
-              Live Build
-            </span>
-            <svg viewBox="0 0 20 20" className="w-4 h-4 -mt-4 -ml-0.5 text-[#3ab46c]" fill="currentColor">
-              <path d="M2 2l15 6.5-6.5 2-2 6.5z" />
-            </svg>
-          </motion.div>
-
-          {/* Floating Cursor Badge — Right (desktop only, safely inside outer margins) */}
-          <motion.div
-            aria-hidden="true"
-            animate={inView ? { y: [0, 6, 0], x: [0, -4, 0] } : { y: 0, x: 0 }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-            className="hidden lg:flex items-center gap-1.5 absolute -right-24 xl:-right-32 top-12 pointer-events-none select-none"
-          >
-            <svg viewBox="0 0 20 20" className="w-4 h-4 -mt-4 -mr-0.5 text-[#d95f6e]" fill="currentColor">
-              <path d="M18 2L3 8.5l6.5 2 2 6.5z" />
-            </svg>
-            <span className="px-3.5 py-1.5 rounded-full bg-[#b83c4c] text-white text-[14px] font-medium">
-              Full Ownership
-            </span>
-          </motion.div>
         </motion.div>
 
-          {/* Interactive 3D Fanned Card Deck Stage (drag/swipe, keyboard, click, 3D hover tilt) */}
-          <ParallaxPlane range={[26, -24]} scaleRange={[0.96, 1.02, 0.99]}>
+          {/* Interactive 3D Fanned Hardware Card Deck */}
+          <ParallaxPlane range={[24, -22]} scaleRange={[0.97, 1.02, 0.99]}>
         <div
           tabIndex={0}
           role="region"
@@ -1645,38 +1645,6 @@ export function Studio({ onBookService }) {
           }}
           className="focus-ring relative mt-6 sm:mt-8 h-[420px] sm:h-[460px] lg:h-[490px] flex items-center justify-center overflow-x-clip overflow-y-visible rounded-[32px]"
         >
-          {/* Flanking Animated Vector Props matching reference illustration depth */}
-          <motion.div
-            aria-hidden="true"
-            animate={inView ? { y: [-5, 5, -5], rotate: [-12, -8, -12] } : { y: 0 }}
-            transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-            className="hidden lg:flex items-center gap-1.5 absolute left-10 top-10 z-20 pointer-events-none select-none"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#1E1F20] grid place-items-center text-[#2b5cd9] dark:text-[#989aff]">
-              <svg viewBox="0 0 28 28" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h4l9-5v14l-9-5H5z" fill="#4285f4" stroke="none" />
-                <path d="M5 12h4l9-5v14l-9-5H5z" />
-                <path d="M22 10.5c1 .9 1.5 2.1 1.5 3.5s-.5 2.6-1.5 3.5" />
-              </svg>
-            </div>
-            <span className="w-3.5 h-3.5 rounded-full bg-[#e8f858] -mt-6" />
-          </motion.div>
-
-          <motion.div
-            aria-hidden="true"
-            animate={inView ? { y: [5, -5, 5], rotate: [10, 14, 10] } : { y: 0 }}
-            transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-            className="hidden lg:flex items-center gap-1 absolute right-10 top-12 z-20 pointer-events-none select-none"
-          >
-            <div className="w-12 h-10 rounded-xl bg-[#4285f4] p-2 flex flex-col justify-between">
-              <span className="h-1.5 w-6 rounded-full bg-white/80" />
-              <span className="h-2.5 w-full rounded bg-[#141517]" />
-            </div>
-            <svg viewBox="0 0 18 18" className="w-4 h-4 text-[#111318] dark:text-white -ml-2 mt-6" fill="currentColor">
-              <path d="M2 2l13 5.5-5.5 1.8-1.8 5.5z" />
-            </svg>
-          </motion.div>
-
           <div
             style={{ perspective: '1400px' }}
             className="relative w-full h-full flex items-center justify-center"
@@ -1865,38 +1833,30 @@ export function Testimonials() {
         <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
           <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
             Trusted by launching teams
-            <SparkAccent color="#6fd19a" />
           </MaskHeadline>
           <p className="mt-4 mx-auto max-w-xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Demo client feedback highlighting web performance, automated workflows, and sprint ownership.
           </p>
 
-          {/* Clip-inspired Orbiting Avatar & Micro-Bubble Strip */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            {bubbleHighlights.map((item, bIdx) => {
+          {/* Calm Hardware-Grade Discipline Metric Switchers */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            {bubbleHighlights.map((item) => {
               const rev = DEMO_REVIEWS[item.reviewIdx];
               const isSelected = activeIdx === item.reviewIdx;
               return (
-                <motion.button
+                <button
                   key={rev.id}
                   type="button"
                   onClick={() => selectReview(item.reviewIdx, item.reviewIdx >= activeIdx ? 1 : -1)}
-                  animate={inView ? { y: [0, bIdx % 2 === 0 ? -3 : 3, 0] } : { y: 0 }}
-                  transition={{ duration: 3.4 + bIdx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
-                  className={`focus-ring inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full transition-transform active:scale-95 ${
+                  className={`focus-ring inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full transition-[transform,background-color] duration-200 hover:-translate-y-0.5 active:scale-[0.97] ${
                     isSelected
-                      ? 'bg-[#ebeff5] text-[#111318] dark:bg-[#1E1F20] dark:text-white'
-                      : 'bg-white text-[#111318]/75 hover:text-[#111318] dark:bg-[#141517] dark:text-white/75 dark:hover:text-white'
+                      ? 'bg-[#111318] text-white dark:bg-white dark:text-black'
+                      : 'bg-white text-[#111318]/80 hover:text-[#111318] dark:bg-[#141517] dark:text-white/80 dark:hover:text-white'
                   }`}
                 >
-                  <MinimalAvatar {...rev.avatar} size={28} />
-                  <span
-                    className="px-2.5 py-0.5 rounded-full text-[14px] text-white font-medium"
-                    style={{ backgroundColor: item.bg }}
-                  >
-                    {item.text}
-                  </span>
-                </motion.button>
+                  <MinimalAvatar {...rev.avatar} size={26} />
+                  <span className="text-[14px] font-medium">{item.text}</span>
+                </button>
               );
             })}
           </div>
@@ -1910,7 +1870,7 @@ export function Testimonials() {
         >
           {/* Left Animated Spotlight Review Card with Minimal Directional Arrow Controls */}
           <ParallaxPlane range={[20, -20]} className="min-w-0 flex">
-            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
+            <div className="min-w-0 w-full rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-9 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2.5">
@@ -1983,7 +1943,7 @@ export function Testimonials() {
                 className="my-auto"
               >
                 <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
-                <p className="font-display text-[#111318] dark:text-white text-[18px] sm:text-[24px] font-medium leading-[1.35] tracking-[-0.02em]">
+                <p className="font-display text-[#111318] dark:text-white text-[18px] sm:text-[24px] font-light leading-[1.36] tracking-[-0.02em]">
                   “{current.quote}”
                 </p>
               </motion.blockquote>
@@ -2007,7 +1967,7 @@ export function Testimonials() {
 
           {/* Right Reviewer Selector Rail */}
           <ParallaxPlane range={[8, -8]} className="min-w-0 flex">
-            <div className="min-w-0 w-full rounded-[28px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
+            <div className="min-w-0 w-full rounded-[32px] bg-white dark:bg-[#141517] p-3 sm:p-4 flex flex-col justify-between gap-2">
             {DEMO_REVIEWS.map((review, idx) => {
               const active = idx === activeIdx;
               return (
@@ -2091,30 +2051,22 @@ export function Contact({ onBook }) {
           <SocialIconRow />
         </div>
 
-        {/* Antigravity kinetic wordmark with scroll-driven panoramic rise */}
-        <ParallaxPlane range={[34, 0]} scaleRange={[0.93, 1, 1]}>
+        {/* Architectural footer wordmark with panoramic scroll rise and responsive letter elevation */}
+        <ParallaxPlane range={[34, 0]} scaleRange={[0.94, 1, 1]}>
         <div
           aria-hidden="true"
           className="mt-14 pt-6 flex items-center justify-center overflow-hidden select-none"
         >
           <div className="inline-flex items-baseline gap-[0.02em] font-display font-medium text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-[-0.04em]">
-            {['N', 'e', 'b', 'u', 'l', 'y', 'x'].map((char, idx) => (
+            {['N', 'e', 'b', 'u', 'l', 'y', 'x'].map((char) => (
               <motion.span
-                key={`${char}-${idx}`}
-                initial={{ y: 0 }}
-                animate={{ y: [0, -5, 0] }}
-                transition={{
-                  duration: 3.6 + idx * 0.25,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: idx * 0.18,
-                }}
+                key={char}
                 whileHover={{
-                  y: -14,
-                  rotate: idx % 2 === 0 ? -6 : 6,
-                  transition: { type: 'spring', stiffness: 360, damping: 18 },
+                  y: -10,
+                  scale: 1.04,
+                  transition: { duration: 0.25, ease: FLOW_EASE },
                 }}
-                className="inline-block text-[#111318]/15 hover:text-[#111318] dark:text-white/20 dark:hover:text-white cursor-default transition-colors duration-200"
+                className="inline-block text-[#111318]/12 hover:text-[#111318] dark:text-white/15 dark:hover:text-white cursor-default transition-colors duration-200"
               >
                 {char}
               </motion.span>
