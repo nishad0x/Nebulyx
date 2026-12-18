@@ -367,7 +367,7 @@ export function Welcome({ onBook }) {
             Nebulyx
           </motion.h1>
 
-          <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal">
+          <p className="mt-6 mx-auto max-w-[540px] text-[18px] leading-[1.55] text-[#111318]/80 dark:text-white/85 font-normal text-balance">
             Your launch studio for fast websites, AI automations, social growth and AI search visibility.
           </p>
         </motion.div>
@@ -839,7 +839,7 @@ function DisciplineCard({ service, onHover, onBook }) {
 
         <div className="mt-6 flex items-center gap-2.5">
           <OneUiSquircle id={service.id} size={28} active={hovered} accent={service.accentColor} />
-          <h3 className="font-sans text-[#111318] dark:text-white text-[21px] font-normal leading-[1.3] tracking-[-0.01em]">
+          <h3 className="font-sans text-[#111318] dark:text-white text-[20px] font-normal leading-[1.3] tracking-[-0.01em]">
             {service.title}
           </h3>
         </div>
@@ -1071,8 +1071,8 @@ export function Work() {
   return (
     <section id="tools" className="relative py-16 sm:py-24 px-5 sm:px-8 overflow-x-clip">
       <div className="max-w-[1200px] mx-auto">
-        <motion.div {...REVEAL_PROPS} className="max-w-3xl mx-auto text-center">
-          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] tracking-[-0.015em]">
+        <motion.div {...REVEAL_PROPS} className="max-w-4xl mx-auto text-center">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] tracking-[-0.015em] text-balance">
             Workflows tailored to your stack
           </MaskHeadline>
           <p className="mt-4 mx-auto max-w-2xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
@@ -1687,7 +1687,7 @@ export function Studio({ onBookService }) {
         </motion.div>
 
           {/* Interactive 3D Fanned Hardware Card Deck */}
-          <ParallaxPlane range={[24, -22]} scaleRange={[0.97, 1.02, 0.99]}>
+          <ParallaxPlane range={[10, -10]} scaleRange={[0.98, 1.01, 0.99]}>
         <div
           tabIndex={0}
           role="region"
@@ -1705,7 +1705,7 @@ export function Studio({ onBookService }) {
             swipeStartX.current = null;
             if (Math.abs(dx) >= 44) stepCard(dx < 0 ? 1 : -1);
           }}
-          className="focus-ring relative mt-6 sm:mt-8 h-[420px] sm:h-[460px] lg:h-[490px] flex items-center justify-center overflow-x-clip overflow-y-visible rounded-[32px]"
+          className="focus-ring relative mt-6 sm:mt-8 h-[420px] sm:h-[465px] lg:h-[495px] flex items-center justify-center overflow-x-clip overflow-y-visible rounded-[32px]"
         >
           <div
             style={{ perspective: '1400px' }}
@@ -1729,7 +1729,7 @@ export function Studio({ onBookService }) {
           </ParallaxPlane>
 
         {/* Interactive Deck Navigation Dock & Smooth Progress Indicator */}
-        <div className="mt-6 flex flex-col items-center gap-4 text-center">
+        <div className="mt-9 flex flex-col items-center gap-4 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-[#161718] p-1.5">
             <button
               type="button"
@@ -2005,7 +2005,7 @@ export function Testimonials() {
                 className="my-auto"
               >
                 <Quote className="w-7 h-7 mb-4 opacity-50" style={{ color: current.accent }} aria-hidden="true" />
-                <p className="font-sans font-normal text-[#111318] dark:text-white text-[18px] sm:text-[22px] leading-[1.45] tracking-[-0.01em]">
+                <p className="font-sans font-normal text-[#111318] dark:text-white text-[18px] sm:text-[20px] leading-[1.48] tracking-[-0.01em]">
                   “{current.quote}”
                 </p>
               </motion.blockquote>

@@ -24,7 +24,7 @@ export function NebulyxLogo({ size = 28, className = '', showTagline = true }) {
           NEBULYX
         </span>
         {showTagline && (
-          <span className="mt-0.5 sm:mt-1 font-sans text-[8.5px] sm:text-[10.5px] font-normal tracking-[0.01em] leading-[1.15] sm:leading-none text-[#111318]/55 dark:text-white/55 max-w-[116px] sm:max-w-none sm:whitespace-nowrap">
+          <span className="mt-0.5 sm:mt-1 font-sans text-[10px] sm:text-[13px] font-normal tracking-[0.01em] leading-[1.15] sm:leading-none text-[#111318]/55 dark:text-white/55 max-w-[144px] sm:max-w-none sm:whitespace-nowrap">
             Technology, Thoughtfully Engineered.
           </span>
         )}
