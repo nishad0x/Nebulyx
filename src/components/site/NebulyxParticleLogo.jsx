@@ -96,7 +96,7 @@ export default function NebulyxParticleLogo() {
               dy: 0,
               vx: 0,
               vy: 0,
-              r: 1.55 + rand() * 1.15,
+              r: 1.15 + rand() * 0.7,
               phase: rand() * Math.PI * 2,
               gradPos: (x / offW) * 0.55 + (y / offH) * 0.45,
             });

@@ -56,7 +56,7 @@ export default function SiteNav({ activeId, onBook }) {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`focus-ring px-4 py-1.5 rounded-full text-[14px] font-medium whitespace-nowrap transition-all duration-200 ${
+                className={`focus-ring px-4 py-1.5 rounded-full text-[14px] font-normal leading-[1.33] whitespace-nowrap transition-all duration-200 ${
                   isActive
                     ? 'bg-white text-[#111318] dark:bg-white/[0.14] dark:text-white'
                     : 'text-[#111318]/70 hover:text-[#111318] hover:bg-black/[0.04] dark:text-white/70 dark:hover:text-white dark:hover:bg-white/[0.06]'
@@ -77,7 +77,7 @@ export default function SiteNav({ activeId, onBook }) {
               title="Back to top"
               className="focus-ring hidden sm:inline-grid place-items-center rounded-full hover:scale-105 active:scale-95 transition-transform"
             >
-              <OneUiSquircle id="Top" size={36} active={false} />
+              <OneUiSquircle id="Top" size={34} active={false} />
             </a>
           )}
           <ThemeToggle />
@@ -115,7 +115,7 @@ export default function SiteNav({ activeId, onBook }) {
                 key={item.href}
                 href={item.href}
                 onClick={navClick}
-                className={`px-3.5 py-2.5 rounded-xl text-[14px] font-medium transition-colors ${
+                className={`px-3.5 py-2.5 rounded-xl text-[14px] font-normal leading-[1.33] transition-colors ${
                   item.id && resolvedActiveId === item.id
                     ? 'bg-[#ebeff5] text-[#111318] dark:bg-white/[0.12] dark:text-white'
                     : 'text-[#111318]/75 hover:bg-[#ebeff5]/70 hover:text-[#111318] dark:text-white/75 dark:hover:bg-white/[0.06] dark:hover:text-white'
@@ -132,7 +132,7 @@ export default function SiteNav({ activeId, onBook }) {
               aria-label="Back to top"
               className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] dark:bg-[#23262d] grid place-items-center shrink-0"
             >
-              <OneUiSquircle id="Top" size={32} active={false} />
+              <OneUiSquircle id="Top" size={30} active={false} />
             </a>
             <button
               type="button"

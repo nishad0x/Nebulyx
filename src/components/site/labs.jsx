@@ -37,7 +37,7 @@ export function Check() {
 export function Statement({ text, className = '' }) {
   const words = text.trim().split(/\s+/);
   return (
-    <p className={`sp-statement font-display font-medium text-[clamp(1.7rem,3.6vw,3rem)] leading-[1.18] tracking-[-0.02em] text-center max-w-4xl mx-auto ${className}`}>
+    <p className={`sp-statement font-display font-medium text-[clamp(1.6rem,3.4vw,2.75rem)] leading-[1.2] tracking-[-0.015em] text-center max-w-4xl mx-auto ${className}`}>
       {words.map((w, i) => (
         <span key={i} style={{ '--p': i / words.length }}>{w} </span>
       ))}

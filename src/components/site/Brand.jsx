@@ -20,11 +20,11 @@ export function NebulyxLogo({ size = 28, className = '', showTagline = true }) {
     <span className={`group inline-flex items-center gap-2.5 ${className}`}>
       <NebulyxMark size={size} />
       <span className="flex flex-col leading-none">
-        <span className="font-display font-semibold tracking-[0.1em] text-[15px] sm:text-[16px] text-[#111318] dark:text-white leading-none">
+        <span className="font-display font-medium tracking-[0.11em] text-[15px] sm:text-[16px] text-[#111318] dark:text-white leading-none">
           NEBULYX
         </span>
         {showTagline && (
-          <span className="mt-0.5 sm:mt-1 text-[8.5px] sm:text-[10.5px] font-medium tracking-[0.015em] sm:tracking-[0.02em] leading-[1.15] sm:leading-none text-[#111318]/60 dark:text-white/60 max-w-[116px] sm:max-w-none sm:whitespace-nowrap">
+          <span className="mt-0.5 sm:mt-1 font-sans text-[8.5px] sm:text-[10.5px] font-normal tracking-[0.01em] leading-[1.15] sm:leading-none text-[#111318]/55 dark:text-white/55 max-w-[116px] sm:max-w-none sm:whitespace-nowrap">
             Technology, Thoughtfully Engineered.
           </span>
         )}

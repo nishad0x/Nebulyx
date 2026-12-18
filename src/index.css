@@ -1,3 +1,50 @@
+/* Official SamsungOne & SamsungSharpSans Webfonts (matching samsung.com/in/) */
+@font-face {
+  font-family: 'SamsungOne';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url('https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/fonts/SamsungOne-400.woff2') format('woff2'),
+    url('https://fonts.cdnfonts.com/s/16141/SamsungOne-400.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'SamsungOne';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url('https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/fonts/SamsungOne-700.woff2') format('woff2'),
+    url('https://fonts.cdnfonts.com/s/16141/SamsungOne-700.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'SamsungSharpSans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.cdnfonts.com/s/17880/samsungsharpsans.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'SamsungSharpSans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('https://fonts.cdnfonts.com/s/17880/samsungsharpsans-medium.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'SamsungSharpSans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src:
+    url('https://resources.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/fonts/SamsungSharpSansBd.woff2') format('woff2'),
+    url('https://fonts.cdnfonts.com/s/17880/samsungsharpsans-bold.woff') format('woff');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -47,9 +94,13 @@
     background-color: var(--flow-black);
     color: var(--flow-ink);
     overflow-x: clip;
-    font-family: "Google Sans Text", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "SamsungOne", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.52;
+    letter-spacing: -0.004em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     transition: background-color 0.28s ease, color 0.22s ease;
   }
 
@@ -91,7 +142,7 @@ html.light ::selection {
   outline-offset: 3px;
 }
 
-/* ---- Google Flow Pill Controls (Flat Tonal Surfaces, Zero Slop Shadows) ---- */
+/* ---- Sleek Hardware Pill Controls (Flat Tonal Surfaces, Restrained Weight) ---- */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -100,8 +151,10 @@ html.light ::selection {
   border-radius: 9999px;
   background-color: #ffffff;
   color: #000000;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: "SamsungOne", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   transition: transform 0.22s var(--flow-ease), background-color 0.18s ease;
 }
 .btn-primary:hover {
@@ -127,8 +180,10 @@ html.light .btn-primary:hover {
   border-radius: 9999px;
   background-color: #0064e0;
   color: #ffffff;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: "SamsungOne", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   transition: transform 0.22s var(--flow-ease), background-color 0.18s ease;
 }
 .btn-buy:hover {
@@ -147,8 +202,10 @@ html.light .btn-primary:hover {
   border-radius: 9999px;
   background-color: #1e1f20;
   color: #ffffff;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: "SamsungOne", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   transition: transform 0.25s var(--flow-ease), background-color 0.2s ease, color 0.2s ease;
 }
 .btn-ghost:hover {
@@ -349,7 +406,10 @@ html.light .service-page {
   border-radius: 9999px;
   background-color: #ffffff;
   color: #000000;
-  font-weight: 500;
+  font-family: "SamsungOne", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   transition: transform 0.25s var(--flow-ease), background-color 0.2s ease;
 }
 .sp-btn:hover {
@@ -548,10 +608,10 @@ html.light .founder-aurora {
 }
 .founder-initials {
   position: relative;
-  font-family: "Google Sans Text", "Plus Jakarta Sans", sans-serif;
-  font-weight: 600;
+  font-family: "SamsungSharpSans", "SamsungOne", sans-serif;
+  font-weight: 500;
   font-size: 23px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: var(--fb-ink);
 }
 .founder-tag {
@@ -630,7 +690,7 @@ html.light .founder-tag {
 .sp-who li { transition: padding-left 0.4s var(--flow-ease); }
 .sp-who li:hover { padding-left: 10px; }
 
-/* ---- ServiceVisual Artwork Animations ---- */
+/* ---- ServiceVisual Artwork Animations (Sleek Monoline & Architectural Neutral Surfaces) ---- */
 .service-visual {
   position: relative;
   width: 100%;
@@ -638,29 +698,31 @@ html.light .founder-tag {
   margin: 0 auto;
   aspect-ratio: 1;
   border-radius: 24px;
-  background-color: #101113;
+  background-color: #0c0d10;
   overflow: hidden;
-  --sv-blue: #989aff;
-  --sv-deep: #4285f4;
-  --sv-violet: #ba8bfc;
-  --sv-soft: #ba8bfc;
-  --sv-line: rgba(255, 255, 255, 0.14);
-  --sv-panel: #18191b;
-  --sv-paper: #0e0f11;
-  --sv-ink: #ffffff;
-  --sv-on: #ffffff;
+  --sv-blue: #6b9eff;
+  --sv-deep: #1b2232;
+  --sv-accent-tint: rgba(107, 158, 255, 0.14);
+  --sv-violet: #a78bfa;
+  --sv-soft: #94a3b8;
+  --sv-line: rgba(255, 255, 255, 0.12);
+  --sv-panel: #14161b;
+  --sv-paper: #191c22;
+  --sv-ink: rgba(255, 255, 255, 0.9);
+  --sv-on: rgba(255, 255, 255, 0.92);
   --sv-amp: 1;
 }
 html.light .service-visual {
-  background-color: #f3f5fa;
+  background-color: #f4f6fa;
   --sv-blue: #2563eb;
-  --sv-deep: #1d4ed8;
+  --sv-deep: #2563eb;
+  --sv-accent-tint: rgba(37, 99, 235, 0.1);
   --sv-violet: #6d4aff;
-  --sv-soft: #9aa7ff;
-  --sv-line: rgba(17, 19, 24, 0.14);
+  --sv-soft: #64748b;
+  --sv-line: rgba(17, 19, 24, 0.1);
   --sv-panel: #ffffff;
-  --sv-paper: #e6ebf5;
-  --sv-ink: #111318;
+  --sv-paper: #edf1f7;
+  --sv-ink: rgba(17, 19, 24, 0.9);
   --sv-on: #ffffff;
 }
 .sv-svg { display: block; width: 100%; height: 100%; overflow: visible; }

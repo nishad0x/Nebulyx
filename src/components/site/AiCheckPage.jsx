@@ -30,9 +30,9 @@ const ink = 'text-[color:var(--sp-ink)]';
 const muted = 'text-[color:var(--sp-muted)]';
 const line = 'border-[color:var(--sp-line)]';
 const kicker = `font-mono text-[12px] tracking-[0.18em] uppercase ${muted}`;
-const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.05] tracking-[-0.025em]`;
+const h2 = `font-display font-medium ${ink} text-[clamp(1.9rem,4vw,3.05rem)] leading-[1.12] tracking-[-0.015em]`;
 const field = 'mt-2 w-full h-12 px-4 rounded-2xl border border-[#111318]/[0.14] bg-[#f7f8fb] text-[#111318] placeholder:text-[#111318]/40 dark:border-white/[0.14] dark:bg-black/60 dark:text-white dark:placeholder:text-white/35 text-[15px] outline-none focus:border-[#1a73e8] dark:focus:border-[#989aff] transition-colors';
-const label = `block text-[14px] font-medium ${ink}`;
+const label = `block text-[14px] font-normal ${ink}`;
 
 const FORM_SCRIPT = `(function(){function init(){var f=document.getElementById('aicheck');if(!f)return;var s=document.getElementById('aicheck-status'),b=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
@@ -48,9 +48,9 @@ function ReportMock() {
     <div className="sp-card p-6 sm:p-8" aria-hidden="true">
       <div className="flex items-center justify-between">
         <p className={kicker}>Sample report</p>
-        <span className="px-3 py-1 rounded-full bg-[var(--sp-tint)] text-[12px] font-medium text-[color:var(--sp-accent-ink)]">Illustrative</span>
+        <span className="px-3 py-1 rounded-full bg-[var(--sp-tint)] text-[12px] font-normal text-[color:var(--sp-accent-ink)]">Illustrative</span>
       </div>
-      <p className={`mt-4 font-display text-[22px] leading-tight ${ink}`}>“Who builds websites for startups in my city?”</p>
+      <p className={`mt-4 font-sans font-normal text-[20px] leading-tight ${ink}`}>“Who builds websites for startups in my city?”</p>
       <ul className="mt-5 space-y-3">
         {[['ChatGPT', 'Not mentioned', false], ['Perplexity', 'Mentioned, wrong pricing', false], ['Gemini', 'Not mentioned', false], ['Claude', 'Mentioned, correct', true]].map(([a, r, ok]) => (
           <li key={a} className={`flex items-center justify-between gap-4 py-3 border-t ${line} text-[15px]`}>
@@ -108,7 +108,7 @@ export default function AiCheckPage() {
               <p id="aicheck-status" role="status" className="text-[14px] text-[#b4372f]" />
             </form>
             <div id="aicheck-done" hidden className="mt-8">
-              <p className={`flex gap-3 font-display text-[24px] ${ink}`}><Check />Request received</p>
+              <p className={`flex gap-3 font-sans font-normal text-[21px] ${ink}`}><Check />Request received</p>
               <p className="mt-3 text-[16px] leading-relaxed">Your AI visibility report will reach your inbox within two working days. Questions in the meantime? Email <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4">{CONTACT.email}</a>.</p>
             </div>
           </div>
@@ -122,7 +122,7 @@ export default function AiCheckPage() {
           <ul className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {CHECKS.map(([t, d], i) => (
               <li key={t} className="sp-card p-7" data-io style={delay(i, 0.08)}>
-                <p className={`flex gap-3 font-display text-[20px] leading-snug ${ink}`}><Check />{t}</p>
+                <p className={`flex gap-3 font-sans font-normal text-[19px] leading-snug ${ink}`}><Check />{t}</p>
                 <p className="mt-3 text-[15px] leading-relaxed">{d}</p>
               </li>
             ))}
@@ -137,7 +137,7 @@ export default function AiCheckPage() {
             {STEPS.map(([t, d], i) => (
               <li key={t} className="sp-card p-7" data-io style={delay(i, 0.12)}>
                 <span className="grid place-items-center w-10 h-10 rounded-full bg-[var(--sp-accent)] text-white font-mono text-[14px]">{i + 1}</span>
-                <p className={`mt-5 font-display text-[21px] leading-snug ${ink}`}>{t}</p>
+                <p className={`mt-5 font-sans font-normal text-[19px] leading-snug ${ink}`}>{t}</p>
                 <p className="mt-2 text-[15px] leading-relaxed">{d}</p>
               </li>
             ))}

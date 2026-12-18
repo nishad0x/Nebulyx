@@ -63,10 +63,10 @@ export default function AntigravityBackdrop({ paused = false }) {
         phase: rand() * Math.PI * 2,
         radialFreq: 0.35 + rand() * 0.55,
         orbitSpeed: (0.042 + rand() * 0.055) * (rand() > 0.15 ? 1 : -0.6),
-        len: 4.5 + rand() * 7.0,
-        thick: 1.45 + rand() * 1.15,
+        len: 3.8 + rand() * 5.8,
+        thick: 1.0 + rand() * 0.65,
         colorIdx: Math.floor(rand() * DARK_SPECTRUM.length),
-        baseAlpha: 0.17 + rand() * 0.38,
+        baseAlpha: 0.13 + rand() * 0.25,
       };
     });
 

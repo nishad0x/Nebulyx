@@ -13,7 +13,7 @@ import { IO_SCRIPT, delay, BgShape, Check, StepIcon } from './labs';
 const ink = 'text-[color:var(--sp-ink)]';
 const muted = 'text-[color:var(--sp-muted)]';
 const link = 'text-[color:var(--sp-accent-ink)] underline decoration-[color:var(--sp-line-strong)] underline-offset-4 hover:decoration-current';
-const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4vw,3.25rem)] leading-[1.06] tracking-[-0.03em]`;
+const h2 = `font-display font-medium ${ink} text-[clamp(1.9rem,3.8vw,3.05rem)] leading-[1.12] tracking-[-0.015em]`;
 const navLink = 'focus-ring transition-colors';
 const footLink = 'focus-ring transition-colors hover:text-[color:var(--sp-ink)]';
 
@@ -168,7 +168,7 @@ export default function AboutPage({ onBook }) {
               <li aria-current="page" className="text-[#111318]/85 dark:text-white/85">About Us</li>
             </ol>
           </nav>
-          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1.02] tracking-[-0.03em]">About Us</h1>
+          <h1 className="mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.5rem,6vw,4.65rem)] leading-[1.08] tracking-[-0.02em]">About Us</h1>
           <p className="mt-6 mx-auto max-w-2xl text-[18px] leading-relaxed text-[#111318]/75 dark:text-white/75">
             Nebulyx is a founder-led studio based in {CONTACT.location}. We saw how fragmented launches slow teams down, so we combined web engineering, AI automation and growth inside one focused team.
           </p>
@@ -203,7 +203,7 @@ export default function AboutPage({ onBook }) {
                       className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
                       style={{ backgroundColor: step.accent }}
                     />
-                    <h3 className={`font-display text-[20px] font-medium ${ink}`}>{step.phase}</h3>
+                    <h3 className={`font-sans text-[19px] font-normal leading-snug ${ink}`}>{step.phase}</h3>
                   </div>
                   <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                 </div>
@@ -233,8 +233,8 @@ export default function AboutPage({ onBook }) {
                     </span>
                   </div>
                   <div className="px-7 pt-14 pb-8 flex flex-col flex-1">
-                    <p className={`font-display text-[24px] font-medium leading-tight ${ink}`}>{f.name}</p>
-                    <p className="mt-1 text-[14px] font-medium text-[#2b5cd9] dark:text-[#989aff]">{f.role} ({f.department})</p>
+                    <p className={`font-sans text-[21px] font-normal leading-tight ${ink}`}>{f.name}</p>
+                    <p className="mt-1 text-[14px] font-normal text-[#2b5cd9] dark:text-[#989aff]">{f.role} ({f.department})</p>
                     <p className="mt-1 text-[14px] text-[#111318]/55 dark:text-white/55">{f.meta}{f.alias ? ` · ${f.alias}` : ''}</p>
                     <p className="mt-4 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{f.bio}</p>
 
@@ -265,7 +265,7 @@ export default function AboutPage({ onBook }) {
             <ul className="mt-12 sp-card p-7 sm:p-10 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {PRINCIPLES.map(([title, text], i) => (
                 <li key={title} data-io style={delay(i, 0.06)}>
-                  <p className={`flex items-start gap-3 font-display text-[20px] leading-snug ${ink}`}><Check /><span>{title}</span></p>
+                  <p className={`flex items-start gap-3 font-sans font-normal text-[19px] leading-snug ${ink}`}><Check /><span>{title}</span></p>
                   <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{text}</p>
                 </li>
               ))}
@@ -283,7 +283,7 @@ export default function AboutPage({ onBook }) {
                 {PROCESS_STEPS.map((step, i) => (
                   <li key={step.key} data-io style={delay(i, 0.14)}>
                     <StepIcon step={step} />
-                    <p className={`mt-6 font-display text-[24px] font-medium ${ink}`}>{step.key}</p>
+                    <p className={`mt-6 font-sans text-[21px] font-normal ${ink}`}>{step.key}</p>
                     <p className="mt-1 text-[16px] text-[#111318]/85 dark:text-white/85">{step.line}</p>
                     <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/65 dark:text-white/65">{step.text}</p>
                   </li>
@@ -304,7 +304,7 @@ export default function AboutPage({ onBook }) {
               {SERVICES_DATA.slice(0, 3).map((s, i) => (
                 <a key={s.id} href={servicePath(SERVICE_PAGES[s.id].slug)} className="sp-card focus-ring flex flex-col p-5" data-io style={delay(i, 0.08)}>
                   <div className="sp-mini"><ServiceVisual id={s.id} /></div>
-                  <span className={`mt-5 block font-display text-[24px] leading-tight ${ink}`}>{s.title}</span>
+                  <span className={`mt-5 block font-sans font-normal text-[21px] leading-tight ${ink}`}>{s.title}</span>
                   <span className="mt-2 block text-[16px] leading-snug text-[#111318]/75 dark:text-white/75">{s.tagline}</span>
                 </a>
               ))}
@@ -318,7 +318,7 @@ export default function AboutPage({ onBook }) {
             <div className="grid sm:grid-cols-2 gap-6">
               {STUDIO_DETAILS.map((item) => (
                 <div key={item.label}>
-                  <p className="text-[14px] text-[#2b5cd9] dark:text-[#989aff] font-medium">{item.label}</p>
+                  <p className="text-[14px] text-[#2b5cd9] dark:text-[#989aff]">{item.label}</p>
                   <p className={`mt-1 text-[16px] ${ink}`}>{item.value}</p>
                 </div>
               ))}
@@ -334,7 +334,7 @@ export default function AboutPage({ onBook }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
           <a href="/privacy.html" className={footLink}>Privacy</a>

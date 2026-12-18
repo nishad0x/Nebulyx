@@ -13,7 +13,7 @@ const muted = 'text-[color:var(--sp-muted)]';
 const line = 'border-[color:var(--sp-line)]';
 const link = 'text-[color:var(--sp-accent-ink)] underline decoration-[color:var(--sp-line-strong)] underline-offset-4 hover:decoration-current';
 const kicker = `font-mono text-[12px] tracking-[0.18em] uppercase ${muted}`;
-const h2 = `font-display font-medium ${ink} text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04] tracking-[-0.025em]`;
+const h2 = `font-display font-medium ${ink} text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.12] tracking-[-0.015em]`;
 const navLink = 'focus-ring transition-opacity hover:opacity-100';
 const footLink = 'focus-ring transition-colors hover:text-[color:var(--sp-ink)]';
 
@@ -76,7 +76,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
               <li aria-current="page" className="text-[#111318]/85 dark:text-white/80">{service.shortTitle}</li>
             </ol>
           </nav>
-          <h1 className="relative mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.5rem,6.4vw,5.2rem)] leading-[1] tracking-[-0.03em]">{page.h1}</h1>
+          <h1 className="relative mt-6 mx-auto max-w-4xl font-display font-medium text-[#111318] dark:text-white text-[clamp(2.3rem,5.8vw,4.65rem)] leading-[1.08] tracking-[-0.02em]">{page.h1}</h1>
           <p className="relative mt-6 mx-auto max-w-xl text-[19px] leading-relaxed text-[#111318]/75 dark:text-white/75">{service.tagline}.</p>
           <div className="relative mt-9 flex flex-wrap justify-center items-center gap-x-6 gap-y-4">
             <a href={bookHref(service)} className="sp-btn sp-btn-light h-12 px-6 text-[15px]">Book a scoping call</a>
@@ -86,7 +86,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
           {/* Clean Google Flow Deliverable Specs Pill Bar */}
           <div className="relative mt-12 flex flex-wrap justify-center items-center gap-2.5 max-w-2xl mx-auto" data-io>
             {service.deliverables.slice(0, 4).map((d) => (
-              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#111318]/85 dark:bg-white/[0.05] dark:text-white/85 border border-[#111318]/[0.08] dark:border-white/[0.1] backdrop-blur-md text-[13px] font-medium transition-colors hover:border-[#111318]/20 dark:hover:border-white/25">
+              <span key={d} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#111318]/85 dark:bg-white/[0.05] dark:text-white/85 border border-[#111318]/[0.08] dark:border-white/[0.1] backdrop-blur-md text-[13px] font-normal transition-colors hover:border-[#111318]/20 dark:hover:border-white/25">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] dark:bg-[#989aff]" />
                 {d}
               </span>
@@ -134,7 +134,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
             <p className={kicker} data-io>Who it is for</p>
             <ul className="sp-who mt-8 grid md:grid-cols-2 gap-x-12">
               {page.forWho.map((w, i) => (
-                <li key={w} data-io style={delay(i, 0.08, 0.1)} className={`flex gap-4 py-6 border-t ${line} font-display text-[clamp(1.15rem,1.8vw,1.45rem)] leading-snug ${ink}`}>
+                <li key={w} data-io style={delay(i, 0.08, 0.1)} className={`flex gap-4 py-6 border-t ${line} font-sans font-normal text-[clamp(1.1rem,1.7vw,1.35rem)] leading-snug ${ink}`}>
                   <span aria-hidden="true" className="mt-[9px] w-2 h-2 rounded-full bg-[var(--sp-accent)] shrink-0" />{w}
                 </li>
               ))}
@@ -147,7 +147,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
             <a href="/ai-visibility-check/" className="sp-card focus-ring mx-auto max-w-[1200px] flex flex-wrap items-center justify-between gap-6 p-7 sm:p-9" data-io>
               <span>
                 <span className={kicker}>Free</span>
-                <span className={`mt-2 block font-display text-[clamp(1.5rem,2.6vw,2rem)] leading-tight ${ink}`}>See what ChatGPT says about your business</span>
+                <span className={`mt-2 block font-display font-medium text-[clamp(1.5rem,2.5vw,1.9rem)] leading-tight ${ink}`}>See what ChatGPT says about your business</span>
                 <span className="mt-2 block text-[16px]">A free AI visibility check across four assistants, with what to fix first.</span>
               </span>
               <span className="sp-btn h-12 px-6 text-[15px]">Get my free check</span>
@@ -192,7 +192,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
                 {PROCESS_STEPS.map((step, i) => (
                   <li key={step.key} data-io style={delay(i, 0.18, 0.15)}>
                     <StepIcon step={step} />
-                    <p className={`mt-6 flex items-baseline gap-2 font-display text-[22px] ${ink}`}>
+                    <p className={`mt-6 flex items-baseline gap-2 font-sans font-normal text-[20px] ${ink}`}>
                       <span className={`font-mono text-[13px] ${muted}`}>0{i + 1}</span>{step.key}
                     </p>
                     <p className={`mt-1 text-[16px] ${ink}`}>{step.line}</p>
@@ -230,7 +230,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
                   <a href={servicePath(SERVICE_PAGES[s.id].slug)} className="sp-card focus-ring flex flex-col h-full p-4">
                     <div className="sp-mini"><ServiceVisual id={s.id} /></div>
                     <span className={`mt-5 px-2 font-mono text-[12px] ${muted}`}>{s.number}</span>
-                    <span className={`mt-1 px-2 block font-display text-[20px] leading-tight ${ink}`}>{s.title}</span>
+                    <span className={`mt-1 px-2 block font-sans font-normal text-[19px] leading-tight ${ink}`}>{s.title}</span>
                     <span className="mt-1.5 px-2 pb-2 block text-[14px] leading-snug">{s.tagline}</span>
                   </a>
                 </li>
@@ -255,7 +255,7 @@ export default function ServicePage({ id, tone = 'dark', onBook }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href={`mailto:${CONTACT.email}`} className={footLink}>{CONTACT.email}</a>
           <a href="/about/" className={footLink}>About Us</a>

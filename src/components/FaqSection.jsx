@@ -20,7 +20,7 @@ export default function FaqSection() {
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.5, ease: FLOW_EASE }}
         >
-          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.25rem)] leading-[1.1] tracking-[-0.03em]">
+          <MaskHeadline className="font-display font-medium text-[#111318] dark:text-white text-[clamp(2rem,4vw,3.1rem)] leading-[1.12] tracking-[-0.015em]">
             Questions?
           </MaskHeadline>
 
@@ -70,7 +70,7 @@ export default function FaqSection() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="focus-ring w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-5 text-left rounded-[inherit] group"
                 >
-                  <span className="font-sans text-[18px] font-medium text-[#111318] dark:text-white transition-transform duration-200 group-hover:translate-x-1">
+                  <span className="font-sans text-[17px] sm:text-[18px] font-normal leading-[1.4] text-[#111318] dark:text-white transition-transform duration-200 group-hover:translate-x-1">
                     {item.q}
                   </span>
                   <span

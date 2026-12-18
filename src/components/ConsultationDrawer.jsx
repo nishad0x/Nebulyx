@@ -7,7 +7,7 @@ import { CONTACT } from '../data/contact';
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 const field = 'w-full px-4 py-3 bg-[#f7f8fb] dark:bg-black/60 border border-[#111318]/[0.14] dark:border-white/[0.14] rounded-2xl text-[15px] text-[#111318] dark:text-white placeholder:text-[#111318]/40 dark:placeholder:text-white/35 focus:outline-none focus:border-[#0064e0] dark:focus:border-[#4285f4] transition-colors';
 const chip = (on) =>
-  `focus-ring px-3.5 py-2.5 rounded-full text-[13px] font-medium border text-center transition-colors cursor-pointer ${
+  `focus-ring px-3.5 py-2.5 rounded-full text-[13px] font-normal border text-center transition-colors cursor-pointer ${
     on
       ? 'border-[#111318] bg-[#111318] text-white dark:border-white dark:bg-white dark:text-black'
       : 'border-[#111318]/[0.14] bg-[#ebeff5]/70 text-[#111318]/75 hover:text-[#111318] hover:border-[#111318]/30 dark:border-white/[0.14] dark:bg-white/[0.04] dark:text-white/75 dark:hover:text-white dark:hover:border-white/30'
@@ -109,9 +109,9 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
             <span className="grid place-items-center rounded-full w-11 h-11 bg-[#111318] text-white dark:bg-white dark:text-black" aria-hidden="true">
               <Check className="w-5 h-5" />
             </span>
-            <h2 id="consult-title" className="mt-6 font-display font-medium text-[#111318] dark:text-white text-[30px] leading-tight tracking-[-0.03em]">Request sent</h2>
+            <h2 id="consult-title" className="mt-6 font-display font-medium text-[#111318] dark:text-white text-[28px] sm:text-[30px] leading-tight tracking-[-0.015em]">Request sent</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/70">
-              Thanks, {formData.name}. We'll email you at <span className="text-[#111318] dark:text-white font-medium">{formData.email}</span> to set up a time for your call.
+              Thanks, {formData.name}. We'll email you at <span className="text-[#111318] dark:text-white">{formData.email}</span> to set up a time for your call.
             </p>
             <button type="button" onClick={onClose} className="btn-primary h-11 px-6 text-[14px] mt-8">
               Done
@@ -119,7 +119,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
           </div>
         ) : (
           <>
-            <h2 id="consult-title" className="pr-10 font-display font-medium text-[#111318] dark:text-white text-[28px] sm:text-[30px] leading-tight tracking-[-0.03em]">
+            <h2 id="consult-title" className="pr-10 font-display font-medium text-[#111318] dark:text-white text-[26px] sm:text-[28px] leading-tight tracking-[-0.015em]">
               Book a scoping call
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-[#111318]/70 dark:text-white/65">
@@ -129,7 +129,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
             <form onSubmit={handleSubmit} className="mt-7 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="consult-name" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">Your name</label>
+                  <label htmlFor="consult-name" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">Your name</label>
                   <input
                     id="consult-name"
                     type="text"
@@ -142,7 +142,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
                   />
                 </div>
                 <div>
-                  <label htmlFor="consult-email" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">Email</label>
+                  <label htmlFor="consult-email" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">Email</label>
                   <input
                     id="consult-email"
                     type="email"
@@ -157,7 +157,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <label htmlFor="consult-service" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">What do you need help with?</label>
+                <label htmlFor="consult-service" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">What do you need help with?</label>
                 <select id="consult-service" value={service} onChange={(e) => setService(e.target.value)} className={field}>
                   {SERVICES_DATA.map((s) => (
                     <option key={s.id} value={s.title} className="bg-white text-[#111318] dark:bg-[#161718] dark:text-white">{s.shortTitle}</option>
@@ -167,7 +167,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <div id="consult-stage-label" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">Where is your business now?</div>
+                <div id="consult-stage-label" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">Where is your business now?</div>
                 <div role="group" aria-labelledby="consult-stage-label" className="grid grid-cols-3 gap-2">
                   {['Just starting', 'Growing', 'Established'].map((s) => (
                     <button key={s} type="button" aria-pressed={stage === s} onClick={() => setStage(s)} className={chip(stage === s)}>
@@ -178,7 +178,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <div id="consult-time-label" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">Best time for a call</div>
+                <div id="consult-time-label" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">Best time for a call</div>
                 <div role="group" aria-labelledby="consult-time-label" className="grid grid-cols-2 gap-2">
                   {dates.map((d) => (
                     <button key={d} type="button" aria-pressed={selectedDate === d} onClick={() => setSelectedDate(d)} className={chip(selectedDate === d)}>
@@ -189,7 +189,7 @@ export default function ConsultationDrawer({ onClose, preselectedService = '' })
               </div>
 
               <div>
-                <label htmlFor="consult-message" className="block text-[13px] font-medium text-[#111318]/80 dark:text-white/80 mb-1.5">What do you want to build? (optional)</label>
+                <label htmlFor="consult-message" className="block text-[13px] font-normal text-[#111318]/80 dark:text-white/80 mb-1.5">What do you want to build? (optional)</label>
                 <textarea
                   id="consult-message"
                   rows="3"

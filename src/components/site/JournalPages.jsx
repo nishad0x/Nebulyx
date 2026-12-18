@@ -59,7 +59,7 @@ export function Shell({ current, crumbs, title, lead, children }) {
               ))}
             </ol>
           </nav>
-          <h1 className="mt-6 font-display font-medium text-[#111318] dark:text-white text-[clamp(2.2rem,5.2vw,4.2rem)] leading-[1.04] tracking-[-0.03em]">{title}</h1>
+          <h1 className="mt-6 font-display font-medium text-[#111318] dark:text-white text-[clamp(2.2rem,5vw,4rem)] leading-[1.08] tracking-[-0.02em]">{title}</h1>
           {lead}
         </section>
       </div>
@@ -68,7 +68,7 @@ export function Shell({ current, crumbs, title, lead, children }) {
 
       <footer className={`mx-auto max-w-[1200px] px-5 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[14px] ${muted}`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span className="text-[#111318] dark:text-white/90 font-medium">© 2026 Nebulyx</span>
+          <span className="text-[#111318] dark:text-white/90">© 2026 Nebulyx</span>
           <span>{CONTACT.location}</span>
           <a href="/about/" className={footLink}>About Us</a>
           <a href="/privacy.html" className={footLink}>Privacy</a>
@@ -103,7 +103,7 @@ export function JournalIndex() {
             <li key={a.slug} data-io style={delay(i, 0.08)}>
               <a href={articlePath(a.slug)} className="sp-card focus-ring flex flex-col h-full p-7 sm:p-9">
                 <span className={kicker}>{a.kicker}</span>
-                <span className={`mt-4 block font-display text-[clamp(1.4rem,2.4vw,1.8rem)] leading-tight tracking-[-0.015em] ${ink}`}>{a.title}</span>
+                <span className={`mt-4 block font-sans font-normal text-[clamp(1.35rem,2.3vw,1.7rem)] leading-tight tracking-[-0.01em] ${ink}`}>{a.title}</span>
                 <span className="mt-3 block text-[15px] leading-relaxed">{a.description}</span>
                 <span className="mt-auto pt-7"><Byline article={a} /></span>
               </a>
@@ -132,7 +132,7 @@ export function ArticlePage({ slug }) {
           <p className={`text-[20px] leading-relaxed ${ink}`} data-io>{article.intro}</p>
           {article.sections.map((sec) => (
             <section key={sec.h} className="mt-12" data-io>
-              <h2 className={`font-display font-medium text-[clamp(1.5rem,2.6vw,2rem)] leading-tight tracking-[-0.015em] ${ink}`}>{sec.h}</h2>
+              <h2 className={`font-display font-medium text-[clamp(1.5rem,2.5vw,1.95rem)] leading-tight tracking-[-0.015em] ${ink}`}>{sec.h}</h2>
               {sec.p && sec.p.map((para) => (
                 <p key={para.slice(0, 40)} className="mt-4 text-[17px] leading-[1.75]">{para}</p>
               ))}
@@ -148,7 +148,7 @@ export function ArticlePage({ slug }) {
 
           {article.service === 'aeo-geo-marketing' && (
             <a href="/ai-visibility-check/" className="mt-12 sp-card focus-ring flex flex-wrap items-center justify-between gap-5 p-6" data-io>
-              <span className={`font-display text-[20px] leading-snug ${ink}`}>Want to know what AI assistants say about you?</span>
+              <span className={`font-sans font-normal text-[19px] leading-snug ${ink}`}>Want to know what AI assistants say about you?</span>
               <span className="sp-btn h-11 px-5 text-[14px]">Get a free check</span>
             </a>
           )}
@@ -169,13 +169,13 @@ export function ArticlePage({ slug }) {
             <div className="sp-mini"><ServiceVisual id={service.id} /></div>
             <div>
               <p className={kicker}>Related service</p>
-              <p className={`mt-2 font-display text-[22px] leading-tight ${ink}`}>{service.title}</p>
+              <p className={`mt-2 font-sans font-normal text-[20px] leading-tight ${ink}`}>{service.title}</p>
               <p className="mt-2 text-[15px] leading-relaxed">{service.tagline}.</p>
-              <p className="mt-4 text-[14px] font-medium text-[color:var(--sp-accent-ink)]">See how we do it →</p>
+              <p className="mt-4 text-[14px] text-[color:var(--sp-accent-ink)]">See how we do it →</p>
             </div>
           </a>
           <div className="sp-card p-7 flex flex-col justify-center" data-io style={delay(1)}>
-            <p className={`font-display text-[22px] leading-tight ${ink}`}>Want this done for your launch?</p>
+            <p className={`font-sans font-normal text-[20px] leading-tight ${ink}`}>Want this done for your launch?</p>
             <p className="mt-2 text-[15px] leading-relaxed">You get a written scope, timeline and price after a short call. No commitment until you approve them.</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href={`/?book=${encodeURIComponent(service.title)}`} className="sp-btn h-11 px-5 text-[14px]">Book a scoping call</a>
@@ -193,7 +193,7 @@ export function ArticlePage({ slug }) {
               <li key={a.slug} data-io>
                 <a href={articlePath(a.slug)} className="sp-card focus-ring block h-full p-7">
                   <span className={kicker}>{a.kicker}</span>
-                  <span className={`mt-3 block font-display text-[20px] leading-tight ${ink}`}>{a.title}</span>
+                  <span className={`mt-3 block font-sans font-normal text-[19px] leading-tight ${ink}`}>{a.title}</span>
                   <span className="mt-4 block"><Byline article={a} /></span>
                 </a>
               </li>
