@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { NebulyxLogo } from './Brand';
+import OneUiSquircle from './OneUiSquircle';
 import ThemeToggle from './ThemeToggle';
 
 // Centered Google Flow pill navigation ordered top-to-bottom + dedicated About Us route
@@ -15,8 +16,10 @@ const NAV_LINKS = [
 
 export default function SiteNav({ activeId, onBook }) {
   const [open, setOpen] = useState(false);
-  const { scrollYProgress } = useScroll();
+  const [scrolledDeep, setScrolledDeep] = useState(false);
+  const { scrollY, scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
+  useMotionValueEvent(scrollY, 'change', (v) => setScrolledDeep(v > 480));
   const currentId = activeId || 'overview';
   const navClick = () => setOpen(false);
 
@@ -65,8 +68,18 @@ export default function SiteNav({ activeId, onBook }) {
           })}
         </nav>
 
-        {/* Right: Minimal Theme Switcher + Primary Action CTA */}
+        {/* Right: Minimal One UI Quick-Top Pill + Theme Switcher + Primary Action CTA */}
         <div className="flex justify-self-end items-center gap-1.5 sm:gap-2 shrink-0">
+          {scrolledDeep && (
+            <a
+              href="#overview"
+              aria-label="Back to top"
+              title="Back to top"
+              className="focus-ring hidden sm:inline-grid place-items-center rounded-full hover:scale-105 active:scale-95 transition-transform"
+            >
+              <OneUiSquircle id="Top" size={36} active={false} />
+            </a>
+          )}
           <ThemeToggle />
 
           <button
@@ -112,14 +125,22 @@ export default function SiteNav({ activeId, onBook }) {
               </a>
             ))}
           </div>
-          <div className="mt-3">
+          <div className="mt-3 flex items-center gap-2">
+            <a
+              href="#overview"
+              onClick={navClick}
+              aria-label="Back to top"
+              className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] dark:bg-[#23262d] grid place-items-center shrink-0"
+            >
+              <OneUiSquircle id="Top" size={32} active={false} />
+            </a>
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 onBook();
               }}
-              className="btn-primary h-10 w-full px-4 text-[14px]"
+              className="btn-primary h-10 flex-1 px-4 text-[14px]"
             >
               Book a scoping call
             </button>

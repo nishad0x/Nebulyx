@@ -33,6 +33,7 @@ import MinimalAvatar from './MinimalAvatar';
 import ServiceVisual from './ServiceVisual';
 import AntigravityBackdrop from './AntigravityBackdrop';
 import NebulyxParticleLogo from './NebulyxParticleLogo';
+import OneUiSquircle from './OneUiSquircle';
 import { useTheme } from '../../utils/theme';
 
 const FLOW_EASE = [0.16, 1, 0.3, 1];
@@ -293,10 +294,10 @@ const CAPABILITY_VISUAL_SPECS = [
 ];
 
 const HERO_PILLARS = [
-  { label: 'Web Architecture', color: '#0064e0', href: '#services' },
-  { label: 'AI Automations', color: '#4285f4', href: '#tools' },
-  { label: 'Social Growth', color: '#989aff', href: '#work' },
-  { label: 'AI Search (AEO)', color: '#10b981', href: '/ai-visibility-check/' },
+  { iconId: 'web-building', label: 'Web Architecture', color: '#0064e0', href: '#services' },
+  { iconId: 'platform-automation', label: 'AI Automations', color: '#4285f4', href: '#tools' },
+  { iconId: 'social-enhancement', label: 'Social Growth', color: '#5b5ce6', href: '#work' },
+  { iconId: 'aeo-geo-marketing', label: 'AI Search (AEO)', color: '#0d9488', href: '/ai-visibility-check/' },
 ];
 
 export function Welcome({ onBook }) {
@@ -395,7 +396,7 @@ export function Welcome({ onBook }) {
               </a>
             </p>
 
-            {/* Interactive Minimal Studio Discipline Pills */}
+            {/* Interactive Samsung One UI Quick-Launch Squircle Shortcuts */}
             <nav
               aria-label="Core disciplines"
               className="mt-7 hidden sm:flex flex-wrap items-center justify-center gap-2 text-[14px]"
@@ -404,13 +405,9 @@ export function Welcome({ onBook }) {
                 <a
                   key={pillar.label}
                   href={pillar.href}
-                  className="focus-ring inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ebeff5]/80 hover:bg-[#dfe5ef] text-[#111318]/75 hover:text-[#111318] dark:bg-[#141517] dark:hover:bg-[#1f2126] dark:text-white/70 dark:hover:text-white transition-colors duration-200"
+                  className="focus-ring inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1.5 rounded-full bg-[#ebeff5]/85 hover:bg-[#dfe5ef] text-[#111318]/80 hover:text-[#111318] dark:bg-[#141517] dark:hover:bg-[#1f2126] dark:text-white/75 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full shrink-0"
-                    style={{ backgroundColor: pillar.color }}
-                  />
+                  <OneUiSquircle id={pillar.iconId} size={22} active accent={pillar.color} />
                   <span>{pillar.label}</span>
                 </a>
               ))}
@@ -840,9 +837,12 @@ function DisciplineCard({ service, onHover, onBook }) {
           <ServiceVisual id={service.id} />
         </div>
 
-        <h3 className="mt-6 font-display text-[#111318] dark:text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
-          {service.title}
-        </h3>
+        <div className="mt-6 flex items-center gap-3">
+          <OneUiSquircle id={service.id} size={34} active={hovered} accent={service.accentColor} />
+          <h3 className="font-display text-[#111318] dark:text-white text-[24px] font-medium leading-[1.2] tracking-[-0.02em]">
+            {service.title}
+          </h3>
+        </div>
         <p className="mt-2.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">
           {service.tagline}. {service.summary}
         </p>
@@ -898,27 +898,37 @@ export function Process() {
             <div className="min-w-0 space-y-2">
               {PROCESS_STEPS.map((step, i) => {
                 const active = activeStep === i;
+                const stepAccent = CAPABILITY_VISUAL_SPECS[i]?.accent || '#0064e0';
                 return (
                   <button
                     key={step.key}
                     type="button"
                     onClick={() => setActiveStep(i)}
                     onMouseEnter={() => setActiveStep(i)}
-                    className={`relative focus-ring w-full text-left px-6 py-5 rounded-2xl transition-[transform,background-color] duration-200 hover:translate-x-1 ${
+                    className={`relative focus-ring w-full text-left px-5 py-4.5 sm:px-6 sm:py-5 rounded-2xl flex items-start gap-4 transition-[transform,background-color] duration-200 hover:translate-x-1 ${
                       active ? 'bg-white dark:bg-[#161718] translate-x-1' : 'hover:bg-white/70 dark:hover:bg-[#0e0f11]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-4">
-                      <span
-                        className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
-                          active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
-                        }`}
-                      >
-                        {step.key}
-                      </span>
-                      <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
+                    <OneUiSquircle
+                      id={step.key}
+                      size={42}
+                      active={active}
+                      accent={stepAccent}
+                      className="mt-0.5"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-4">
+                        <span
+                          className={`font-display text-[24px] font-medium tracking-[-0.02em] ${
+                            active ? 'text-[#111318] dark:text-white' : 'text-[#111318]/55 dark:text-white/55'
+                          }`}
+                        >
+                          {step.key}
+                        </span>
+                        <span className="text-[14px] text-[#111318]/55 dark:text-white/55">{step.line}</span>
+                      </div>
+                      <p className="mt-1.5 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                     </div>
-                    <p className="mt-2 text-[16px] leading-relaxed text-[#111318]/75 dark:text-white/75">{step.text}</p>
                   </button>
                 );
               })}
@@ -929,11 +939,7 @@ export function Process() {
             <div className="min-w-0 rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-9 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#111318] dark:text-white">
-                <span
-                  aria-hidden="true"
-                  className="w-2.5 h-2.5 rounded-full ag-dot-live shrink-0"
-                  style={{ backgroundColor: spec.accent }}
-                />
+                <OneUiSquircle id={current.key} size={30} active accent={spec.accent} />
                 <span>{current.key}</span>
                 <span className="px-3 py-1 rounded-full bg-[#ebeff5] text-[#111318]/80 dark:bg-[#1E1F20] dark:text-white/80 text-[14px] font-normal">
                   {spec.badge}
@@ -941,12 +947,12 @@ export function Process() {
               </span>
 
               <div className="flex items-center gap-2">
-                <span className="text-[14px] text-[#111318]/55 dark:text-white/55">Stage {activeStep + 1} of 4</span>
+                <span className="text-[14px] text-[#111318]/55 dark:text-white/55 tabular-nums">Stage {activeStep + 1} of 4</span>
                 <button
                   type="button"
                   onClick={() => setAutoPaused((p) => !p)}
                   aria-label={autoPaused ? 'Resume stage animation' : 'Pause stage animation'}
-                  className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
+                  className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                 >
                   {autoPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                 </button>
@@ -1000,6 +1006,47 @@ export function Process() {
               </div>
               <p className="text-[16px] text-[#111318]/80 dark:text-white/80 leading-relaxed">{spec.prompt}</p>
             </motion.div>
+
+            {/* One UI Thumb-Zone Stage Switcher Controls */}
+            <div className="pt-1 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setActiveStep((prev) => (prev + PROCESS_STEPS.length - 1) % PROCESS_STEPS.length)}
+                aria-label="Previous process stage"
+                className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/80 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/80 dark:hover:text-white grid place-items-center transition-transform active:scale-95"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Process stage indicators">
+                {PROCESS_STEPS.map((st, idx) => {
+                  const sel = idx === activeStep;
+                  return (
+                    <button
+                      key={`pill-${st.key}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={sel}
+                      aria-label={`Select ${st.key} stage`}
+                      onClick={() => setActiveStep(idx)}
+                      className={`focus-ring h-2 rounded-full transition-all duration-300 ${
+                        sel ? 'w-8' : 'w-2 bg-[#111318]/20 hover:bg-[#111318]/40 dark:bg-white/25 dark:hover:bg-white/45'
+                      }`}
+                      style={sel ? { backgroundColor: spec.accent } : undefined}
+                    />
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
+                className="focus-ring h-10 px-4 rounded-full bg-[#ebeff5] text-[#111318] hover:bg-[#dfe5ef] dark:bg-[#1E1F20] dark:text-white dark:hover:bg-[#2a2d34] text-[14px] font-medium inline-flex items-center gap-1.5 transition-transform active:scale-95"
+              >
+                <span>Next: {PROCESS_STEPS[(activeStep + 1) % PROCESS_STEPS.length].key}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
             </div>
           </ParallaxPlane>
         </motion.div>
@@ -1042,12 +1089,8 @@ export function Work() {
           <ParallaxPlane range={[20, -20]} className="min-w-0 flex">
             <div className="min-w-0 w-full rounded-[32px] bg-white dark:bg-[#141517] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-[16px] font-medium text-[#111318] dark:text-white">
-                <span
-                  aria-hidden="true"
-                  className="w-2 h-2 rounded-full ag-dot-live shrink-0"
-                  style={{ backgroundColor: current.accentColor || '#4285f4' }}
-                />
+              <span className="inline-flex items-center gap-2.5 text-[16px] font-medium text-[#111318] dark:text-white">
+                <OneUiSquircle id={current.id} size={32} active accent={current.accentColor} />
                 <span>{current.title}</span>
               </span>
               <span className="px-3.5 py-1 rounded-full bg-[#ebeff5] text-[#111318]/85 dark:bg-[#1E1F20] dark:text-white/85 text-[14px]">
@@ -1109,20 +1152,23 @@ export function Work() {
                   <button
                     type="button"
                     onClick={() => setSelectedIdx(idx)}
-                    className="focus-ring text-left flex-1 min-w-0"
+                    className="focus-ring text-left flex-1 min-w-0 flex items-center gap-3.5"
                   >
-                    <p
-                      className={`font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
-                        active
-                          ? 'text-[#111318] dark:text-white'
-                          : 'text-[#111318]/55 hover:text-[#111318]/85 dark:text-white/55 dark:hover:text-white/80'
-                      }`}
-                    >
-                      {service.title}
-                    </p>
-                    <p className="mt-1 text-[14px] leading-snug text-[#111318]/65 dark:text-white/65">
-                      {service.tagline}
-                    </p>
+                    <OneUiSquircle id={service.id} size={42} active={active} accent={service.accentColor} />
+                    <div className="min-w-0">
+                      <p
+                        className={`font-display text-[24px] font-medium leading-tight tracking-[-0.02em] transition-colors ${
+                          active
+                            ? 'text-[#111318] dark:text-white'
+                            : 'text-[#111318]/55 hover:text-[#111318]/85 dark:text-white/55 dark:hover:text-white/80'
+                        }`}
+                      >
+                        {service.title}
+                      </p>
+                      <p className="mt-1 text-[14px] leading-snug text-[#111318]/65 dark:text-white/65">
+                        {service.tagline}
+                      </p>
+                    </div>
                   </button>
 
                   <a
@@ -1893,20 +1939,20 @@ export function Testimonials() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => selectReview(activeIdx - 1, -1)}
                     aria-label="Previous review"
-                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
+                    className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setPaused((p) => !p)}
                     aria-label={paused ? 'Resume reviews carousel' : 'Pause reviews carousel'}
-                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
+                    className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
                     {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                   </button>
@@ -1914,9 +1960,9 @@ export function Testimonials() {
                     type="button"
                     onClick={() => selectReview(activeIdx + 1, 1)}
                     aria-label="Next review"
-                    className="focus-ring w-8 h-8 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
+                    className="focus-ring w-10 h-10 rounded-full bg-[#ebeff5] text-[#111318]/75 hover:text-[#111318] dark:bg-[#1E1F20] dark:text-white/75 dark:hover:text-white grid place-items-center transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
